@@ -1,0 +1,15 @@
+# Information Security Policy
+
+3.1 Administrative access to production systems requires multi-factor authentication for every session, without exception.
+
+3.2 All data at rest in production stores must be encrypted with AES-256.
+
+3.3 Security incidents must be acknowledged within one hour.
+
+3.4 Supplier personnel have their access reviewed quarterly.
+
+3.5 Audit logs are retained for thirty days.
+
+3.6 Encryption keys are rotated every one hundred eighty days.
+
+3.7 Backups are taken nightly.

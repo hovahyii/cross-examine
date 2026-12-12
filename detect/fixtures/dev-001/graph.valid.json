@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "dev-001",
+  "claims": [
+    {
+      "claim_id": "c-0001",
+      "clause_id": "a1b2c3d4:0-120",
+      "doc_id": "policy-a",
+      "span": { "start": 0, "end": 120 },
+      "subject": "vendor",
+      "predicate": "data retention period",
+      "value": "30 days",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0002",
+      "clause_id": "f9e8d7c6:0-150",
+      "doc_id": "contract-b",
+      "span": { "start": 0, "end": 150 },
+      "subject": "vendor",
+      "predicate": "data retention period",
+      "value": "90 days",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0003",
+      "clause_id": "a1b2c3d4:121-260",
+      "doc_id": "policy-a",
+      "span": { "start": 130, "end": 200 },
+      "subject": "vendor",
+      "predicate": "breach notification",
+      "value": "72 hours",
+      "polarity": "affirmative",
+      "modality": "shall"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "e-0001",
+      "a_claim": "c-0001",
+      "b_claim": "c-0002",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.86,
+      "evidence": [
+        { "clause_id": "a1b2c3d4:0-120", "span": { "start": 0, "end": 120 } },
+        { "clause_id": "f9e8d7c6:0-150", "span": { "start": 0, "end": 150 } }
+      ]
+    },
+    {
+      "edge_id": "e-0002",
+      "a_claim": "c-0001",
+      "b_claim": "c-0003",
+      "type": "precedence",
+      "severity": "medium",
+      "confidence": 0.6,
+      "evidence": [
+        { "clause_id": "a1b2c3d4:0-120", "span": { "start": 0, "end": 120 } },
+        { "clause_id": "a1b2c3d4:121-260", "span": { "start": 130, "end": 200 } }
+      ]
+    }
+  ]
+}

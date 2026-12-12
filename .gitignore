@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+demo/out/
+ledger/raw/
+.git-identity

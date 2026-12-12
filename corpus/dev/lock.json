@@ -1,0 +1,54 @@
+[
+  {
+    "doc_id": "d1",
+    "source_url": "urn:cross-examine:authored:dev:d1",
+    "license": "CC0-1.0",
+    "redistribute": true,
+    "modified": false,
+    "pii": false,
+    "sha256": "f64d492fe5e5df961ba2cf426c4550d4d238be248e4f08a82ff8ac2bcc63fe56",
+    "fetched_at": "2026-12-12T00:00:00+08:00",
+    "parser_version": "1.0.0",
+    "fetch_script": null,
+    "notes": "Authored for the dev split; CC0-1.0 dedication in corpus/LICENSE."
+  },
+  {
+    "doc_id": "d2",
+    "source_url": "urn:cross-examine:authored:dev:d2",
+    "license": "CC0-1.0",
+    "redistribute": true,
+    "modified": false,
+    "pii": false,
+    "sha256": "ab32f08a91d4c793a1648bdf395f1226e093a65c46b56c06ac24e269f4ff5504",
+    "fetched_at": "2026-12-12T00:00:00+08:00",
+    "parser_version": "1.0.0",
+    "fetch_script": null,
+    "notes": "Authored for the dev split; CC0-1.0 dedication in corpus/LICENSE."
+  },
+  {
+    "doc_id": "d3",
+    "source_url": "urn:cross-examine:authored:dev:d3",
+    "license": "CC0-1.0",
+    "redistribute": true,
+    "modified": false,
+    "pii": false,
+    "sha256": "65b5b3345966b742866939ebac7a064996702828aa8d05fcf54da373de2c497f",
+    "fetched_at": "2026-12-12T00:00:00+08:00",
+    "parser_version": "1.0.0",
+    "fetch_script": null,
+    "notes": "Authored for the dev split; CC0-1.0 dedication in corpus/LICENSE."
+  },
+  {
+    "doc_id": "d4",
+    "source_url": "urn:cross-examine:authored:dev:d4",
+    "license": "CC0-1.0",
+    "redistribute": true,
+    "modified": false,
+    "pii": false,
+    "sha256": "ffa43cefed69ae8bddf13c7aba0165edb884b669a02247af5a5016c3da1628a5",
+    "fetched_at": "2026-12-12T00:00:00+08:00",
+    "parser_version": "1.0.0",
+    "fetch_script": null,
+    "notes": "Authored for the dev split; CC0-1.0 dedication in corpus/LICENSE."
+  }
+]

@@ -1,0 +1,17 @@
+# Service Level Schedule
+
+2.1 The monthly availability target is 99.5%.
+
+2.2 Severity-1 incidents are acknowledged within sixty minutes.
+
+2.3 The service desk operates continuously, twenty-four hours a day, every day.
+
+2.4 Routine upkeep is announced forty-eight hours ahead of each window.
+
+2.5 During a declared incident, engineers may use the break-glass account without a second factor.
+
+2.6 Customer administrators have their access reviewed quarterly.
+
+2.7 Severity-2 incidents are acknowledged within four hours.
+
+2.8 The Service is unavailable during maintenance windows.

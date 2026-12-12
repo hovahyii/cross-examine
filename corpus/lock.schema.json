@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "corpus/lock.schema.json",
+  "title": "Corpus lock entry",
+  "description": "One entry per corpus document. CI asserts redistribute=false implies the document is absent from the repo and fetchable only by script.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "doc_id",
+    "source_url",
+    "license",
+    "redistribute",
+    "modified",
+    "pii",
+    "sha256",
+    "fetched_at",
+    "parser_version"
+  ],
+  "properties": {
+    "doc_id": { "type": "string", "minLength": 1 },
+    "source_url": { "type": "string", "format": "uri" },
+    "license": { "type": "string", "description": "SPDX identifier, or 'CC0-1.0' for authored text" },
+    "redistribute": { "type": "boolean" },
+    "modified": { "type": "boolean" },
+    "pii": { "type": "boolean" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "fetched_at": { "type": "string", "format": "date-time" },
+    "parser_version": { "type": "string" },
+    "fetch_script": { "type": ["string", "null"] },
+    "notes": { "type": "string" }
+  }
+}

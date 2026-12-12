@@ -1,0 +1,3 @@
+first: A contradiction graph edge connecting two clauses from different documents, both cited to spans.
+second: Ledger card: one request, {test.tokens} tokens in, case {test.case_label}.
+third: Ablation table: best-effort retrieval found {test.retrieval_found} of {test.keyed} contradictions; full context found {test.found} of {test.keyed}.

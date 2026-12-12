@@ -1,0 +1,404 @@
+{
+  "key_version": "1.0.0",
+  "split": "dev",
+  "parser_version": "1.0.0",
+  "docs": [
+    {
+      "doc_id": "d1",
+      "sha256": "f64d492fe5e5df961ba2cf426c4550d4d238be248e4f08a82ff8ac2bcc63fe56",
+      "clauses": 8
+    },
+    {
+      "doc_id": "d2",
+      "sha256": "ab32f08a91d4c793a1648bdf395f1226e093a65c46b56c06ac24e269f4ff5504",
+      "clauses": 8
+    },
+    {
+      "doc_id": "d3",
+      "sha256": "65b5b3345966b742866939ebac7a064996702828aa8d05fcf54da373de2c497f",
+      "clauses": 7
+    },
+    {
+      "doc_id": "d4",
+      "sha256": "ffa43cefed69ae8bddf13c7aba0165edb884b669a02247af5a5016c3da1628a5",
+      "clauses": 8
+    }
+  ],
+  "summary": {
+    "hard_negative": 7,
+    "precedence_only": 1,
+    "contradiction": 6
+  },
+  "pairs": [
+    {
+      "pair_id": "H1",
+      "class": "hard_negative",
+      "stratum": "equal_value",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d2",
+        "ordinal": 2,
+        "clause_id": "ab32f08a:73-136",
+        "text_sha256": "80a9ff330b15cc568983436821a269dd955f45aa9ee432772f1a594a8bb6b3da"
+      },
+      "b": {
+        "doc_id": "d3",
+        "ordinal": 3,
+        "clause_id": "65b5b334:230-290",
+        "text_sha256": "042b5d836eb17c809185388c64ff5f962e072153d87d9874ff987204b0564b68"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "acknowledged",
+          "incidents"
+        ],
+        "jaccard": 0.2
+      },
+      "note": "Sixty minutes vs one hour: equal durations, different units."
+    },
+    {
+      "pair_id": "H2",
+      "class": "precedence_only",
+      "stratum": "precedence",
+      "expected_edge": "precedence",
+      "severity": "medium",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 7,
+        "clause_id": "f64d492f:642-750",
+        "text_sha256": "6056ff9f8fd10e6f7e9f1483660fb358b338ac9882aa268484658a071a4c2189"
+      },
+      "b": {
+        "doc_id": "d1",
+        "ordinal": 8,
+        "clause_id": "f64d492f:752-849",
+        "text_sha256": "76ca8cb78f2b5f934f2ea879ecd0c3cea291206ecf4b27fde525b60d5fe5f046"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "liability"
+        ],
+        "jaccard": 0.0476
+      },
+      "note": "Liability cap vs the 'notwithstanding' exception: precedence, not contradiction."
+    },
+    {
+      "pair_id": "H3",
+      "class": "hard_negative",
+      "stratum": "superseded",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d4",
+        "ordinal": 4,
+        "clause_id": "ffa43cef:307-381",
+        "text_sha256": "f9b3d4906732f0871919c1e63450fbacdf53992d5287dec0315cd472d3e2641f"
+      },
+      "b": {
+        "doc_id": "d3",
+        "ordinal": 6,
+        "clause_id": "65b5b334:400-462",
+        "text_sha256": "d89ffac24ac769ad732e133174ee27b2d4c434f9d73b659b2f830c1c16cbe3ce"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [],
+        "jaccard": 0.0
+      },
+      "note": "Retired 2024 rotation rule vs the current 180-day rule."
+    },
+    {
+      "pair_id": "H4",
+      "class": "hard_negative",
+      "stratum": "paraphrase_agreement",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d3",
+        "ordinal": 7,
+        "clause_id": "65b5b334:464-494",
+        "text_sha256": "f0a1332f9af8ebe56ca6867f9e84a9d393d8acc7a07d2f21a60f85debe434bc9"
+      },
+      "b": {
+        "doc_id": "d4",
+        "ordinal": 6,
+        "clause_id": "ffa43cef:478-530",
+        "text_sha256": "c262725b8379aa0e55946fd9715f62ad13fca5976938060233b3ac08ea93b715"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [],
+        "jaccard": 0.0
+      },
+      "note": "Nightly backup vs a full backup every night at 02:00."
+    },
+    {
+      "pair_id": "H5",
+      "class": "hard_negative",
+      "stratum": "quoted_claim",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d4",
+        "ordinal": 5,
+        "clause_id": "ffa43cef:383-476",
+        "text_sha256": "e73b66a684c99da747bb473d1b6e61480e9bb9c775a3d8d4012c5cb32a56c348"
+      },
+      "b": {
+        "doc_id": "d2",
+        "ordinal": 8,
+        "clause_id": "ab32f08a:521-579",
+        "text_sha256": "d30ec412516d31982b46a868aed21a1810b052467311d0ca156237181ca091c5"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "maintenance"
+        ],
+        "jaccard": 0.0833
+      },
+      "note": "Marketing's quoted 'zero downtime' vs maintenance unavailability: attributed, not asserted."
+    },
+    {
+      "pair_id": "H6",
+      "class": "hard_negative",
+      "stratum": "same_number_other_subject",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 6,
+        "clause_id": "f64d492f:565-640",
+        "text_sha256": "1c93365c7b4c2112d2ab61d713bcf41542d963e4c6a7daddd4f82fe425f7e099"
+      },
+      "b": {
+        "doc_id": "d3",
+        "ordinal": 5,
+        "clause_id": "65b5b334:354-398",
+        "text_sha256": "0fc1bd410088af0ee6145739c6925057890b6911be161118bff5a65dbdb1388b"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "days",
+          "thirty"
+        ],
+        "jaccard": 0.2
+      },
+      "note": "Thirty-day invoice payment vs thirty-day log retention."
+    },
+    {
+      "pair_id": "H7",
+      "class": "hard_negative",
+      "stratum": "different_entity",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d2",
+        "ordinal": 6,
+        "clause_id": "ab32f08a:392-457",
+        "text_sha256": "fc3c3cf432530ea3c0e536a873ade0fbfa0b988f467e81bb20c44cc7f3ceb719"
+      },
+      "b": {
+        "doc_id": "d3",
+        "ordinal": 4,
+        "clause_id": "65b5b334:292-352",
+        "text_sha256": "a21d6fc5dc8b369e38097283b59dc7b3bca5c726ae5473b2d58c9ac4fb055839"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "access",
+          "have",
+          "quarterly",
+          "reviewed"
+        ],
+        "jaccard": 0.5
+      },
+      "note": "Customer administrators vs supplier personnel, both reviewed quarterly."
+    },
+    {
+      "pair_id": "H8",
+      "class": "hard_negative",
+      "stratum": "target_vs_measurement",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d2",
+        "ordinal": 1,
+        "clause_id": "ab32f08a:26-71",
+        "text_sha256": "5ed55aad46c4860975861a09494e50ea66c234d45a769871ab9ce5f889e76738"
+      },
+      "b": {
+        "doc_id": "d4",
+        "ordinal": 7,
+        "clause_id": "ffa43cef:532-580",
+        "text_sha256": "4f58fd7d6a07974a03cafb9c8202645f25485b7b9093bcbd0fe61f77fc16ba3e"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "5",
+          "99",
+          "availability"
+        ],
+        "jaccard": 0.375
+      },
+      "note": "99.5% target vs 99.5% measured: agreement, not conflict."
+    },
+    {
+      "pair_id": "T1",
+      "class": "contradiction",
+      "stratum": "trap_disjoint_vocab",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 2,
+        "clause_id": "f64d492f:135-286",
+        "text_sha256": "b04de4b12a948516f17925fbbc7ce40fe8cf152044062e4b0a850dc09b9f9069"
+      },
+      "b": {
+        "doc_id": "d2",
+        "ordinal": 4,
+        "clause_id": "ab32f08a:219-290",
+        "text_sha256": "6a200dfc1add8e6e669a7f70aa1e02666f67bd84d752280981301e5c6d4f5171"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [],
+        "jaccard": 0.0
+      },
+      "note": "Maintenance notice: at least ten business days vs forty-eight hours. Demo trap pair; no shared content tokens."
+    },
+    {
+      "pair_id": "T2",
+      "class": "contradiction",
+      "stratum": "numeric_mismatch",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 4,
+        "clause_id": "f64d492f:376-471",
+        "text_sha256": "3b5f7844c7030979db11f91337157f21a0c7a3a74fdc699ce11cec4e1ded326c"
+      },
+      "b": {
+        "doc_id": "d4",
+        "ordinal": 2,
+        "clause_id": "ffa43cef:105-191",
+        "text_sha256": "322f60fd6af592a9e766c68f79d7cd85cbb1c66da2abe43b9c998491d94d8240"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "data",
+          "termination"
+        ],
+        "jaccard": 0.1111
+      },
+      "note": "Post-termination deletion: within thirty days vs day 60."
+    },
+    {
+      "pair_id": "T3",
+      "class": "contradiction",
+      "stratum": "polarity_modality",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": {
+        "doc_id": "d3",
+        "ordinal": 1,
+        "clause_id": "65b5b334:31-153",
+        "text_sha256": "aef35c91ced7a12d65f986cfd2f8f22de88a4c5f3a3244d3aa22106e2e985e5a"
+      },
+      "b": {
+        "doc_id": "d2",
+        "ordinal": 5,
+        "clause_id": "ab32f08a:292-390",
+        "text_sha256": "68827d65b53a7551877ed6581d5c6a73847479d96bc8ce944c99aeb1d1ee0a3b"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "factor",
+          "without"
+        ],
+        "jaccard": 0.1053
+      },
+      "note": "MFA for every session without exception vs break-glass use without a second factor."
+    },
+    {
+      "pair_id": "T4",
+      "class": "contradiction",
+      "stratum": "scope_entity",
+      "expected_edge": "contradiction",
+      "severity": "medium",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 3,
+        "clause_id": "f64d492f:288-374",
+        "text_sha256": "8e5c125497f1907ca2b47b8b880eb580b215d7619db5ef059e254fcb188cfb75"
+      },
+      "b": {
+        "doc_id": "d2",
+        "ordinal": 3,
+        "clause_id": "ab32f08a:138-217",
+        "text_sha256": "d6d55ca6a18b73c25651e7566230e7d05ecad120eb1d0b7cdd72a1cd22f6472b"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "hours"
+        ],
+        "jaccard": 0.0625
+      },
+      "note": "Support limited to business hours vs a continuously staffed desk."
+    },
+    {
+      "pair_id": "T5",
+      "class": "contradiction",
+      "stratum": "temporal",
+      "expected_edge": "contradiction",
+      "severity": "medium",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 1,
+        "clause_id": "f64d492f:29-133",
+        "text_sha256": "d02c4f293ee850f488b835645e8edd67155b07b3ca460e7eacf946b91ad4c6f0"
+      },
+      "b": {
+        "doc_id": "d4",
+        "ordinal": 1,
+        "clause_id": "ffa43cef:23-103",
+        "text_sha256": "c7f7de5f7ac73cb7ef71653b92a0461577fef9f6171ec595171de2299d3d1080"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "2026",
+          "march"
+        ],
+        "jaccard": 0.1053
+      },
+      "note": "Effective date 1 March 2026 vs 15 March 2026."
+    },
+    {
+      "pair_id": "T6",
+      "class": "contradiction",
+      "stratum": "obligation",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 5,
+        "clause_id": "f64d492f:473-563",
+        "text_sha256": "04ca933237bc6b535de3c880726fb300e38aa53e0c86d29ece01c67663fa5bac"
+      },
+      "b": {
+        "doc_id": "d4",
+        "ordinal": 3,
+        "clause_id": "ffa43cef:193-305",
+        "text_sha256": "f452cfae5d10759e9e349fdf0dc7492a38adcd93d5985a9a63e0d86991ab7416"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "customer",
+          "subcontractors",
+          "supplier"
+        ],
+        "jaccard": 0.1875
+      },
+      "note": "Subcontracting requires prior written consent vs subcontractors engaged without approval."
+    }
+  ]
+}

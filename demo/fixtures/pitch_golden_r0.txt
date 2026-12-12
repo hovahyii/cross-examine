@@ -1,0 +1,1 @@
+One request over 4000000 tokens of 12 documents: no chunking, no retrieval. Savant reads the whole corpus and returns a graph of claims that contradict each other, each cited to two spans. Best-effort top-k retrieval finds 20 of 20; full context finds 20. Every edge is reviewable. https://github.com/hovahyii/contextmaxxing-cross-examine

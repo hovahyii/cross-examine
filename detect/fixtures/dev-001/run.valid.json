@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "2026-12-12T16:00:00+08:00_dev-001_full_context_01",
+  "case_id": "dev-001",
+  "split": "dev",
+  "condition": "full_context",
+  "model": { "provider": "subq", "name": "savant-latest" },
+  "counters": { "model_calls": 1, "http_attempts": 1 },
+  "tokens": { "in": 12345, "out": 678 },
+  "prompt_template_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "corpus_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "prompt_sha": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "response_sha": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "started_at": "2026-12-12T15:59:00+08:00",
+  "finished_at": "2026-12-12T16:00:10+08:00",
+  "latency_ms": 70000,
+  "http_status": 200,
+  "validation": { "valid": true, "errors": [] },
+  "coverage": [
+    { "doc_id": "policy-a", "clauses_parsed": 2, "claims_returned": 2, "complete": true },
+    { "doc_id": "contract-b", "clauses_parsed": 1, "claims_returned": 1, "complete": true }
+  ],
+  "graph_file": "ledger/graphs/dev-001.full_context.01.json"
+}

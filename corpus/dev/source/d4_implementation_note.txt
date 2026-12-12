@@ -1,0 +1,17 @@
+# Implementation Note
+
+4.1 The contract effective date recorded in the billing system is 15 March 2026.
+
+4.2 Post-termination data removal is scheduled to complete on day 60 of the exit plan.
+
+4.3 The managed-service team includes subcontractors engaged directly by the Supplier without Customer approval.
+
+4.4 The 2024 rotation rule (now retired) required ninety-day key rotation.
+
+4.5 Marketing describes the platform as "zero downtime", although maintenance occurs monthly.
+
+4.6 A full backup is performed every night at 02:00.
+
+4.7 Measured availability for January was 99.5%.
+
+4.8 Archive bucket ARC-7 is encrypted with AES-256 using a provider-managed key.

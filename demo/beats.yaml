@@ -1,0 +1,32 @@
+# Video beat sheet. Placeholders only, demo.* namespace, no timing here.
+# Timing and shot notes live in storyboard.md (not a judged artifact).
+
+beats:
+  - id: mass
+    visual: corpus_stack
+    on_screen: "{demo.doc_count} documents. {demo.clause_count} clauses."
+
+  - id: ledger
+    visual: ledger_card
+    on_screen: "One request. {demo.tokens} tokens in. No chunking, no retrieval."
+    secondary: "case: {demo.case_label}"
+
+  - id: reveal
+    visual: graph_draw
+    on_screen: "{demo.found} contradictions it can prove."
+
+  - id: trap
+    visual: edge_focus
+    on_screen: "{demo.trap_overlap} shared keywords. Top-{demo.top_k} retrieval never returns both across {demo.embed_models} embedding models."
+
+  - id: ablation
+    visual: table
+    on_screen: "Retrieval {demo.retrieval_found}/{demo.keyed}. Full context {demo.found}/{demo.keyed}."
+
+  - id: adjudication
+    visual: verdict_click
+    on_screen: "Every edge is reviewable."
+
+  - id: endcard
+    visual: end_card
+    on_screen: "{demo.name} - {demo.repo_url}"

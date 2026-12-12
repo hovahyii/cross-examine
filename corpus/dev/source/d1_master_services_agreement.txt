@@ -1,0 +1,17 @@
+# Master Services Agreement
+
+1.1 This Agreement takes effect on 1 March 2026 and continues for an initial term of twenty-four months.
+
+1.2 The Supplier shall give the Customer at least ten (10) business days' written notice before any planned maintenance that may interrupt the Service.
+
+1.3 Support is available during Business Hours, defined as 09:00 to 18:00 on weekdays.
+
+1.4 Following termination, the Supplier shall delete all Customer Data within thirty (30) days.
+
+1.5 The Supplier may engage subcontractors only with the Customer's prior written consent.
+
+1.6 The Customer shall pay each invoice within thirty (30) days of receipt.
+
+1.7 The Supplier's aggregate liability is limited to the fees paid in the twelve months preceding the claim.
+
+1.8 Notwithstanding clause 1.7, the liability limit does not apply to fraud or wilful misconduct.

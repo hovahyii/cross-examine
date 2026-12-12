@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "detect/run.schema.json",
+  "title": "Cross-Examine run ledger entry",
+  "description": "One JSON per run, written by the harness, never by the model. Counters are emitted by the single network egress module so they cannot be assembled after the fact. The ledger card renders case: {split}/{case_id}.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "case_id",
+    "split",
+    "condition",
+    "model",
+    "counters",
+    "tokens",
+    "prompt_template_sha",
+    "corpus_sha",
+    "prompt_sha",
+    "response_sha",
+    "started_at",
+    "finished_at",
+    "latency_ms",
+    "http_status",
+    "validation",
+    "coverage",
+    "graph_file"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "run_id": { "type": "string", "pattern": "^[A-Za-z0-9._:+-]{8,128}$" },
+    "case_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+    "split": { "enum": ["dev", "test"] },
+    "condition": {
+      "enum": ["full_context", "retrieval_top5", "retrieval_top20", "agentic"]
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "name"],
+      "properties": {
+        "provider": { "const": "subq" },
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "counters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_calls", "http_attempts"],
+      "properties": {
+        "model_calls": { "type": "integer", "minimum": 1 },
+        "http_attempts": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["in", "out"],
+      "properties": {
+        "in": { "type": "integer", "minimum": 0 },
+        "out": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "prompt_template_sha": { "$ref": "#/$defs/sha256" },
+    "corpus_sha": { "$ref": "#/$defs/sha256" },
+    "prompt_sha": { "$ref": "#/$defs/sha256" },
+    "response_sha": { "$ref": "#/$defs/sha256" },
+    "started_at": { "type": "string", "format": "date-time" },
+    "finished_at": { "type": "string", "format": "date-time" },
+    "latency_ms": { "type": "integer", "minimum": 0 },
+    "http_status": { "type": "integer", "minimum": 100, "maximum": 599 },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valid", "errors"],
+      "properties": {
+        "valid": { "type": "boolean" },
+        "errors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["doc_id", "clauses_parsed", "claims_returned", "complete"],
+        "properties": {
+          "doc_id": { "type": "string" },
+          "clauses_parsed": { "type": "integer", "minimum": 0 },
+          "claims_returned": { "type": "integer", "minimum": 0 },
+          "complete": { "type": "boolean" }
+        }
+      }
+    },
+    "graph_file": { "type": "string", "minLength": 1 }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

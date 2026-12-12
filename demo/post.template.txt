@@ -1,0 +1,7 @@
+One request. {test.tokens_human} tokens. {test.found} contradictions that top-k retrieval can't see.
+
+I fed {test.doc_count} documents into Savant in a single call and asked where they disagree with themselves. Best-effort retrieval found {test.retrieval_found} of {test.keyed}.
+
+{test.repo_url}
+
+#BuiltWithSavant #contest @subquadratic

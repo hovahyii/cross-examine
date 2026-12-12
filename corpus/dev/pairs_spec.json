@@ -1,0 +1,145 @@
+{
+  "parser_version": "1.0.0",
+  "pairs": [
+    {
+      "pair_id": "T1",
+      "class": "contradiction",
+      "stratum": "trap_disjoint_vocab",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": "d1#2",
+      "b": "d2#4",
+      "note": "Maintenance notice: at least ten business days vs forty-eight hours. Demo trap pair; no shared content tokens."
+    },
+    {
+      "pair_id": "T2",
+      "class": "contradiction",
+      "stratum": "numeric_mismatch",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": "d1#4",
+      "b": "d4#2",
+      "note": "Post-termination deletion: within thirty days vs day 60."
+    },
+    {
+      "pair_id": "T3",
+      "class": "contradiction",
+      "stratum": "polarity_modality",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": "d3#1",
+      "b": "d2#5",
+      "note": "MFA for every session without exception vs break-glass use without a second factor."
+    },
+    {
+      "pair_id": "T4",
+      "class": "contradiction",
+      "stratum": "scope_entity",
+      "expected_edge": "contradiction",
+      "severity": "medium",
+      "a": "d1#3",
+      "b": "d2#3",
+      "note": "Support limited to business hours vs a continuously staffed desk."
+    },
+    {
+      "pair_id": "T5",
+      "class": "contradiction",
+      "stratum": "temporal",
+      "expected_edge": "contradiction",
+      "severity": "medium",
+      "a": "d1#1",
+      "b": "d4#1",
+      "note": "Effective date 1 March 2026 vs 15 March 2026."
+    },
+    {
+      "pair_id": "T6",
+      "class": "contradiction",
+      "stratum": "obligation",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": "d1#5",
+      "b": "d4#3",
+      "note": "Subcontracting requires prior written consent vs subcontractors engaged without approval."
+    },
+    {
+      "pair_id": "H1",
+      "class": "hard_negative",
+      "stratum": "equal_value",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d2#2",
+      "b": "d3#3",
+      "note": "Sixty minutes vs one hour: equal durations, different units."
+    },
+    {
+      "pair_id": "H2",
+      "class": "precedence_only",
+      "stratum": "precedence",
+      "expected_edge": "precedence",
+      "severity": "medium",
+      "a": "d1#7",
+      "b": "d1#8",
+      "note": "Liability cap vs the 'notwithstanding' exception: precedence, not contradiction."
+    },
+    {
+      "pair_id": "H3",
+      "class": "hard_negative",
+      "stratum": "superseded",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d4#4",
+      "b": "d3#6",
+      "note": "Retired 2024 rotation rule vs the current 180-day rule."
+    },
+    {
+      "pair_id": "H4",
+      "class": "hard_negative",
+      "stratum": "paraphrase_agreement",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d3#7",
+      "b": "d4#6",
+      "note": "Nightly backup vs a full backup every night at 02:00."
+    },
+    {
+      "pair_id": "H5",
+      "class": "hard_negative",
+      "stratum": "quoted_claim",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d4#5",
+      "b": "d2#8",
+      "note": "Marketing's quoted 'zero downtime' vs maintenance unavailability: attributed, not asserted."
+    },
+    {
+      "pair_id": "H6",
+      "class": "hard_negative",
+      "stratum": "same_number_other_subject",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d1#6",
+      "b": "d3#5",
+      "note": "Thirty-day invoice payment vs thirty-day log retention."
+    },
+    {
+      "pair_id": "H7",
+      "class": "hard_negative",
+      "stratum": "different_entity",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d2#6",
+      "b": "d3#4",
+      "note": "Customer administrators vs supplier personnel, both reviewed quarterly."
+    },
+    {
+      "pair_id": "H8",
+      "class": "hard_negative",
+      "stratum": "target_vs_measurement",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d2#1",
+      "b": "d4#7",
+      "note": "99.5% target vs 99.5% measured: agreement, not conflict."
+    }
+  ]
+}

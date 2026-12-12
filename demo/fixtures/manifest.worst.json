@@ -1,0 +1,26 @@
+{
+  "demo": {
+    "doc_count": 12,
+    "clause_count": 31,
+    "tokens": 4000000,
+    "case_label": "dev/dev-001",
+    "found": 20,
+    "keyed": 20,
+    "retrieval_found": 20,
+    "trap_overlap": 0,
+    "top_k": 5,
+    "embed_models": 2,
+    "name": "Cross-Examine",
+    "repo_url": "https://github.com/hovahyii/contextmaxxing-cross-examine"
+  },
+  "test": {
+    "doc_count": 12,
+    "tokens": 4000000,
+    "tokens_human": "4M",
+    "case_label": "test/test-001",
+    "found": 20,
+    "keyed": 20,
+    "retrieval_found": 20,
+    "repo_url": "https://github.com/hovahyii/contextmaxxing-cross-examine"
+  }
+}

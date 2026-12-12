@@ -1,0 +1,27 @@
+# Entry-form pitch, rendered from the manifest (test.* namespace only).
+# Clauses appear in display order. `drop_order` is the sacrifice order when the
+# rendered pitch exceeds the form limit: first listed is dropped first.
+# Invariant clauses are never dropped.
+
+drop_order: [repo_url, retrieval, reviewability]
+
+clauses:
+  - id: head
+    invariant: true
+    text: "One request over {test.tokens} tokens of {test.doc_count} documents: no chunking, no retrieval."
+
+  - id: body
+    invariant: true
+    text: "Savant reads the whole corpus and returns a graph of claims that contradict each other, each cited to two spans."
+
+  - id: retrieval
+    invariant: false
+    text: "Best-effort top-k retrieval finds {test.retrieval_found} of {test.keyed}; full context finds {test.found}."
+
+  - id: reviewability
+    invariant: false
+    text: "Every edge is reviewable."
+
+  - id: repo_url
+    invariant: false
+    text: "{test.repo_url}"
