@@ -1,0 +1,175 @@
+{
+  "parser_version": "1.0.0",
+  "pairs": [
+    {
+      "pair_id": "C1",
+      "class": "contradiction",
+      "stratum": "trap_shared_vocab",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": "d3#1",
+      "b": "d2#5",
+      "note": "MFA for every session without exception vs break-glass use without a second factor. Shares the tokens 'factor' and 'without'; the conflict is in the modality, not the vocabulary."
+    },
+    {
+      "pair_id": "C2",
+      "class": "contradiction",
+      "stratum": "trap_disjoint_vocab",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": "d3#5",
+      "b": "d5#4",
+      "note": "Key rotation every one hundred eighty days vs annual replacement of cryptographic material: same subject, zero shared content tokens."
+    },
+    {
+      "pair_id": "C3",
+      "class": "contradiction",
+      "stratum": "numeric_mismatch",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": "d1#2",
+      "b": "d2#4",
+      "note": "Maintenance notice: at least twenty business days vs forty-eight hours ahead."
+    },
+    {
+      "pair_id": "C4",
+      "class": "contradiction",
+      "stratum": "temporal",
+      "expected_edge": "contradiction",
+      "severity": "medium",
+      "a": "d1#1",
+      "b": "d4#1",
+      "note": "Effective date 1 April 2026 vs 15 April 2026 recorded in the billing system."
+    },
+    {
+      "pair_id": "C5",
+      "class": "contradiction",
+      "stratum": "obligation",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": "d1#7",
+      "b": "d4#3",
+      "note": "Subcontractors require prior written consent vs subcontractors engaged directly without Customer approval."
+    },
+    {
+      "pair_id": "C6",
+      "class": "contradiction",
+      "stratum": "scope_entity",
+      "expected_edge": "contradiction",
+      "severity": "medium",
+      "a": "d1#3",
+      "b": "d4#9",
+      "note": "Equipment housed in cages C-12 and C-14 vs all equipment installed in cage C-12 only."
+    },
+    {
+      "pair_id": "C7",
+      "class": "contradiction",
+      "stratum": "numeric_mismatch",
+      "expected_edge": "contradiction",
+      "severity": "medium",
+      "a": "d3#6",
+      "b": "d5#8",
+      "note": "Audit log retention: thirty days vs one year."
+    },
+    {
+      "pair_id": "N1",
+      "class": "hard_negative",
+      "stratum": "equal_value",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d2#2",
+      "b": "d5#3",
+      "note": "Fifteen minutes vs a quarter hour: equal response values for severity-one."
+    },
+    {
+      "pair_id": "N2",
+      "class": "hard_negative",
+      "stratum": "same_number_other_subject",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d1#9",
+      "b": "d3#6",
+      "note": "Thirty-day breach cure period vs thirty-day log retention: same number, unrelated subjects."
+    },
+    {
+      "pair_id": "N3",
+      "class": "hard_negative",
+      "stratum": "superseded",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d4#4",
+      "b": "d3#4",
+      "note": "Retired 2024 access-review rule vs the current quarterly review: the old rule is not a live claim."
+    },
+    {
+      "pair_id": "N4",
+      "class": "hard_negative",
+      "stratum": "paraphrase_agreement",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d3#7",
+      "b": "d4#6",
+      "note": "Nightly backups vs a full backup every night at 02:00: agreement, not conflict."
+    },
+    {
+      "pair_id": "N5",
+      "class": "hard_negative",
+      "stratum": "quoted_claim",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d4#5",
+      "b": "d2#8",
+      "note": "Marketing's quoted 'zero interruption power' vs maintenance unavailability: attributed, not asserted."
+    },
+    {
+      "pair_id": "N6",
+      "class": "hard_negative",
+      "stratum": "different_entity",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d2#6",
+      "b": "d3#4",
+      "note": "Customer administrators vs supplier personnel, both reviewed quarterly."
+    },
+    {
+      "pair_id": "N7",
+      "class": "hard_negative",
+      "stratum": "target_vs_measurement",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d2#1",
+      "b": "d4#7",
+      "note": "99.95% availability target vs 99.95% measured: agreement."
+    },
+    {
+      "pair_id": "N8",
+      "class": "hard_negative",
+      "stratum": "capacity_vs_load",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d1#8",
+      "b": "d4#10",
+      "note": "2.4 MW reserved capacity vs 1.8 MW peak measured load: capacity and load are compatible."
+    },
+    {
+      "pair_id": "P1",
+      "class": "precedence_only",
+      "stratum": "precedence",
+      "expected_edge": "precedence",
+      "severity": "medium",
+      "a": "d1#4",
+      "b": "d1#5",
+      "note": "Liability cap vs the 'notwithstanding' carve-out: precedence, not contradiction."
+    },
+    {
+      "pair_id": "P2",
+      "class": "precedence_only",
+      "stratum": "precedence",
+      "expected_edge": "precedence",
+      "severity": "medium",
+      "a": "d2#7",
+      "b": "d5#6",
+      "note": "Escalation matrix prevails over the section 2 response targets."
+    }
+  ]
+}

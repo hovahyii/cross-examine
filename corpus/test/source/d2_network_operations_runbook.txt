@@ -1,0 +1,17 @@
+# Network Operations Runbook
+
+2.1 The monthly network availability target is 99.95%.
+
+2.2 Severity-1 incidents are acknowledged within fifteen minutes.
+
+2.3 The network operations centre is staffed continuously, twenty-four hours a day, every day.
+
+2.4 Planned upkeep windows are announced forty-eight hours ahead of each maintenance slot.
+
+2.5 During a declared incident, engineers may use the break-glass account without a second factor.
+
+2.6 Customer administrators have their access reviewed quarterly.
+
+2.7 Severity-2 incidents are acknowledged within four hours.
+
+2.8 The backbone is unavailable during maintenance windows.

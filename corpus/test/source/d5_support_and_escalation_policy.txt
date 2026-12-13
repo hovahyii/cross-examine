@@ -1,0 +1,17 @@
+# Support and Escalation Policy
+
+5.1 Support is available during Business Hours, defined as 09:00 to 18:00 on weekdays.
+
+5.2 Site passes remain valid for six months before renewal is mandatory.
+
+5.3 A technician must be paged within a quarter hour of a severity-one alert.
+
+5.4 Cryptographic material is replaced annually.
+
+5.5 The service desk operates continuously, twenty-four hours a day, every day.
+
+5.6 For all severities the escalation matrix prevails over the response targets in section 2.
+
+5.7 Scheduled maintenance is excluded from availability calculations.
+
+5.8 Audit records are kept for one year.

@@ -1,0 +1,492 @@
+{
+  "key_version": "1.0.0",
+  "split": "test",
+  "parser_version": "1.0.0",
+  "docs": [
+    {
+      "doc_id": "d1",
+      "sha256": "e14920ca6d054aadd1626d0bc3ed9b051b6ef94561f0246222ecb31ac07f20b8",
+      "clauses": 9
+    },
+    {
+      "doc_id": "d2",
+      "sha256": "d9c8bc20219abf8034303bbceb14680024194bd529510ae522d735cf46843607",
+      "clauses": 8
+    },
+    {
+      "doc_id": "d3",
+      "sha256": "749fd0b2bc32ab39a780d08b67ceb8d52715d8ee34847b04fb0179b8fa0a9a51",
+      "clauses": 8
+    },
+    {
+      "doc_id": "d4",
+      "sha256": "310722ec27e1316c723ffa950676f16aa549daef1c73ee2031ba7704a07e1e0d",
+      "clauses": 10
+    },
+    {
+      "doc_id": "d5",
+      "sha256": "4370670fd40a10cd2773c782ca1d34274708505ece07a827a66a48f4b3c8a53d",
+      "clauses": 8
+    }
+  ],
+  "summary": {
+    "contradiction": 7,
+    "hard_negative": 8,
+    "precedence_only": 2
+  },
+  "pairs": [
+    {
+      "pair_id": "C1",
+      "class": "contradiction",
+      "stratum": "trap_shared_vocab",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": {
+        "doc_id": "d3",
+        "ordinal": 1,
+        "clause_id": "749fd0b2:21-143",
+        "text_sha256": "aef35c91ced7a12d65f986cfd2f8f22de88a4c5f3a3244d3aa22106e2e985e5a"
+      },
+      "b": {
+        "doc_id": "d2",
+        "ordinal": 5,
+        "clause_id": "d9c8bc20:341-439",
+        "text_sha256": "68827d65b53a7551877ed6581d5c6a73847479d96bc8ce944c99aeb1d1ee0a3b"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "factor",
+          "without"
+        ],
+        "jaccard": 0.1053
+      },
+      "note": "MFA for every session without exception vs break-glass use without a second factor. Shares the tokens 'factor' and 'without'; the conflict is in the modality, not the vocabulary."
+    },
+    {
+      "pair_id": "C2",
+      "class": "contradiction",
+      "stratum": "trap_disjoint_vocab",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": {
+        "doc_id": "d3",
+        "ordinal": 5,
+        "clause_id": "749fd0b2:353-415",
+        "text_sha256": "9f44e904be541ae7b11dc0c8bb78191181d47583b729fcc770642bb902ded678"
+      },
+      "b": {
+        "doc_id": "d5",
+        "ordinal": 4,
+        "clause_id": "4370670f:274-322",
+        "text_sha256": "afb2e72042e26b58538388261ca4aaac7bed315fe5b6b1acca6e5254bb8a88ee"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [],
+        "jaccard": 0.0
+      },
+      "note": "Key rotation every one hundred eighty days vs annual replacement of cryptographic material: same subject, zero shared content tokens."
+    },
+    {
+      "pair_id": "C3",
+      "class": "contradiction",
+      "stratum": "numeric_mismatch",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 2,
+        "clause_id": "e14920ca:138-280",
+        "text_sha256": "156d5e0f50a5f45999f92f3b9b024f8b2d8ea21414f91ab9e7b80795e23a43b5"
+      },
+      "b": {
+        "doc_id": "d2",
+        "ordinal": 4,
+        "clause_id": "d9c8bc20:249-339",
+        "text_sha256": "556475195e8719ca5c57ca07f741d83ffeb6d08a959c65519454e1db1052dd28"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "planned"
+        ],
+        "jaccard": 0.0455
+      },
+      "note": "Maintenance notice: at least twenty business days vs forty-eight hours ahead."
+    },
+    {
+      "pair_id": "C4",
+      "class": "contradiction",
+      "stratum": "temporal",
+      "expected_edge": "contradiction",
+      "severity": "medium",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 1,
+        "clause_id": "e14920ca:33-136",
+        "text_sha256": "689bcad959ec3161ef4201f8f203015362efa143491ff929ef3d0a5b7abef6b5"
+      },
+      "b": {
+        "doc_id": "d4",
+        "ordinal": 1,
+        "clause_id": "310722ec:26-106",
+        "text_sha256": "364979eb59641a6a2ed029d10012d5efc41a33e8e9a3eec9b737a65ed9304cc3"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "2026",
+          "april"
+        ],
+        "jaccard": 0.1053
+      },
+      "note": "Effective date 1 April 2026 vs 15 April 2026 recorded in the billing system."
+    },
+    {
+      "pair_id": "C5",
+      "class": "contradiction",
+      "stratum": "obligation",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 7,
+        "clause_id": "e14920ca:671-761",
+        "text_sha256": "729ebe691d532e29370d7f1efa89d9b427a8daf330cf70f1eb95ceb73313617d"
+      },
+      "b": {
+        "doc_id": "d4",
+        "ordinal": 3,
+        "clause_id": "310722ec:201-313",
+        "text_sha256": "f452cfae5d10759e9e349fdf0dc7492a38adcd93d5985a9a63e0d86991ab7416"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "customer",
+          "subcontractors",
+          "supplier"
+        ],
+        "jaccard": 0.1875
+      },
+      "note": "Subcontractors require prior written consent vs subcontractors engaged directly without Customer approval."
+    },
+    {
+      "pair_id": "C6",
+      "class": "contradiction",
+      "stratum": "scope_entity",
+      "expected_edge": "contradiction",
+      "severity": "medium",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 3,
+        "clause_id": "e14920ca:282-368",
+        "text_sha256": "96f6464ac2b18a2573ea3fbe439161bb42ce85249754d96740587ecc0e2e2d18"
+      },
+      "b": {
+        "doc_id": "d4",
+        "ordinal": 9,
+        "clause_id": "310722ec:699-757",
+        "text_sha256": "f80798dba6de66c2e45e6019514811457be74a316cb11d8cb994c05dc019cb15"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "12",
+          "c",
+          "customer",
+          "equipment"
+        ],
+        "jaccard": 0.3077
+      },
+      "note": "Equipment housed in cages C-12 and C-14 vs all equipment installed in cage C-12 only."
+    },
+    {
+      "pair_id": "C7",
+      "class": "contradiction",
+      "stratum": "numeric_mismatch",
+      "expected_edge": "contradiction",
+      "severity": "medium",
+      "a": {
+        "doc_id": "d3",
+        "ordinal": 6,
+        "clause_id": "749fd0b2:417-461",
+        "text_sha256": "1d77fa0d65ab6fdeee22516f15d1d816b4a626d8a02e0cf83b59bec17ae311f5"
+      },
+      "b": {
+        "doc_id": "d5",
+        "ordinal": 8,
+        "clause_id": "4370670f:571-611",
+        "text_sha256": "936972448ab0cbdedfd78eae397c3ba36da9be2d4f3dd527287373fc481d6317"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "audit"
+        ],
+        "jaccard": 0.1111
+      },
+      "note": "Audit log retention: thirty days vs one year."
+    },
+    {
+      "pair_id": "N1",
+      "class": "hard_negative",
+      "stratum": "equal_value",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d2",
+        "ordinal": 2,
+        "clause_id": "d9c8bc20:86-151",
+        "text_sha256": "f978bf13d98cbee31de8562505e7554441f400499b5e76586bd124d582b9b3d3"
+      },
+      "b": {
+        "doc_id": "d5",
+        "ordinal": 3,
+        "clause_id": "4370670f:195-272",
+        "text_sha256": "77d33d8e3628c529c71e2e5424683c350c453b084c8dc355e7aff4decd694354"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "severity"
+        ],
+        "jaccard": 0.0769
+      },
+      "note": "Fifteen minutes vs a quarter hour: equal response values for severity-one."
+    },
+    {
+      "pair_id": "N2",
+      "class": "hard_negative",
+      "stratum": "same_number_other_subject",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 9,
+        "clause_id": "e14920ca:846-941",
+        "text_sha256": "9ae2fd22e3ab88c87c65438521fd1633d146a7c14a5478dd89cdd56b9ed51ee5"
+      },
+      "b": {
+        "doc_id": "d3",
+        "ordinal": 6,
+        "clause_id": "749fd0b2:417-461",
+        "text_sha256": "1d77fa0d65ab6fdeee22516f15d1d816b4a626d8a02e0cf83b59bec17ae311f5"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "days",
+          "thirty"
+        ],
+        "jaccard": 0.1429
+      },
+      "note": "Thirty-day breach cure period vs thirty-day log retention: same number, unrelated subjects."
+    },
+    {
+      "pair_id": "N3",
+      "class": "hard_negative",
+      "stratum": "superseded",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d4",
+        "ordinal": 4,
+        "clause_id": "310722ec:315-394",
+        "text_sha256": "2850e0aa979721c74703ccd0a2c1c669d5c79f2b72bd25276d10db8bd58aaae9"
+      },
+      "b": {
+        "doc_id": "d3",
+        "ordinal": 4,
+        "clause_id": "749fd0b2:291-351",
+        "text_sha256": "a21d6fc5dc8b369e38097283b59dc7b3bca5c726ae5473b2d58c9ac4fb055839"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "access"
+        ],
+        "jaccard": 0.0667
+      },
+      "note": "Retired 2024 access-review rule vs the current quarterly review: the old rule is not a live claim."
+    },
+    {
+      "pair_id": "N4",
+      "class": "hard_negative",
+      "stratum": "paraphrase_agreement",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d3",
+        "ordinal": 7,
+        "clause_id": "749fd0b2:463-493",
+        "text_sha256": "f0a1332f9af8ebe56ca6867f9e84a9d393d8acc7a07d2f21a60f85debe434bc9"
+      },
+      "b": {
+        "doc_id": "d4",
+        "ordinal": 6,
+        "clause_id": "310722ec:502-554",
+        "text_sha256": "c262725b8379aa0e55946fd9715f62ad13fca5976938060233b3ac08ea93b715"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [],
+        "jaccard": 0.0
+      },
+      "note": "Nightly backups vs a full backup every night at 02:00: agreement, not conflict."
+    },
+    {
+      "pair_id": "N5",
+      "class": "hard_negative",
+      "stratum": "quoted_claim",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d4",
+        "ordinal": 5,
+        "clause_id": "310722ec:396-500",
+        "text_sha256": "2b5593e493e242a41082331e1e5d0f7fe20c2b6b4677282caad322f0816e454c"
+      },
+      "b": {
+        "doc_id": "d2",
+        "ordinal": 8,
+        "clause_id": "d9c8bc20:570-629",
+        "text_sha256": "12991a0bf5daea1f1ea1f75f09e415597ac207abba1b46a1bcade23e8fda0c60"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [],
+        "jaccard": 0.0
+      },
+      "note": "Marketing's quoted 'zero interruption power' vs maintenance unavailability: attributed, not asserted."
+    },
+    {
+      "pair_id": "N6",
+      "class": "hard_negative",
+      "stratum": "different_entity",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d2",
+        "ordinal": 6,
+        "clause_id": "d9c8bc20:441-506",
+        "text_sha256": "fc3c3cf432530ea3c0e536a873ade0fbfa0b988f467e81bb20c44cc7f3ceb719"
+      },
+      "b": {
+        "doc_id": "d3",
+        "ordinal": 4,
+        "clause_id": "749fd0b2:291-351",
+        "text_sha256": "a21d6fc5dc8b369e38097283b59dc7b3bca5c726ae5473b2d58c9ac4fb055839"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "access",
+          "have",
+          "quarterly",
+          "reviewed"
+        ],
+        "jaccard": 0.5
+      },
+      "note": "Customer administrators vs supplier personnel, both reviewed quarterly."
+    },
+    {
+      "pair_id": "N7",
+      "class": "hard_negative",
+      "stratum": "target_vs_measurement",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d2",
+        "ordinal": 1,
+        "clause_id": "d9c8bc20:30-84",
+        "text_sha256": "a4e7232697c14b1d56f6600fce0049c01442c5440abba6835783bcb351bd674b"
+      },
+      "b": {
+        "doc_id": "d4",
+        "ordinal": 7,
+        "clause_id": "310722ec:556-613",
+        "text_sha256": "1937a2ca8f5c322aa750cdbaeb2e19f01f752227a071a6647f4fb5a2562b9d62"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "95",
+          "99",
+          "availability",
+          "network"
+        ],
+        "jaccard": 0.4444
+      },
+      "note": "99.95% availability target vs 99.95% measured: agreement."
+    },
+    {
+      "pair_id": "N8",
+      "class": "hard_negative",
+      "stratum": "capacity_vs_load",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 8,
+        "clause_id": "e14920ca:763-844",
+        "text_sha256": "55f5173c9f43d87ba3bb968e3d9aa425e64775d2aa4f8f52144621f614be5f16"
+      },
+      "b": {
+        "doc_id": "d4",
+        "ordinal": 10,
+        "clause_id": "310722ec:759-821",
+        "text_sha256": "2c1811248a3cdb6464d28a3a1631661044eefff0bef1344309ca6a819b8206e3"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "measured",
+          "mw",
+          "pdu",
+          "rack"
+        ],
+        "jaccard": 0.25
+      },
+      "note": "2.4 MW reserved capacity vs 1.8 MW peak measured load: capacity and load are compatible."
+    },
+    {
+      "pair_id": "P1",
+      "class": "precedence_only",
+      "stratum": "precedence",
+      "expected_edge": "precedence",
+      "severity": "medium",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 4,
+        "clause_id": "e14920ca:370-478",
+        "text_sha256": "d5578b5f27ef3180758ee96706987d85db4b2acf3d9174fe415ed9543f3ffe37"
+      },
+      "b": {
+        "doc_id": "d1",
+        "ordinal": 5,
+        "clause_id": "e14920ca:480-588",
+        "text_sha256": "ae273b1edc313183c54953d73c9255e57decb316735af7034fb1727917c9c5fd"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "liability"
+        ],
+        "jaccard": 0.0455
+      },
+      "note": "Liability cap vs the 'notwithstanding' carve-out: precedence, not contradiction."
+    },
+    {
+      "pair_id": "P2",
+      "class": "precedence_only",
+      "stratum": "precedence",
+      "expected_edge": "precedence",
+      "severity": "medium",
+      "a": {
+        "doc_id": "d2",
+        "ordinal": 7,
+        "clause_id": "d9c8bc20:508-568",
+        "text_sha256": "b2a84ec4497b2b6c898bb5a9da17f909d6d66563193afdfdbe7d6d5184b2cc4c"
+      },
+      "b": {
+        "doc_id": "d5",
+        "ordinal": 6,
+        "clause_id": "4370670f:405-498",
+        "text_sha256": "c34904d11e373395805a9e1e27927a838347f974b713418ec5c678627172be3f"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "2"
+        ],
+        "jaccard": 0.0667
+      },
+      "note": "Escalation matrix prevails over the section 2 response targets."
+    }
+  ]
+}

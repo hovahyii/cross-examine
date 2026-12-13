@@ -1,0 +1,67 @@
+[
+  {
+    "doc_id": "d1",
+    "source_url": "urn:cross-examine:authored:test:d1",
+    "license": "CC0-1.0",
+    "redistribute": true,
+    "modified": false,
+    "pii": false,
+    "sha256": "e14920ca6d054aadd1626d0bc3ed9b051b6ef94561f0246222ecb31ac07f20b8",
+    "fetched_at": "2026-12-13T00:00:00+08:00",
+    "parser_version": "1.0.0",
+    "fetch_script": null,
+    "notes": "Authored for the test split; CC0-1.0 dedication in corpus/LICENSE."
+  },
+  {
+    "doc_id": "d2",
+    "source_url": "urn:cross-examine:authored:test:d2",
+    "license": "CC0-1.0",
+    "redistribute": true,
+    "modified": false,
+    "pii": false,
+    "sha256": "d9c8bc20219abf8034303bbceb14680024194bd529510ae522d735cf46843607",
+    "fetched_at": "2026-12-13T00:00:00+08:00",
+    "parser_version": "1.0.0",
+    "fetch_script": null,
+    "notes": "Authored for the test split; CC0-1.0 dedication in corpus/LICENSE."
+  },
+  {
+    "doc_id": "d3",
+    "source_url": "urn:cross-examine:authored:test:d3",
+    "license": "CC0-1.0",
+    "redistribute": true,
+    "modified": false,
+    "pii": false,
+    "sha256": "749fd0b2bc32ab39a780d08b67ceb8d52715d8ee34847b04fb0179b8fa0a9a51",
+    "fetched_at": "2026-12-13T00:00:00+08:00",
+    "parser_version": "1.0.0",
+    "fetch_script": null,
+    "notes": "Authored for the test split; CC0-1.0 dedication in corpus/LICENSE."
+  },
+  {
+    "doc_id": "d4",
+    "source_url": "urn:cross-examine:authored:test:d4",
+    "license": "CC0-1.0",
+    "redistribute": true,
+    "modified": false,
+    "pii": false,
+    "sha256": "310722ec27e1316c723ffa950676f16aa549daef1c73ee2031ba7704a07e1e0d",
+    "fetched_at": "2026-12-13T00:00:00+08:00",
+    "parser_version": "1.0.0",
+    "fetch_script": null,
+    "notes": "Authored for the test split; CC0-1.0 dedication in corpus/LICENSE."
+  },
+  {
+    "doc_id": "d5",
+    "source_url": "urn:cross-examine:authored:test:d5",
+    "license": "CC0-1.0",
+    "redistribute": true,
+    "modified": false,
+    "pii": false,
+    "sha256": "4370670fd40a10cd2773c782ca1d34274708505ece07a827a66a48f4b3c8a53d",
+    "fetched_at": "2026-12-13T00:00:00+08:00",
+    "parser_version": "1.0.0",
+    "fetch_script": null,
+    "notes": "Authored for the test split; CC0-1.0 dedication in corpus/LICENSE."
+  }
+]

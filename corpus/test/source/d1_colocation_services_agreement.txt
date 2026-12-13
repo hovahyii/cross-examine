@@ -1,0 +1,19 @@
+# Colocation Services Agreement
+
+1.1 This Agreement takes effect on 1 April 2026 and continues for an initial term of thirty-six months.
+
+1.2 The Supplier shall provide at least twenty (20) business days' written notice before any planned work that may interrupt power or cooling.
+
+1.3 The Customer's equipment is housed in cages C-12 and C-14 at the Cyberjaya campus.
+
+1.4 The Supplier's aggregate liability is limited to the fees paid in the twelve months preceding the claim.
+
+1.5 Notwithstanding clause 1.4, the liability limit does not apply to gross negligence or wilful misconduct.
+
+1.6 The Customer shall pay each invoice within forty-five (45) days of receipt.
+
+1.7 The Supplier may engage subcontractors only with the Customer's prior written consent.
+
+1.8 Power capacity reserved for the Customer is 2.4 MW, measured at the rack PDU.
+
+1.9 Either party may terminate for material breach after thirty (30) days' written cure notice.
