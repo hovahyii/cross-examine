@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.1.0",
+  "case_id": "document-set-audit",
+  "claims": [
+    {
+      "claim_id": "c-0001",
+      "clause_id": "e14920ca:763-844",
+      "span": {
+        "start": 763,
+        "end": 844
+      },
+      "subject": "Power capacity reserved for the Customer at the rack PDU",
+      "predicate": "is",
+      "value": "2.4 MW",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0002",
+      "clause_id": "d9c8bc20:153-247",
+      "span": {
+        "start": 153,
+        "end": 247
+      },
+      "subject": "The network operations centre",
+      "predicate": "is staffed",
+      "value": "continuously, twenty-four hours a day, every day",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0003",
+      "clause_id": "d9c8bc20:441-506",
+      "span": {
+        "start": 441,
+        "end": 506
+      },
+      "subject": "Customer administrators' access",
+      "predicate": "is reviewed",
+      "value": "quarterly",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0004",
+      "clause_id": "749fd0b2:291-351",
+      "span": {
+        "start": 291,
+        "end": 351
+      },
+      "subject": "Supplier personnel's access",
+      "predicate": "is reviewed",
+      "value": "quarterly",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0005",
+      "clause_id": "310722ec:759-821",
+      "span": {
+        "start": 759,
+        "end": 821
+      },
+      "subject": "Peak measured load at the rack PDU",
+      "predicate": "was",
+      "value": "1.8 MW in January",
+      "polarity": "affirmative",
+      "modality": "none"
+    }
+  ],
+  "edges": []
+}

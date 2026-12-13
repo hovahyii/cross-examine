@@ -1,0 +1,74 @@
+{
+  "case_id": "test-001",
+  "condition": "retrieval_top20",
+  "corpus_sha": "8a4bf1477f41b9ddac672179b2fa171ebcdaa8d6acaf7165e236c98f0bb31c7a",
+  "counters": {
+    "http_attempts": 1,
+    "model_calls": 1
+  },
+  "coverage": [
+    {
+      "claims_returned": 6,
+      "clauses_parsed": 9,
+      "complete": true,
+      "doc_id": "d1"
+    },
+    {
+      "claims_returned": 5,
+      "clauses_parsed": 8,
+      "complete": true,
+      "doc_id": "d2"
+    },
+    {
+      "claims_returned": 3,
+      "clauses_parsed": 8,
+      "complete": true,
+      "doc_id": "d3"
+    },
+    {
+      "claims_returned": 4,
+      "clauses_parsed": 10,
+      "complete": true,
+      "doc_id": "d4"
+    },
+    {
+      "claims_returned": 3,
+      "clauses_parsed": 8,
+      "complete": true,
+      "doc_id": "d5"
+    }
+  ],
+  "finished_at": "2026-12-13T10:16:57+00:00",
+  "graph_file": "detect/out/test-001.retrieval_top20.graph.json",
+  "http_status": 200,
+  "latency_ms": 116485,
+  "model": {
+    "name": "subq-savant-1.4",
+    "provider": "subq"
+  },
+  "prompt_sha": "c3d941ea2420f5b04689c6ee3dbea279c39af4b0f4d6f37e536e095e712df942",
+  "prompt_template_sha": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
+  "response_sha": "f1cb75f2ec71727ad79045b7f1a6b3c6eb4fa7167bd8c6c55b710849c5547bcc",
+  "run_id": "run-20261213T101500+0000-test-001-retrieval_top20",
+  "schema_version": "1.0.0",
+  "split": "test",
+  "started_at": "2026-12-13T10:15:00+00:00",
+  "timeout_s": 600,
+  "tokens": {
+    "in": 1349,
+    "out": 14330
+  },
+  "validation": {
+    "errors": [
+      "graph: docset-audit-5docs  version=1.1.0  claims=21  edges=2",
+      "  d1: 9 clauses, 6 claims  ok",
+      "  d2: 8 clauses, 5 claims  ok",
+      "  d3: 8 clauses, 3 claims  ok",
+      "  d4: 10 clauses, 4 claims  ok",
+      "  d5: 8 clauses, 3 claims  ok",
+      "INVALID: 1 error(s)",
+      "  ERROR: duplicate claim signature ('e14920ca:282-368', 282, 368, 'customer equipment', 'housed in cage') x2"
+    ],
+    "valid": false
+  }
+}

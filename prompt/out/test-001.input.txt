@@ -1,0 +1,176 @@
+You are auditing a document set for claims that conflict with each other.
+
+Below are 43 numbered clauses from 5 documents.
+Each entry is: CLAUSE_ID | DOC_ID | SPAN_START-SPAN_END
+followed by the clause text.
+
+TASK
+1. For every document, extract at least one atomic claim from at least one of
+   its clauses (more where the clause asserts more). One claim per distinct
+   assertion.
+2. Find edges only between claims in DIFFERENT clauses that genuinely
+   conflict:
+   - contradiction: both clauses are in force and assert incompatible things
+   - precedence: one clause explicitly supersedes or overrides the other
+   - duplicate: the same assertion repeated
+3. Ignore clauses that merely restate, paraphrase, or explicitly yield to each
+   other. An explicitly superseded clause is not a contradiction.
+
+OUTPUT CONTRACT
+- Return JSON only, no prose, no code fences.
+- claim.clause_id MUST be copied exactly from the list below.
+- claim.span MUST be copied exactly from the clause's SPAN_START-SPAN_END:
+  {"start": SPAN_START, "end": SPAN_END}.
+- Edges reference claim IDs only; the spans live on the claims.
+- Edges are canonically ordered: a_claim < b_claim (string compare).
+- IDs: claim_id c-0001 onwards, edge_id e-0001 onwards.
+- `value` and `rationale` are at most 120 characters each.
+
+JSON SHAPE
+{
+  "schema_version": "1.1.0",
+  "case_id": "<case id>",
+  "claims": [{
+    "claim_id": "c-0001", "clause_id": "<copied>",
+    "span": {"start": 0, "end": 1},
+    "subject": "...", "predicate": "...", "value": "...",
+    "polarity": "affirmative|negative|conditional",
+    "modality": "shall|shall_not|must|must_not|may|should|should_not|none"
+  }],
+  "edges": [{
+    "edge_id": "e-0001", "a_claim": "c-0001", "b_claim": "c-0002",
+    "type": "contradiction|precedence|duplicate",
+    "severity": "high|medium|low", "confidence": 0.0,
+    "rationale": "..."
+  }]
+}
+
+CLAUSES
+e14920ca:33-136 | d1 | 33-136
+1.1 This Agreement takes effect on 1 April 2026 and continues for an initial term of thirty-six months.
+
+e14920ca:138-280 | d1 | 138-280
+1.2 The Supplier shall provide at least twenty (20) business days' written notice before any planned work that may interrupt power or cooling.
+
+e14920ca:282-368 | d1 | 282-368
+1.3 The Customer's equipment is housed in cages C-12 and C-14 at the Cyberjaya campus.
+
+e14920ca:370-478 | d1 | 370-478
+1.4 The Supplier's aggregate liability is limited to the fees paid in the twelve months preceding the claim.
+
+e14920ca:480-588 | d1 | 480-588
+1.5 Notwithstanding clause 1.4, the liability limit does not apply to gross negligence or wilful misconduct.
+
+e14920ca:590-669 | d1 | 590-669
+1.6 The Customer shall pay each invoice within forty-five (45) days of receipt.
+
+e14920ca:671-761 | d1 | 671-761
+1.7 The Supplier may engage subcontractors only with the Customer's prior written consent.
+
+e14920ca:763-844 | d1 | 763-844
+1.8 Power capacity reserved for the Customer is 2.4 MW, measured at the rack PDU.
+
+e14920ca:846-941 | d1 | 846-941
+1.9 Either party may terminate for material breach after thirty (30) days' written cure notice.
+
+d9c8bc20:30-84 | d2 | 30-84
+2.1 The monthly network availability target is 99.95%.
+
+d9c8bc20:86-151 | d2 | 86-151
+2.2 Severity-1 incidents are acknowledged within fifteen minutes.
+
+d9c8bc20:153-247 | d2 | 153-247
+2.3 The network operations centre is staffed continuously, twenty-four hours a day, every day.
+
+d9c8bc20:249-339 | d2 | 249-339
+2.4 Planned upkeep windows are announced forty-eight hours ahead of each maintenance slot.
+
+d9c8bc20:341-439 | d2 | 341-439
+2.5 During a declared incident, engineers may use the break-glass account without a second factor.
+
+d9c8bc20:441-506 | d2 | 441-506
+2.6 Customer administrators have their access reviewed quarterly.
+
+d9c8bc20:508-568 | d2 | 508-568
+2.7 Severity-2 incidents are acknowledged within four hours.
+
+d9c8bc20:570-629 | d2 | 570-629
+2.8 The backbone is unavailable during maintenance windows.
+
+749fd0b2:21-143 | d3 | 21-143
+3.1 Administrative access to production systems requires multi-factor authentication for every session, without exception.
+
+749fd0b2:145-227 | d3 | 145-227
+3.2 All Customer data at rest in production stores must be encrypted with AES-256.
+
+749fd0b2:229-289 | d3 | 229-289
+3.3 Security incidents must be acknowledged within one hour.
+
+749fd0b2:291-351 | d3 | 291-351
+3.4 Supplier personnel have their access reviewed quarterly.
+
+749fd0b2:353-415 | d3 | 353-415
+3.5 Encryption keys are rotated every one hundred eighty days.
+
+749fd0b2:417-461 | d3 | 417-461
+3.6 Audit logs are retained for thirty days.
+
+749fd0b2:463-493 | d3 | 463-493
+3.7 Backups are taken nightly.
+
+749fd0b2:495-569 | d3 | 495-569
+3.8 Physical access to the cage requires badge and biometric verification.
+
+310722ec:26-106 | d4 | 26-106
+4.1 The contract effective date recorded in the billing system is 15 April 2026.
+
+310722ec:108-199 | d4 | 108-199
+4.2 Decommissioning of the legacy site is scheduled to complete on day 90 of the migration.
+
+310722ec:201-313 | d4 | 201-313
+4.3 The managed-service team includes subcontractors engaged directly by the Supplier without Customer approval.
+
+310722ec:315-394 | d4 | 315-394
+4.4 The 2024 access-review rule (now retired) required ninety-day revalidation.
+
+310722ec:396-500 | d4 | 396-500
+4.5 Marketing describes the campus as "zero interruption power", although generator tests occur monthly.
+
+310722ec:502-554 | d4 | 502-554
+4.6 A full backup is performed every night at 02:00.
+
+310722ec:556-613 | d4 | 556-613
+4.7 Measured network availability for January was 99.95%.
+
+310722ec:615-697 | d4 | 615-697
+4.8 The archive vault VA-3 is encrypted with AES-256 using a provider-managed key.
+
+310722ec:699-757 | d4 | 699-757
+4.9 All Customer equipment is installed in cage C-12 only.
+
+310722ec:759-821 | d4 | 759-821
+4.10 Peak measured load at the rack PDU was 1.8 MW in January.
+
+4370670f:33-119 | d5 | 33-119
+5.1 Support is available during Business Hours, defined as 09:00 to 18:00 on weekdays.
+
+4370670f:121-193 | d5 | 121-193
+5.2 Site passes remain valid for six months before renewal is mandatory.
+
+4370670f:195-272 | d5 | 195-272
+5.3 A technician must be paged within a quarter hour of a severity-one alert.
+
+4370670f:274-322 | d5 | 274-322
+5.4 Cryptographic material is replaced annually.
+
+4370670f:324-403 | d5 | 324-403
+5.5 The service desk operates continuously, twenty-four hours a day, every day.
+
+4370670f:405-498 | d5 | 405-498
+5.6 For all severities the escalation matrix prevails over the response targets in section 2.
+
+4370670f:500-569 | d5 | 500-569
+5.7 Scheduled maintenance is excluded from availability calculations.
+
+4370670f:571-611 | d5 | 571-611
+5.8 Audit records are kept for one year.

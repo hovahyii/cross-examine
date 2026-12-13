@@ -1,0 +1,270 @@
+{
+  "calls": [
+    {
+      "finished_at": "2026-12-13T10:16:57+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "graph",
+      "latency_ms": 116485,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "c3d941ea2420f5b04689c6ee3dbea279c39af4b0f4d6f37e536e095e712df942",
+      "response_sha": "f1cb75f2ec71727ad79045b7f1a6b3c6eb4fa7167bd8c6c55b710849c5547bcc",
+      "started_at": "2026-12-13T10:15:00+00:00",
+      "tokens_in": 1349,
+      "tokens_out": 14330
+    }
+  ],
+  "case_id": "test-001",
+  "condition": "retrieval_top20",
+  "counters": {
+    "http_attempts": 1,
+    "latency_ms": 116485,
+    "model_calls": 1,
+    "tokens_in": 1349,
+    "tokens_out": 14330
+  },
+  "graph_file": "detect/out/test-001.retrieval_top20.graph.json",
+  "ledger": "ledger/run-20261213T101500+0000-test-001-retrieval_top20.json",
+  "prompt_clause_ids": [
+    "e14920ca:138-280",
+    "e14920ca:282-368",
+    "e14920ca:370-478",
+    "e14920ca:480-588",
+    "e14920ca:763-844",
+    "d9c8bc20:30-84",
+    "d9c8bc20:86-151",
+    "d9c8bc20:153-247",
+    "d9c8bc20:441-506",
+    "d9c8bc20:508-568",
+    "749fd0b2:145-227",
+    "749fd0b2:229-289",
+    "749fd0b2:291-351",
+    "310722ec:556-613",
+    "310722ec:615-697",
+    "310722ec:699-757",
+    "310722ec:759-821",
+    "4370670f:121-193",
+    "4370670f:195-272",
+    "4370670f:324-403"
+  ],
+  "prompt_sha": "c3d941ea2420f5b04689c6ee3dbea279c39af4b0f4d6f37e536e095e712df942",
+  "prompt_template_sha": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
+  "selected_clauses": [
+    {
+      "best_pair": [
+        "e14920ca:763-844",
+        "310722ec:759-821"
+      ],
+      "bm25_sum": 105.108721,
+      "clause_id": "e14920ca:763-844",
+      "pair_score": 1.12104,
+      "rank": 1
+    },
+    {
+      "best_pair": [
+        "e14920ca:763-844",
+        "310722ec:759-821"
+      ],
+      "bm25_sum": 73.796056,
+      "clause_id": "310722ec:759-821",
+      "pair_score": 1.12104,
+      "rank": 2
+    },
+    {
+      "best_pair": [
+        "d9c8bc20:441-506",
+        "749fd0b2:291-351"
+      ],
+      "bm25_sum": 78.406804,
+      "clause_id": "749fd0b2:291-351",
+      "pair_score": 0.996817,
+      "rank": 3
+    },
+    {
+      "best_pair": [
+        "d9c8bc20:441-506",
+        "749fd0b2:291-351"
+      ],
+      "bm25_sum": 71.390198,
+      "clause_id": "d9c8bc20:441-506",
+      "pair_score": 0.996817,
+      "rank": 4
+    },
+    {
+      "best_pair": [
+        "d9c8bc20:153-247",
+        "4370670f:324-403"
+      ],
+      "bm25_sum": 88.440557,
+      "clause_id": "d9c8bc20:153-247",
+      "pair_score": 0.972662,
+      "rank": 5
+    },
+    {
+      "best_pair": [
+        "d9c8bc20:153-247",
+        "4370670f:324-403"
+      ],
+      "bm25_sum": 62.821869,
+      "clause_id": "4370670f:324-403",
+      "pair_score": 0.972662,
+      "rank": 6
+    },
+    {
+      "best_pair": [
+        "d9c8bc20:30-84",
+        "310722ec:556-613"
+      ],
+      "bm25_sum": 80.924811,
+      "clause_id": "310722ec:556-613",
+      "pair_score": 0.956768,
+      "rank": 7
+    },
+    {
+      "best_pair": [
+        "d9c8bc20:30-84",
+        "310722ec:556-613"
+      ],
+      "bm25_sum": 56.064835,
+      "clause_id": "d9c8bc20:30-84",
+      "pair_score": 0.956768,
+      "rank": 8
+    },
+    {
+      "best_pair": [
+        "e14920ca:282-368",
+        "310722ec:699-757"
+      ],
+      "bm25_sum": 89.268381,
+      "clause_id": "e14920ca:282-368",
+      "pair_score": 0.915611,
+      "rank": 9
+    },
+    {
+      "best_pair": [
+        "e14920ca:282-368",
+        "310722ec:699-757"
+      ],
+      "bm25_sum": 60.624103,
+      "clause_id": "310722ec:699-757",
+      "pair_score": 0.915611,
+      "rank": 10
+    },
+    {
+      "best_pair": [
+        "d9c8bc20:86-151",
+        "d9c8bc20:508-568"
+      ],
+      "bm25_sum": 75.560125,
+      "clause_id": "d9c8bc20:508-568",
+      "pair_score": 0.851298,
+      "rank": 11
+    },
+    {
+      "best_pair": [
+        "d9c8bc20:86-151",
+        "d9c8bc20:508-568"
+      ],
+      "bm25_sum": 74.352025,
+      "clause_id": "d9c8bc20:86-151",
+      "pair_score": 0.851298,
+      "rank": 12
+    },
+    {
+      "best_pair": [
+        "749fd0b2:229-289",
+        "4370670f:195-272"
+      ],
+      "bm25_sum": 74.894755,
+      "clause_id": "4370670f:195-272",
+      "pair_score": 0.833237,
+      "rank": 13
+    },
+    {
+      "best_pair": [
+        "749fd0b2:229-289",
+        "4370670f:195-272"
+      ],
+      "bm25_sum": 65.967829,
+      "clause_id": "749fd0b2:229-289",
+      "pair_score": 0.833237,
+      "rank": 14
+    },
+    {
+      "best_pair": [
+        "749fd0b2:145-227",
+        "310722ec:615-697"
+      ],
+      "bm25_sum": 72.512832,
+      "clause_id": "310722ec:615-697",
+      "pair_score": 0.699608,
+      "rank": 15
+    },
+    {
+      "best_pair": [
+        "749fd0b2:145-227",
+        "310722ec:615-697"
+      ],
+      "bm25_sum": 70.704783,
+      "clause_id": "749fd0b2:145-227",
+      "pair_score": 0.699608,
+      "rank": 16
+    },
+    {
+      "best_pair": [
+        "e14920ca:370-478",
+        "e14920ca:480-588"
+      ],
+      "bm25_sum": 86.117776,
+      "clause_id": "e14920ca:370-478",
+      "pair_score": 0.625421,
+      "rank": 17
+    },
+    {
+      "best_pair": [
+        "e14920ca:370-478",
+        "e14920ca:480-588"
+      ],
+      "bm25_sum": 77.566237,
+      "clause_id": "e14920ca:480-588",
+      "pair_score": 0.625421,
+      "rank": 18
+    },
+    {
+      "best_pair": [
+        "e14920ca:138-280",
+        "4370670f:121-193"
+      ],
+      "bm25_sum": 107.628296,
+      "clause_id": "e14920ca:138-280",
+      "pair_score": 0.622548,
+      "rank": 19
+    },
+    {
+      "best_pair": [
+        "e14920ca:138-280",
+        "4370670f:121-193"
+      ],
+      "bm25_sum": 75.589657,
+      "clause_id": "4370670f:121-193",
+      "pair_score": 0.622548,
+      "rank": 20
+    }
+  ],
+  "split": "test",
+  "top_k": 20,
+  "validation": {
+    "errors": [
+      "graph: docset-audit-5docs  version=1.1.0  claims=21  edges=2",
+      "  d1: 9 clauses, 6 claims  ok",
+      "  d2: 8 clauses, 5 claims  ok",
+      "  d3: 8 clauses, 3 claims  ok",
+      "  d4: 10 clauses, 4 claims  ok",
+      "  d5: 8 clauses, 3 claims  ok",
+      "INVALID: 1 error(s)",
+      "  ERROR: duplicate claim signature ('e14920ca:282-368', 282, 368, 'customer equipment', 'housed in cage') x2"
+    ],
+    "valid": false
+  }
+}

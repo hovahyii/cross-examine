@@ -1,0 +1,96 @@
+{
+  "calls": [
+    {
+      "finished_at": "2026-12-13T10:14:56+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "graph",
+      "latency_ms": 44067,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "fc89e18070954b365c938c0ad8c4b4595309d141dbf9fca3dd7cc37e93f1e936",
+      "response_sha": "e638db68f1820986945c1ce2a5a4227f2caa51869b49c97999a64275f686506c",
+      "started_at": "2026-12-13T10:14:12+00:00",
+      "tokens_in": 742,
+      "tokens_out": 2406
+    }
+  ],
+  "case_id": "test-001",
+  "condition": "retrieval_top5",
+  "counters": {
+    "http_attempts": 1,
+    "latency_ms": 44067,
+    "model_calls": 1,
+    "tokens_in": 742,
+    "tokens_out": 2406
+  },
+  "graph_file": "detect/out/test-001.retrieval_top5.graph.json",
+  "ledger": "ledger/run-20261213T101412+0000-test-001-retrieval_top5.json",
+  "prompt_clause_ids": [
+    "e14920ca:763-844",
+    "d9c8bc20:153-247",
+    "d9c8bc20:441-506",
+    "749fd0b2:291-351",
+    "310722ec:759-821"
+  ],
+  "prompt_sha": "fc89e18070954b365c938c0ad8c4b4595309d141dbf9fca3dd7cc37e93f1e936",
+  "prompt_template_sha": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
+  "selected_clauses": [
+    {
+      "best_pair": [
+        "e14920ca:763-844",
+        "310722ec:759-821"
+      ],
+      "bm25_sum": 105.108721,
+      "clause_id": "e14920ca:763-844",
+      "pair_score": 1.12104,
+      "rank": 1
+    },
+    {
+      "best_pair": [
+        "e14920ca:763-844",
+        "310722ec:759-821"
+      ],
+      "bm25_sum": 73.796056,
+      "clause_id": "310722ec:759-821",
+      "pair_score": 1.12104,
+      "rank": 2
+    },
+    {
+      "best_pair": [
+        "d9c8bc20:441-506",
+        "749fd0b2:291-351"
+      ],
+      "bm25_sum": 78.406804,
+      "clause_id": "749fd0b2:291-351",
+      "pair_score": 0.996817,
+      "rank": 3
+    },
+    {
+      "best_pair": [
+        "d9c8bc20:441-506",
+        "749fd0b2:291-351"
+      ],
+      "bm25_sum": 71.390198,
+      "clause_id": "d9c8bc20:441-506",
+      "pair_score": 0.996817,
+      "rank": 4
+    },
+    {
+      "best_pair": [
+        "d9c8bc20:153-247",
+        "4370670f:324-403"
+      ],
+      "bm25_sum": 88.440557,
+      "clause_id": "d9c8bc20:153-247",
+      "pair_score": 0.972662,
+      "rank": 5
+    }
+  ],
+  "split": "test",
+  "top_k": 5,
+  "validation": {
+    "errors": [],
+    "valid": true
+  }
+}

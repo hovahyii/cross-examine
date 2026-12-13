@@ -90,12 +90,13 @@ Offline tests (no network, no API key):
 python3 eval/test_eval.py
 ```
 
-The test split is refused by `run_condition.py` until CX-2 commits the key
-commitment:
+The test split is refused by `run_condition.py` unless
+`corpus/test/commitment.txt` matches the committed key and clause index
+(pre-registration check). A mismatch aborts before any model call:
 
 ```bash
 python3 eval/run_condition.py --condition retrieval_top5 --split test
-# ABORT_TEST_GATED: ... (exit 2)
+# ABORT_TEST_GATED: key_sha256 mismatch: ... (exit 2)
 ```
 
 ## Outputs per run

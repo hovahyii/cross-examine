@@ -16,8 +16,9 @@ Every call goes through detect/client.py:savant_request, the only egress
 point; there is no retry path. The full_context main path stays in
 detect/client.py.
 
-The test split is off-limits until CX-2 commits the key commitment, so
---split test is refused here.
+The test split is refused unless corpus/test/commitment.txt matches the
+committed key and clause index (the pre-registration check); a mismatch
+aborts before any model call.
 
 .env: when SUBQ_API_KEY is not already in the environment, D:\\Contextmaxxing\\.env
 is loaded quietly if present. The value is never printed or logged.
@@ -109,6 +110,36 @@ def call_model(prompt, api_key, api_url, timeout, counters, label):
         "model": response.get("model"),
     })
     return result, response, text
+
+
+def test_commitment_problem(split_dir=None):
+    """None when corpus/test/commitment.txt matches the key and clause index.
+
+    The test key is pre-registered by hash before any test run; a drifted key
+    or index means the pre-registration is broken and the run must not happen.
+    ``split_dir`` is overridable for offline tests.
+    """
+    split_dir = Path(split_dir) if split_dir else ROOT / "corpus" / "test"
+    commitment_path = split_dir / "commitment.txt"
+    if not commitment_path.is_file():
+        return "corpus/test/commitment.txt is missing"
+    commitment = dict(
+        line.split(": ", 1)
+        for line in commitment_path.read_text(encoding="utf-8").splitlines()
+        if ": " in line
+    )
+    key = json.loads((split_dir / "dev_key.json").read_text(encoding="utf-8"))
+    canonical = json.dumps(key, sort_keys=True, separators=(",", ":"),
+                          ensure_ascii=False).encode("utf-8")
+    key_sha = client.sha256_bytes(canonical)
+    if key_sha != commitment.get("key_sha256"):
+        return (f"key_sha256 mismatch: committed={commitment.get('key_sha256')} "
+                f"recomputed={key_sha}")
+    index_sha = client.sha256_bytes((split_dir / "clauses.jsonl").read_bytes())
+    if index_sha != commitment.get("parse_sha256"):
+        return (f"parse_sha256 mismatch: committed={commitment.get('parse_sha256')} "
+                f"recomputed={index_sha}")
+    return None
 
 
 def require_key():
@@ -435,9 +466,10 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     if args.split == "test":
-        print("ABORT_TEST_GATED: the test split is off-limits until CX-2 commits "
-              "the key commitment", file=sys.stderr)
-        return 2
+        problem = test_commitment_problem()
+        if problem:
+            print(f"ABORT_TEST_GATED: {problem}", file=sys.stderr)
+            return 2
 
     load_env_file(ROOT / ".env")
     api_key = require_key()

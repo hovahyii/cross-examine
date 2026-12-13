@@ -1,0 +1,66 @@
+{
+  "case_ids": [
+    "test-001"
+  ],
+  "code_commit": "730402e8f87aed9c289c442aaf6b9aca85937dda",
+  "code_files": {
+    "detect/client.py": "f5e706360ad5d37010d45f6492d8906d44fa0a088fd3a6a5a00e67dab3285a51",
+    "eval/freeze.py": "98c40e3d2006b23529cfbc806b9bd87acd429d3ca6fe6c73050399488bdebd75",
+    "eval/prompts/agentic_control.txt": "b583820ae27291bbc394916cdf7e2dfde75fbc5b8930cc99a2414f7e72342b91",
+    "eval/retrieval.py": "8340aa181042387d4cb583750ffc3f40c7a4a1931717cc6b52aae338ac98ada8",
+    "eval/run_condition.py": "825525c4498610c288f864e28e6a638c02c376d5b33aff62a104b6cc8f9ef09b",
+    "eval/score.py": "ff4aa270a53251a63d2c2d85dff7da813bd05ed055a6b2213376c80208c65259",
+    "prompt/build_prompt.py": "7b5c80775a3b4bd2a9338d5277c668b527840c81886a594fdf269d9f4ddd4f7d",
+    "prompt/template.txt": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
+    "scripts/run_with_env.py": "08ba1e42377d1faf92f18badde1d98d62fc8e704cd086bfc7f2acbefec3777a7"
+  },
+  "commitment": {
+    "commitment_file": "corpus/test/commitment.txt",
+    "commitment_file_sha256": "308c7359f1d98722d7e7172f205a467f032b82383bea323bc1024a1374c45c17",
+    "committed_key_sha256": "c5b4dcaf548e44d91f62367c7c2e849b643359f79348f2794cd3b82df45ad143",
+    "index_matches": true,
+    "key_file": "corpus/test/dev_key.json",
+    "key_matches": true,
+    "key_sha256": "c5b4dcaf548e44d91f62367c7c2e849b643359f79348f2794cd3b82df45ad143"
+  },
+  "conditions": [
+    "full_context",
+    "retrieval_top5",
+    "retrieval_top20",
+    "agentic"
+  ],
+  "date": "2026-12-13",
+  "failures": [],
+  "files": {
+    "by_stratum.csv": "29afe49f6de6c215183702c58236ca538e3e66d29d8288a2307064d58dae4689",
+    "by_stratum.json": "5b7d060ba523060dbd17b3d9e48fbdb2fc8454730596ea21128018933e14467d",
+    "scores/agentic.json": "0431c40ef8bdb4a53d886153dd9bc0d9e2be8d3efce756e87a557f5447e259b7",
+    "scores/full_context.json": "91099119816d7d91e443087376fcbb1e8d7ba1db0eb4e9d4046ef1f6c4acc08e",
+    "scores/retrieval_top20.json": "6fcd40c7332a7dc50af2853d5e9ffaad743ffd644ce9a006925e5ee59d71934c",
+    "scores/retrieval_top5.json": "ec9d6c3c14a1aad459abcf766de2feef84b8eb6724ef0aa5ae3d794ec03214a3",
+    "summary.csv": "ca68e9de6ebbb2be52e3ce5aa73e7c875cd9d1f7b63872e72b7819c74b79e31b",
+    "summary.json": "ed1f5dbf7d69e56fe153f6631e5692c82fddc86a15e44608b65a47f4e048f82a"
+  },
+  "latest_run_finished_at": "2026-12-13T10:23:38+00:00",
+  "ledger_files": {
+    "ledger/run-20261213T101131+0000-test-001-full_context.json": "9dd91b75f28a323feeaceba6742ee7173ee8266b09f06c9f39b8a7de32068f7c",
+    "ledger/run-20261213T101412+0000-test-001-retrieval_top5.json": "a6add5727386cf638e5073e5d46837cbb6dc1c63cc5c0c683e5ea2bd32d6d57e",
+    "ledger/run-20261213T101500+0000-test-001-retrieval_top20.json": "1d4cf3b673966106666c2d38be497d66aee960e932b16c5b367c2a6169c70029",
+    "ledger/run-20261213T101724+0000-test-001-agentic.json": "2d583a7b6a6dd66ae4d1294aad3bc17875fece0727313310044cceba07a7a7f5"
+  },
+  "model": {
+    "name": "subq-savant-1.4",
+    "provider": "subq"
+  },
+  "runs": {
+    "agentic": "run-20261213T101724+0000-test-001-agentic",
+    "full_context": "run-20261213T101131+0000-test-001-full_context",
+    "retrieval_top20": "run-20261213T101500+0000-test-001-retrieval_top20",
+    "retrieval_top5": "run-20261213T101412+0000-test-001-retrieval_top5"
+  },
+  "schema_version": "1.0.0",
+  "split": "test",
+  "warnings": [
+    "retrieval_top20: graph failed schema validation"
+  ]
+}

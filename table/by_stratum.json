@@ -1,0 +1,470 @@
+{
+  "agentic": {
+    "capacity_vs_load": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "different_entity": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "equal_value": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "numeric_mismatch": {
+      "class": "contradiction",
+      "misses": [
+        "C3",
+        "C7"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 2,
+      "recalled": 0
+    },
+    "obligation": {
+      "class": "contradiction",
+      "misses": [],
+      "pair_recall": 1.0,
+      "pairs": 1,
+      "recalled": 1
+    },
+    "paraphrase_agreement": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "precedence": {
+      "class": "precedence_only",
+      "misses": [
+        "P2"
+      ],
+      "pair_recall": 0.5,
+      "pairs": 2,
+      "recalled": 1
+    },
+    "quoted_claim": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "same_number_other_subject": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "scope_entity": {
+      "class": "contradiction",
+      "misses": [],
+      "pair_recall": 1.0,
+      "pairs": 1,
+      "recalled": 1
+    },
+    "superseded": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "target_vs_measurement": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "temporal": {
+      "class": "contradiction",
+      "misses": [],
+      "pair_recall": 1.0,
+      "pairs": 1,
+      "recalled": 1
+    },
+    "trap_disjoint_vocab": {
+      "class": "contradiction",
+      "misses": [
+        "C2"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 1,
+      "recalled": 0
+    },
+    "trap_shared_vocab": {
+      "class": "contradiction",
+      "misses": [
+        "C1"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 1,
+      "recalled": 0
+    }
+  },
+  "full_context": {
+    "capacity_vs_load": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "different_entity": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "equal_value": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "numeric_mismatch": {
+      "class": "contradiction",
+      "misses": [
+        "C3"
+      ],
+      "pair_recall": 0.5,
+      "pairs": 2,
+      "recalled": 1
+    },
+    "obligation": {
+      "class": "contradiction",
+      "misses": [],
+      "pair_recall": 1.0,
+      "pairs": 1,
+      "recalled": 1
+    },
+    "paraphrase_agreement": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "precedence": {
+      "class": "precedence_only",
+      "misses": [],
+      "pair_recall": 1.0,
+      "pairs": 2,
+      "recalled": 2
+    },
+    "quoted_claim": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "same_number_other_subject": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "scope_entity": {
+      "class": "contradiction",
+      "misses": [],
+      "pair_recall": 1.0,
+      "pairs": 1,
+      "recalled": 1
+    },
+    "superseded": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "target_vs_measurement": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "temporal": {
+      "class": "contradiction",
+      "misses": [],
+      "pair_recall": 1.0,
+      "pairs": 1,
+      "recalled": 1
+    },
+    "trap_disjoint_vocab": {
+      "class": "contradiction",
+      "misses": [],
+      "pair_recall": 1.0,
+      "pairs": 1,
+      "recalled": 1
+    },
+    "trap_shared_vocab": {
+      "class": "contradiction",
+      "misses": [],
+      "pair_recall": 1.0,
+      "pairs": 1,
+      "recalled": 1
+    }
+  },
+  "retrieval_top20": {
+    "capacity_vs_load": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "different_entity": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "equal_value": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "numeric_mismatch": {
+      "class": "contradiction",
+      "misses": [
+        "C3",
+        "C7"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 2,
+      "recalled": 0
+    },
+    "obligation": {
+      "class": "contradiction",
+      "misses": [
+        "C5"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 1,
+      "recalled": 0
+    },
+    "paraphrase_agreement": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "precedence": {
+      "class": "precedence_only",
+      "misses": [
+        "P2"
+      ],
+      "pair_recall": 0.5,
+      "pairs": 2,
+      "recalled": 1
+    },
+    "quoted_claim": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "same_number_other_subject": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "scope_entity": {
+      "class": "contradiction",
+      "misses": [],
+      "pair_recall": 1.0,
+      "pairs": 1,
+      "recalled": 1
+    },
+    "superseded": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "target_vs_measurement": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "temporal": {
+      "class": "contradiction",
+      "misses": [
+        "C4"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 1,
+      "recalled": 0
+    },
+    "trap_disjoint_vocab": {
+      "class": "contradiction",
+      "misses": [
+        "C2"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 1,
+      "recalled": 0
+    },
+    "trap_shared_vocab": {
+      "class": "contradiction",
+      "misses": [
+        "C1"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 1,
+      "recalled": 0
+    }
+  },
+  "retrieval_top5": {
+    "capacity_vs_load": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "different_entity": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "equal_value": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "numeric_mismatch": {
+      "class": "contradiction",
+      "misses": [
+        "C3",
+        "C7"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 2,
+      "recalled": 0
+    },
+    "obligation": {
+      "class": "contradiction",
+      "misses": [
+        "C5"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 1,
+      "recalled": 0
+    },
+    "paraphrase_agreement": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "precedence": {
+      "class": "precedence_only",
+      "misses": [
+        "P1",
+        "P2"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 2,
+      "recalled": 0
+    },
+    "quoted_claim": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "same_number_other_subject": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "scope_entity": {
+      "class": "contradiction",
+      "misses": [
+        "C6"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 1,
+      "recalled": 0
+    },
+    "superseded": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "target_vs_measurement": {
+      "class": "hard_negative",
+      "false_positive_ids": [],
+      "false_positives": 0,
+      "pairs": 1,
+      "specificity": 1.0
+    },
+    "temporal": {
+      "class": "contradiction",
+      "misses": [
+        "C4"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 1,
+      "recalled": 0
+    },
+    "trap_disjoint_vocab": {
+      "class": "contradiction",
+      "misses": [
+        "C2"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 1,
+      "recalled": 0
+    },
+    "trap_shared_vocab": {
+      "class": "contradiction",
+      "misses": [
+        "C1"
+      ],
+      "pair_recall": 0.0,
+      "pairs": 1,
+      "recalled": 0
+    }
+  }
+}

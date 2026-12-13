@@ -1,0 +1,12 @@
+{
+  "case_id": "test-001",
+  "chars": 6679,
+  "clause_count": 43,
+  "corpus_sha": "8a4bf1477f41b9ddac672179b2fa171ebcdaa8d6acaf7165e236c98f0bb31c7a",
+  "doc_count": 5,
+  "est_tokens_in": 1670,
+  "input_file": "prompt/out/test-001.input.txt",
+  "prompt_sha": "43badc1424cae59d9be3f9806a0bcc818a608132c942032913bae04a1f1189d9",
+  "prompt_template_sha": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
+  "split": "test"
+}

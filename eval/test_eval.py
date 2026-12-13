@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Offline tests for the eval harness: retrieval, scoring, agentic protocol.
 
-No network, no API key, no test-split access.
+No network, no API key, no test-split model runs.
 
   python3 eval/test_eval.py
 """
+import json
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -184,9 +187,20 @@ class AgenticProtocolTest(unittest.TestCase):
         self.assertEqual(action["action"], "answer")
         self.assertFalse(action["parsed"])
 
-    def test_test_split_is_refused(self):
-        self.assertEqual(
-            run_condition.main(["--condition", "retrieval_top5", "--split", "test"]), 2)
+    def test_committed_test_split_passes_the_gate(self):
+        self.assertIsNone(run_condition.test_commitment_problem())
+
+    def test_tampered_test_key_is_refused(self):
+        source = ROOT / "corpus" / "test"
+        with tempfile.TemporaryDirectory() as tmp:
+            split = Path(tmp)
+            shutil.copy(source / "commitment.txt", split / "commitment.txt")
+            shutil.copy(source / "clauses.jsonl", split / "clauses.jsonl")
+            key = json.loads((source / "dev_key.json").read_text(encoding="utf-8"))
+            key["pairs"][0]["note"] = "tampered after pre-registration"
+            (split / "dev_key.json").write_text(json.dumps(key), encoding="utf-8")
+            problem = run_condition.test_commitment_problem(split)
+        self.assertIn("key_sha256 mismatch", problem)
 
 
 if __name__ == "__main__":

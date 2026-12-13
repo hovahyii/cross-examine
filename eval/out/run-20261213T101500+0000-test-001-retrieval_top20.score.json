@@ -1,0 +1,183 @@
+{
+  "graph": "D:\\Contextmaxxing\\detect\\out\\test-001.retrieval_top20.graph.json",
+  "key": "D:\\Contextmaxxing\\corpus\\test\\dev_key.json",
+  "split": "test",
+  "counts": {
+    "claims": 21,
+    "predicted_edges": 2,
+    "keyed_pairs": 17,
+    "positive_pairs": 9,
+    "hard_negative_pairs": 8
+  },
+  "overall": {
+    "pair_recall": 0.222222,
+    "pair_recall_type_matched": 0.222222,
+    "adjudicated_precision": 1.0,
+    "citation_accuracy": 1.0,
+    "hard_negative_specificity": 1.0
+  },
+  "by_class": {
+    "contradiction": {
+      "pairs": 7,
+      "recalled": 1,
+      "pair_recall": 0.142857,
+      "misses": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C7"
+      ]
+    },
+    "hard_negative": {
+      "pairs": 8,
+      "false_positives": 0,
+      "specificity": 1.0,
+      "false_positive_ids": []
+    },
+    "precedence_only": {
+      "pairs": 2,
+      "recalled": 1,
+      "pair_recall": 0.5,
+      "misses": [
+        "P2"
+      ]
+    }
+  },
+  "by_stratum": {
+    "capacity_vs_load": {
+      "class": "hard_negative",
+      "pairs": 1,
+      "false_positives": 0,
+      "specificity": 1.0,
+      "false_positive_ids": []
+    },
+    "different_entity": {
+      "class": "hard_negative",
+      "pairs": 1,
+      "false_positives": 0,
+      "specificity": 1.0,
+      "false_positive_ids": []
+    },
+    "equal_value": {
+      "class": "hard_negative",
+      "pairs": 1,
+      "false_positives": 0,
+      "specificity": 1.0,
+      "false_positive_ids": []
+    },
+    "numeric_mismatch": {
+      "class": "contradiction",
+      "pairs": 2,
+      "recalled": 0,
+      "pair_recall": 0.0,
+      "misses": [
+        "C3",
+        "C7"
+      ]
+    },
+    "obligation": {
+      "class": "contradiction",
+      "pairs": 1,
+      "recalled": 0,
+      "pair_recall": 0.0,
+      "misses": [
+        "C5"
+      ]
+    },
+    "paraphrase_agreement": {
+      "class": "hard_negative",
+      "pairs": 1,
+      "false_positives": 0,
+      "specificity": 1.0,
+      "false_positive_ids": []
+    },
+    "precedence": {
+      "class": "precedence_only",
+      "pairs": 2,
+      "recalled": 1,
+      "pair_recall": 0.5,
+      "misses": [
+        "P2"
+      ]
+    },
+    "quoted_claim": {
+      "class": "hard_negative",
+      "pairs": 1,
+      "false_positives": 0,
+      "specificity": 1.0,
+      "false_positive_ids": []
+    },
+    "same_number_other_subject": {
+      "class": "hard_negative",
+      "pairs": 1,
+      "false_positives": 0,
+      "specificity": 1.0,
+      "false_positive_ids": []
+    },
+    "scope_entity": {
+      "class": "contradiction",
+      "pairs": 1,
+      "recalled": 1,
+      "pair_recall": 1.0,
+      "misses": []
+    },
+    "superseded": {
+      "class": "hard_negative",
+      "pairs": 1,
+      "false_positives": 0,
+      "specificity": 1.0,
+      "false_positive_ids": []
+    },
+    "target_vs_measurement": {
+      "class": "hard_negative",
+      "pairs": 1,
+      "false_positives": 0,
+      "specificity": 1.0,
+      "false_positive_ids": []
+    },
+    "temporal": {
+      "class": "contradiction",
+      "pairs": 1,
+      "recalled": 0,
+      "pair_recall": 0.0,
+      "misses": [
+        "C4"
+      ]
+    },
+    "trap_disjoint_vocab": {
+      "class": "contradiction",
+      "pairs": 1,
+      "recalled": 0,
+      "pair_recall": 0.0,
+      "misses": [
+        "C2"
+      ]
+    },
+    "trap_shared_vocab": {
+      "class": "contradiction",
+      "pairs": 1,
+      "recalled": 0,
+      "pair_recall": 0.0,
+      "misses": [
+        "C1"
+      ]
+    }
+  },
+  "misses": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C7",
+    "P2"
+  ],
+  "false_positive_pairs": [],
+  "accepted_edges": [
+    "e-0001",
+    "e-0002"
+  ],
+  "rejected_edges": []
+}

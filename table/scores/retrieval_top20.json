@@ -1,0 +1,220 @@
+{
+  "case_id": "test-001",
+  "condition": "retrieval_top20",
+  "counters": {
+    "http_attempts": 1,
+    "model_calls": 1
+  },
+  "graph": "detect/out/test-001.retrieval_top20.graph.json",
+  "graph_sha256": "b8b963548bbaaa026e7d21e88bdb43f97f97012a4105e335fb77b6b05cedd296",
+  "http_status": 200,
+  "latency_ms": 116485,
+  "ledger": "ledger/run-20261213T101500+0000-test-001-retrieval_top20.json",
+  "ledger_sha256": "1d4cf3b673966106666c2d38be497d66aee960e932b16c5b367c2a6169c70029",
+  "model": {
+    "name": "subq-savant-1.4",
+    "provider": "subq"
+  },
+  "run_id": "run-20261213T101500+0000-test-001-retrieval_top20",
+  "score": {
+    "accepted_edges": [
+      "e-0001",
+      "e-0002"
+    ],
+    "by_class": {
+      "contradiction": {
+        "misses": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C7"
+        ],
+        "pair_recall": 0.142857,
+        "pairs": 7,
+        "recalled": 1
+      },
+      "hard_negative": {
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 8,
+        "specificity": 1.0
+      },
+      "precedence_only": {
+        "misses": [
+          "P2"
+        ],
+        "pair_recall": 0.5,
+        "pairs": 2,
+        "recalled": 1
+      }
+    },
+    "by_stratum": {
+      "capacity_vs_load": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "different_entity": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "equal_value": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "numeric_mismatch": {
+        "class": "contradiction",
+        "misses": [
+          "C3",
+          "C7"
+        ],
+        "pair_recall": 0.0,
+        "pairs": 2,
+        "recalled": 0
+      },
+      "obligation": {
+        "class": "contradiction",
+        "misses": [
+          "C5"
+        ],
+        "pair_recall": 0.0,
+        "pairs": 1,
+        "recalled": 0
+      },
+      "paraphrase_agreement": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "precedence": {
+        "class": "precedence_only",
+        "misses": [
+          "P2"
+        ],
+        "pair_recall": 0.5,
+        "pairs": 2,
+        "recalled": 1
+      },
+      "quoted_claim": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "same_number_other_subject": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "scope_entity": {
+        "class": "contradiction",
+        "misses": [],
+        "pair_recall": 1.0,
+        "pairs": 1,
+        "recalled": 1
+      },
+      "superseded": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "target_vs_measurement": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "temporal": {
+        "class": "contradiction",
+        "misses": [
+          "C4"
+        ],
+        "pair_recall": 0.0,
+        "pairs": 1,
+        "recalled": 0
+      },
+      "trap_disjoint_vocab": {
+        "class": "contradiction",
+        "misses": [
+          "C2"
+        ],
+        "pair_recall": 0.0,
+        "pairs": 1,
+        "recalled": 0
+      },
+      "trap_shared_vocab": {
+        "class": "contradiction",
+        "misses": [
+          "C1"
+        ],
+        "pair_recall": 0.0,
+        "pairs": 1,
+        "recalled": 0
+      }
+    },
+    "counts": {
+      "claims": 21,
+      "hard_negative_pairs": 8,
+      "keyed_pairs": 17,
+      "positive_pairs": 9,
+      "predicted_edges": 2
+    },
+    "false_positive_pairs": [],
+    "graph": "detect/out/test-001.retrieval_top20.graph.json",
+    "key": "corpus/test/dev_key.json",
+    "misses": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C7",
+      "P2"
+    ],
+    "overall": {
+      "adjudicated_precision": 1.0,
+      "citation_accuracy": 1.0,
+      "hard_negative_specificity": 1.0,
+      "pair_recall": 0.222222,
+      "pair_recall_type_matched": 0.222222
+    },
+    "rejected_edges": [],
+    "split": "test"
+  },
+  "split": "test",
+  "tokens": {
+    "in": 1349,
+    "out": 14330
+  },
+  "validation": {
+    "errors": [
+      "graph: docset-audit-5docs  version=1.1.0  claims=21  edges=2",
+      "  d1: 9 clauses, 6 claims  ok",
+      "  d2: 8 clauses, 5 claims  ok",
+      "  d3: 8 clauses, 3 claims  ok",
+      "  d4: 10 clauses, 4 claims  ok",
+      "  d5: 8 clauses, 3 claims  ok",
+      "INVALID: 1 error(s)",
+      "  ERROR: duplicate claim signature ('e14920ca:282-368', 282, 368, 'customer equipment', 'housed in cage') x2"
+    ],
+    "valid": false
+  }
+}

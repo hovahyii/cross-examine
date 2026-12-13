@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.1.0",
+  "case_id": "docset-audit-5docs",
+  "claims": [
+    {
+      "claim_id": "c-0001",
+      "clause_id": "e14920ca:138-280",
+      "span": {
+        "start": 138,
+        "end": 280
+      },
+      "subject": "Supplier",
+      "predicate": "provide written notice before planned power/cooling work",
+      "value": "at least 20 business days",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0002",
+      "clause_id": "e14920ca:282-368",
+      "span": {
+        "start": 282,
+        "end": 368
+      },
+      "subject": "Customer equipment",
+      "predicate": "housed in cage",
+      "value": "C-12",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0003",
+      "clause_id": "e14920ca:282-368",
+      "span": {
+        "start": 282,
+        "end": 368
+      },
+      "subject": "Customer equipment",
+      "predicate": "housed in cage",
+      "value": "C-14",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0004",
+      "clause_id": "e14920ca:370-478",
+      "span": {
+        "start": 370,
+        "end": 478
+      },
+      "subject": "Supplier aggregate liability",
+      "predicate": "limited to",
+      "value": "fees paid in 12 months preceding claim",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0005",
+      "clause_id": "e14920ca:480-588",
+      "span": {
+        "start": 480,
+        "end": 588
+      },
+      "subject": "Liability limit",
+      "predicate": "does not apply to",
+      "value": "gross negligence or wilful misconduct",
+      "polarity": "negative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0006",
+      "clause_id": "e14920ca:763-844",
+      "span": {
+        "start": 763,
+        "end": 844
+      },
+      "subject": "Power capacity reserved for Customer",
+      "predicate": "is",
+      "value": "2.4 MW at rack PDU",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0007",
+      "clause_id": "d9c8bc20:30-84",
+      "span": {
+        "start": 30,
+        "end": 84
+      },
+      "subject": "Monthly network availability",
+      "predicate": "target",
+      "value": "99.95%",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0008",
+      "clause_id": "d9c8bc20:86-151",
+      "span": {
+        "start": 86,
+        "end": 151
+      },
+      "subject": "Severity-1 incidents",
+      "predicate": "acknowledged within",
+      "value": "15 minutes",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0009",
+      "clause_id": "d9c8bc20:153-247",
+      "span": {
+        "start": 153,
+        "end": 247
+      },
+      "subject": "Network operations centre",
+      "predicate": "staffed",
+      "value": "continuously, 24 hours a day, every day",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0010",
+      "clause_id": "d9c8bc20:441-506",
+      "span": {
+        "start": 441,
+        "end": 506
+      },
+      "subject": "Customer administrators' access",
+      "predicate": "reviewed",
+      "value": "quarterly",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0011",
+      "clause_id": "d9c8bc20:508-568",
+      "span": {
+        "start": 508,
+        "end": 568
+      },
+      "subject": "Severity-2 incidents",
+      "predicate": "acknowledged within",
+      "value": "4 hours",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0012",
+      "clause_id": "749fd0b2:145-227",
+      "span": {
+        "start": 145,
+        "end": 227
+      },
+      "subject": "Customer data at rest in production stores",
+      "predicate": "encrypted with",
+      "value": "AES-256",
+      "polarity": "affirmative",
+      "modality": "must"
+    },
+    {
+      "claim_id": "c-0013",
+      "clause_id": "749fd0b2:229-289",
+      "span": {
+        "start": 229,
+        "end": 289
+      },
+      "subject": "Security incidents",
+      "predicate": "acknowledged within",
+      "value": "1 hour",
+      "polarity": "affirmative",
+      "modality": "must"
+    },
+    {
+      "claim_id": "c-0014",
+      "clause_id": "749fd0b2:291-351",
+      "span": {
+        "start": 291,
+        "end": 351
+      },
+      "subject": "Supplier personnel access",
+      "predicate": "reviewed",
+      "value": "quarterly",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0015",
+      "clause_id": "310722ec:556-613",
+      "span": {
+        "start": 556,
+        "end": 613
+      },
+      "subject": "Measured network availability",
+      "predicate": "was for January",
+      "value": "99.95%",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0016",
+      "clause_id": "310722ec:615-697",
+      "span": {
+        "start": 615,
+        "end": 697
+      },
+      "subject": "Archive vault VA-3",
+      "predicate": "encrypted with",
+      "value": "AES-256 using provider-managed key",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0017",
+      "clause_id": "310722ec:699-757",
+      "span": {
+        "start": 699,
+        "end": 757
+      },
+      "subject": "All Customer equipment",
+      "predicate": "installed in cage",
+      "value": "C-12 only",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0018",
+      "clause_id": "310722ec:759-821",
+      "span": {
+        "start": 759,
+        "end": 821
+      },
+      "subject": "Peak measured load at rack PDU",
+      "predicate": "was in January",
+      "value": "1.8 MW",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0019",
+      "clause_id": "4370670f:121-193",
+      "span": {
+        "start": 121,
+        "end": 193
+      },
+      "subject": "Site passes",
+      "predicate": "valid for",
+      "value": "six months before renewal is mandatory",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0020",
+      "clause_id": "4370670f:195-272",
+      "span": {
+        "start": 195,
+        "end": 272
+      },
+      "subject": "Technician",
+      "predicate": "paged within",
+      "value": "15 minutes of severity-one alert",
+      "polarity": "affirmative",
+      "modality": "must"
+    },
+    {
+      "claim_id": "c-0021",
+      "clause_id": "4370670f:324-403",
+      "span": {
+        "start": 324,
+        "end": 403
+      },
+      "subject": "Service desk",
+      "predicate": "operates",
+      "value": "continuously, 24 hours a day, every day",
+      "polarity": "affirmative",
+      "modality": "none"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "e-0001",
+      "a_claim": "c-0003",
+      "b_claim": "c-0017",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.99,
+      "rationale": "Clause 1.3 lists cages C-12 and C-14; clause 4.9 says all Customer equipment is in C-12 only."
+    },
+    {
+      "edge_id": "e-0002",
+      "a_claim": "c-0004",
+      "b_claim": "c-0005",
+      "type": "precedence",
+      "severity": "high",
+      "confidence": 0.98,
+      "rationale": "Clause 1.5 expressly overrides the 1.4 liability cap for gross negligence or wilful misconduct."
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "calls": [
+    {
+      "finished_at": "2026-12-13T10:18:06+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "control-1",
+      "latency_ms": 41923,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "a45f428f8f71130f22093dd9334455041447cccc4532a580659af7e61dea89e8",
+      "response_sha": "c0fce424249654869f944c3cdb338830fc5766f87608b3d1bef18cd3de684b87",
+      "started_at": "2026-12-13T10:17:24+00:00",
+      "tokens_in": 233,
+      "tokens_out": 1974
+    },
+    {
+      "finished_at": "2026-12-13T10:19:01+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "control-2",
+      "latency_ms": 55342,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "6df54947abc53e50038ad2032b8e8c4b13cdeddeace7887046d6b40f2b65d35d",
+      "response_sha": "45175be9b810625b69f85ccdf41344e198b7e3adf8c25c55d3b382fffa92a939",
+      "started_at": "2026-12-13T10:18:06+00:00",
+      "tokens_in": 555,
+      "tokens_out": 4725
+    },
+    {
+      "finished_at": "2026-12-13T10:19:26+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "control-3",
+      "latency_ms": 25166,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "f244fad1a52fbb99f0859c95542c2fadd43722c48328bd9ee1dadf46fa54ea7b",
+      "response_sha": "85e0e4bdf49dda3b35730b6355246dad2bf055148f02524272900254f2b4ac17",
+      "started_at": "2026-12-13T10:19:01+00:00",
+      "tokens_in": 583,
+      "tokens_out": 1080
+    },
+    {
+      "finished_at": "2026-12-13T10:20:38+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "control-4",
+      "latency_ms": 71527,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "e51e1bcf2197a9fbc86b18a43eaf4d03bfb9883fdb5bc363a9a59dcaee81c216",
+      "response_sha": "682e1b780a5831f1f884bbfc8e2d2611de686497075b4ccb5422805e4a50ef06",
+      "started_at": "2026-12-13T10:19:26+00:00",
+      "tokens_in": 1074,
+      "tokens_out": 3647
+    },
+    {
+      "finished_at": "2026-12-13T10:23:38+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "graph",
+      "latency_ms": 180334,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "97ae6afc75bc34adcf2cb83e197d00849c09487dc4597a15e633f02acc9a3a4f",
+      "response_sha": "ccd7ecafff48433885ccd4fc69a91d00dd3ecc39d51f2e939f685b763dcfa287",
+      "started_at": "2026-12-13T10:20:38+00:00",
+      "tokens_in": 1121,
+      "tokens_out": 10489
+    }
+  ],
+  "case_id": "test-001",
+  "condition": "agentic",
+  "counters": {
+    "http_attempts": 5,
+    "latency_ms": 374292,
+    "model_calls": 5,
+    "tokens_in": 3566,
+    "tokens_out": 21915
+  },
+  "graph_file": "detect/out/test-001.agentic.graph.json",
+  "ledger": "ledger/run-20261213T101724+0000-test-001-agentic.json",
+  "max_calls": 12,
+  "max_queries": 10,
+  "prompt_clause_ids": [
+    "e14920ca:33-136",
+    "e14920ca:138-280",
+    "e14920ca:282-368",
+    "e14920ca:370-478",
+    "e14920ca:480-588",
+    "e14920ca:590-669",
+    "e14920ca:671-761",
+    "e14920ca:846-941",
+    "310722ec:26-106",
+    "310722ec:108-199",
+    "310722ec:201-313",
+    "310722ec:699-757",
+    "4370670f:121-193",
+    "4370670f:324-403",
+    "4370670f:571-611"
+  ],
+  "prompt_sha": "97ae6afc75bc34adcf2cb83e197d00849c09487dc4597a15e633f02acc9a3a4f",
+  "prompt_template_sha": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
+  "queries": [
+    {
+      "hits": [
+        "e14920ca:33-136",
+        "e14920ca:138-280",
+        "e14920ca:282-368",
+        "e14920ca:370-478",
+        "e14920ca:480-588"
+      ],
+      "query": "in the event of a conflict between",
+      "round": 1
+    },
+    {
+      "hits": [
+        "e14920ca:370-478",
+        "e14920ca:480-588",
+        "e14920ca:33-136",
+        "e14920ca:138-280",
+        "e14920ca:282-368"
+      ],
+      "query": "aggregate liability",
+      "round": 2
+    },
+    {
+      "hits": [
+        "e14920ca:33-136",
+        "e14920ca:138-280",
+        "e14920ca:282-368",
+        "e14920ca:370-478",
+        "e14920ca:480-588"
+      ],
+      "query": "governing law jurisdiction",
+      "round": 3
+    },
+    {
+      "hits": [
+        "e14920ca:33-136",
+        "4370670f:121-193",
+        "e14920ca:138-280",
+        "e14920ca:282-368",
+        "e14920ca:370-478"
+      ],
+      "query": "initial term renewal",
+      "round": 3
+    },
+    {
+      "hits": [
+        "e14920ca:370-478",
+        "e14920ca:480-588",
+        "e14920ca:33-136",
+        "e14920ca:138-280",
+        "e14920ca:282-368"
+      ],
+      "query": "limitation of liability",
+      "round": 3
+    },
+    {
+      "hits": [
+        "e14920ca:846-941",
+        "e14920ca:138-280",
+        "e14920ca:33-136",
+        "e14920ca:282-368",
+        "e14920ca:370-478"
+      ],
+      "query": "termination for convenience notice",
+      "round": 3
+    },
+    {
+      "hits": [
+        "4370670f:324-403",
+        "310722ec:201-313",
+        "e14920ca:33-136",
+        "e14920ca:138-280",
+        "e14920ca:282-368"
+      ],
+      "query": "service level credits",
+      "round": 3
+    },
+    {
+      "hits": [
+        "e14920ca:33-136",
+        "310722ec:26-106",
+        "310722ec:108-199",
+        "e14920ca:480-588",
+        "e14920ca:590-669"
+      ],
+      "query": "This Agreement takes effect on 1 April 2026 and continues for an initial term",
+      "round": 4
+    },
+    {
+      "hits": [
+        "e14920ca:370-478",
+        "e14920ca:480-588",
+        "e14920ca:671-761",
+        "e14920ca:138-280",
+        "4370670f:571-611"
+      ],
+      "query": "The Supplier's aggregate liability is limited to the fees paid in the twelve months preceding the claim",
+      "round": 4
+    },
+    {
+      "hits": [
+        "e14920ca:282-368",
+        "310722ec:699-757",
+        "e14920ca:370-478",
+        "e14920ca:671-761",
+        "4370670f:571-611"
+      ],
+      "query": "The Customer's equipment is housed in cages at the campus",
+      "round": 4
+    }
+  ],
+  "queries_used": 10,
+  "query_k": 5,
+  "retrieved_clause_ids": [
+    "e14920ca:33-136",
+    "e14920ca:138-280",
+    "e14920ca:282-368",
+    "e14920ca:370-478",
+    "e14920ca:480-588",
+    "4370670f:121-193",
+    "e14920ca:846-941",
+    "4370670f:324-403",
+    "310722ec:201-313",
+    "310722ec:26-106",
+    "310722ec:108-199",
+    "e14920ca:590-669",
+    "e14920ca:671-761",
+    "4370670f:571-611",
+    "310722ec:699-757"
+  ],
+  "split": "test",
+  "validation": {
+    "errors": [],
+    "valid": true
+  }
+}

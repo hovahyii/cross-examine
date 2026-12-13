@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.1.0",
+  "case_id": "unknown",
+  "claims": [
+    {
+      "claim_id": "c-0001",
+      "clause_id": "e14920ca:33-136",
+      "span": {
+        "start": 33,
+        "end": 136
+      },
+      "subject": "Agreement",
+      "predicate": "takes effect on",
+      "value": "1 April 2026",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0002",
+      "clause_id": "e14920ca:282-368",
+      "span": {
+        "start": 282,
+        "end": 368
+      },
+      "subject": "Customer equipment",
+      "predicate": "is housed in",
+      "value": "cages C-12 and C-14 at Cyberjaya",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0003",
+      "clause_id": "e14920ca:370-478",
+      "span": {
+        "start": 370,
+        "end": 478
+      },
+      "subject": "Supplier aggregate liability",
+      "predicate": "is limited to",
+      "value": "fees paid in the twelve months preceding the claim",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0004",
+      "clause_id": "e14920ca:480-588",
+      "span": {
+        "start": 480,
+        "end": 588
+      },
+      "subject": "liability limit",
+      "predicate": "does not apply to",
+      "value": "gross negligence or wilful misconduct",
+      "polarity": "negative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0005",
+      "clause_id": "e14920ca:671-761",
+      "span": {
+        "start": 671,
+        "end": 761
+      },
+      "subject": "Supplier",
+      "predicate": "may engage subcontractors",
+      "value": "only with Customer prior written consent",
+      "polarity": "affirmative",
+      "modality": "may"
+    },
+    {
+      "claim_id": "c-0006",
+      "clause_id": "310722ec:26-106",
+      "span": {
+        "start": 26,
+        "end": 106
+      },
+      "subject": "contract effective date (billing system)",
+      "predicate": "is recorded as",
+      "value": "15 April 2026",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0007",
+      "clause_id": "310722ec:201-313",
+      "span": {
+        "start": 201,
+        "end": 313
+      },
+      "subject": "managed-service team",
+      "predicate": "includes",
+      "value": "subcontractors engaged directly by Supplier without Customer approval",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0008",
+      "clause_id": "310722ec:699-757",
+      "span": {
+        "start": 699,
+        "end": 757
+      },
+      "subject": "Customer equipment",
+      "predicate": "is installed in",
+      "value": "cage C-12 only",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0009",
+      "clause_id": "4370670f:121-193",
+      "span": {
+        "start": 121,
+        "end": 193
+      },
+      "subject": "site passes",
+      "predicate": "remain valid for",
+      "value": "six months before renewal is mandatory",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0010",
+      "clause_id": "4370670f:324-403",
+      "span": {
+        "start": 324,
+        "end": 403
+      },
+      "subject": "service desk",
+      "predicate": "operates",
+      "value": "twenty-four hours a day, every day",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0011",
+      "clause_id": "4370670f:571-611",
+      "span": {
+        "start": 571,
+        "end": 611
+      },
+      "subject": "audit records",
+      "predicate": "are kept for",
+      "value": "one year",
+      "polarity": "affirmative",
+      "modality": "none"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "e-0001",
+      "a_claim": "c-0001",
+      "b_claim": "c-0006",
+      "type": "contradiction",
+      "severity": "medium",
+      "confidence": 0.8,
+      "rationale": "1.1 sets effective date 1 April 2026; 4.1 records 15 April 2026 in the billing system."
+    },
+    {
+      "edge_id": "e-0002",
+      "a_claim": "c-0002",
+      "b_claim": "c-0008",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.9,
+      "rationale": "1.3 houses equipment in cages C-12 and C-14; 4.9 states cage C-12 only."
+    },
+    {
+      "edge_id": "e-0003",
+      "a_claim": "c-0003",
+      "b_claim": "c-0004",
+      "type": "precedence",
+      "severity": "low",
+      "confidence": 0.55,
+      "rationale": "1.5 explicitly overrides 1.4 for gross negligence via 'Notwithstanding clause 1.4'."
+    },
+    {
+      "edge_id": "e-0004",
+      "a_claim": "c-0005",
+      "b_claim": "c-0007",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.85,
+      "rationale": "1.7 requires prior consent for subcontractors; 4.3 says they were engaged without approval."
+    }
+  ]
+}

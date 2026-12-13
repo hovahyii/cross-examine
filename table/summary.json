@@ -1,0 +1,80 @@
+{
+  "case_ids": [
+    "test-001"
+  ],
+  "conditions": {
+    "agentic": {
+      "adjudicated_precision": 1.0,
+      "case_id": "test-001",
+      "citation_accuracy": 1.0,
+      "claims": 11,
+      "condition": "agentic",
+      "hard_negative_specificity": 1.0,
+      "http_attempts": 5,
+      "latency_ms": 374292,
+      "model_calls": 5,
+      "pair_recall": 0.444444,
+      "pair_recall_type_matched": 0.444444,
+      "predicted_edges": 4,
+      "run_id": "run-20261213T101724+0000-test-001-agentic",
+      "tokens_in": 3566,
+      "tokens_out": 21915,
+      "validation_valid": true
+    },
+    "full_context": {
+      "adjudicated_precision": 0.8,
+      "case_id": "test-001",
+      "citation_accuracy": 1.0,
+      "claims": 43,
+      "condition": "full_context",
+      "hard_negative_specificity": 1.0,
+      "http_attempts": 1,
+      "latency_ms": 151941,
+      "model_calls": 1,
+      "pair_recall": 0.888889,
+      "pair_recall_type_matched": 0.888889,
+      "predicted_edges": 10,
+      "run_id": "run-20261213T101131+0000-test-001-full_context",
+      "tokens_in": 2134,
+      "tokens_out": 23465,
+      "validation_valid": true
+    },
+    "retrieval_top20": {
+      "adjudicated_precision": 1.0,
+      "case_id": "test-001",
+      "citation_accuracy": 1.0,
+      "claims": 21,
+      "condition": "retrieval_top20",
+      "hard_negative_specificity": 1.0,
+      "http_attempts": 1,
+      "latency_ms": 116485,
+      "model_calls": 1,
+      "pair_recall": 0.222222,
+      "pair_recall_type_matched": 0.222222,
+      "predicted_edges": 2,
+      "run_id": "run-20261213T101500+0000-test-001-retrieval_top20",
+      "tokens_in": 1349,
+      "tokens_out": 14330,
+      "validation_valid": false
+    },
+    "retrieval_top5": {
+      "adjudicated_precision": null,
+      "case_id": "test-001",
+      "citation_accuracy": null,
+      "claims": 5,
+      "condition": "retrieval_top5",
+      "hard_negative_specificity": 1.0,
+      "http_attempts": 1,
+      "latency_ms": 44067,
+      "model_calls": 1,
+      "pair_recall": 0.0,
+      "pair_recall_type_matched": 0.0,
+      "predicted_edges": 0,
+      "run_id": "run-20261213T101412+0000-test-001-retrieval_top5",
+      "tokens_in": 742,
+      "tokens_out": 2406,
+      "validation_valid": true
+    }
+  },
+  "split": "test"
+}
