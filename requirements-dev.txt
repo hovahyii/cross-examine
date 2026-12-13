@@ -1,0 +1,3 @@
+# Optional developer/test tooling. The pipeline itself runs on the Python
+# standard library only; see THIRD_PARTY.md for the full inventory.
+jsonschema>=4.20
