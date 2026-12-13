@@ -35,6 +35,8 @@ rewritten silently.
 
 ## Repo and submission
 
+- Public repo: **https://github.com/hovahyii/cross-examine** (pushed `a257afb`;
+  `.gitattributes` normalization `046b08f`). This is the form's `repoUrl` value.
 - Public repo until winners are announced; README explains Savant usage.
 - Two-phase hashing: `submission/frozen.sha256` (intent) and
   `submission/receipt.sha256` (read-back DOM values + post URL + confirmation).

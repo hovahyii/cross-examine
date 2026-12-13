@@ -9,11 +9,12 @@ beats:
   - id: ledger
     visual: ledger_card
     on_screen: "One request. {demo.tokens} tokens in. No chunking, no retrieval."
-    secondary: "case: {demo.case_label}"
+    secondary: "case: {demo.case_label} · {demo.latency_s}s"
 
   - id: reveal
-    visual: graph_draw
+    visual: ledger_replay
     on_screen: "{demo.found} contradictions it can prove."
+    secondary: "replayed from the ledger, not live"
 
   - id: trap
     visual: edge_focus

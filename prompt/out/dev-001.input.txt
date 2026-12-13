@@ -19,19 +19,19 @@ TASK
 OUTPUT CONTRACT
 - Return JSON only, no prose, no code fences.
 - claim.clause_id MUST be copied exactly from the list below.
-- claim.doc_id MUST equal that clause's DOC_ID.
-- claim.span and both evidence spans MUST be copied exactly from the clause's
-  SPAN_START-SPAN_END: {"start": SPAN_START, "end": SPAN_END}.
-- evidence[0] belongs to a_claim's clause; evidence[1] to b_claim's.
+- claim.span MUST be copied exactly from the clause's SPAN_START-SPAN_END:
+  {"start": SPAN_START, "end": SPAN_END}.
+- Edges reference claim IDs only; the spans live on the claims.
 - Edges are canonically ordered: a_claim < b_claim (string compare).
 - IDs: claim_id c-0001 onwards, edge_id e-0001 onwards.
+- `value` and `rationale` are at most 120 characters each.
 
 JSON SHAPE
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "case_id": "<case id>",
   "claims": [{
-    "claim_id": "c-0001", "clause_id": "<copied>", "doc_id": "<copied>",
+    "claim_id": "c-0001", "clause_id": "<copied>",
     "span": {"start": 0, "end": 1},
     "subject": "...", "predicate": "...", "value": "...",
     "polarity": "affirmative|negative|conditional",
@@ -41,10 +41,6 @@ JSON SHAPE
     "edge_id": "e-0001", "a_claim": "c-0001", "b_claim": "c-0002",
     "type": "contradiction|precedence|duplicate",
     "severity": "high|medium|low", "confidence": 0.0,
-    "evidence": [
-      {"clause_id": "<a_claim's clause>", "span": {"start": 0, "end": 1}},
-      {"clause_id": "<b_claim's clause>", "span": {"start": 0, "end": 1}}
-    ],
     "rationale": "..."
   }]
 }

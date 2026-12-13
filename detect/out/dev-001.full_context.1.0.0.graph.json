@@ -1,0 +1,379 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "case-001",
+  "claims": [
+    {
+      "claim_id": "c-0001",
+      "clause_id": "f64d492f:29-133",
+      "doc_id": "d1",
+      "span": {
+        "start": 29,
+        "end": 133
+      },
+      "subject": "Agreement",
+      "predicate": "takes effect on",
+      "value": "1 March 2026",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0002",
+      "clause_id": "f64d492f:135-286",
+      "doc_id": "d1",
+      "span": {
+        "start": 135,
+        "end": 286
+      },
+      "subject": "Supplier",
+      "predicate": "shall give written notice before planned maintenance",
+      "value": "at least 10 business days",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0003",
+      "clause_id": "f64d492f:288-374",
+      "doc_id": "d1",
+      "span": {
+        "start": 288,
+        "end": 374
+      },
+      "subject": "Support",
+      "predicate": "is available during",
+      "value": "Business Hours (09:00-18:00 weekdays)",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0004",
+      "clause_id": "f64d492f:376-471",
+      "doc_id": "d1",
+      "span": {
+        "start": 376,
+        "end": 471
+      },
+      "subject": "Supplier",
+      "predicate": "shall delete all Customer Data following termination within",
+      "value": "30 days",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0005",
+      "clause_id": "f64d492f:473-563",
+      "doc_id": "d1",
+      "span": {
+        "start": 473,
+        "end": 563
+      },
+      "subject": "Supplier",
+      "predicate": "may engage subcontractors",
+      "value": "only with Customer's prior written consent",
+      "polarity": "conditional",
+      "modality": "may"
+    },
+    {
+      "claim_id": "c-0006",
+      "clause_id": "ab32f08a:138-217",
+      "doc_id": "d2",
+      "span": {
+        "start": 138,
+        "end": 217
+      },
+      "subject": "service desk",
+      "predicate": "operates",
+      "value": "continuously, 24 hours a day, every day",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0007",
+      "clause_id": "ab32f08a:219-290",
+      "doc_id": "d2",
+      "span": {
+        "start": 219,
+        "end": 290
+      },
+      "subject": "Routine upkeep",
+      "predicate": "is announced ahead of each window by",
+      "value": "48 hours",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0008",
+      "clause_id": "ab32f08a:292-390",
+      "doc_id": "d2",
+      "span": {
+        "start": 292,
+        "end": 390
+      },
+      "subject": "engineers",
+      "predicate": "may use break-glass account without second factor during declared incident",
+      "value": "permitted",
+      "polarity": "affirmative",
+      "modality": "may"
+    },
+    {
+      "claim_id": "c-0009",
+      "clause_id": "65b5b334:31-153",
+      "doc_id": "d3",
+      "span": {
+        "start": 31,
+        "end": 153
+      },
+      "subject": "Administrative access to production systems",
+      "predicate": "requires multi-factor authentication for every session",
+      "value": "without exception",
+      "polarity": "affirmative",
+      "modality": "must"
+    },
+    {
+      "claim_id": "c-0010",
+      "clause_id": "65b5b334:464-494",
+      "doc_id": "d3",
+      "span": {
+        "start": 464,
+        "end": 494
+      },
+      "subject": "Backups",
+      "predicate": "are taken",
+      "value": "nightly",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0011",
+      "clause_id": "ffa43cef:23-103",
+      "doc_id": "d4",
+      "span": {
+        "start": 23,
+        "end": 103
+      },
+      "subject": "contract effective date in billing system",
+      "predicate": "is",
+      "value": "15 March 2026",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0012",
+      "clause_id": "ffa43cef:105-191",
+      "doc_id": "d4",
+      "span": {
+        "start": 105,
+        "end": 191
+      },
+      "subject": "Post-termination data removal",
+      "predicate": "is scheduled to complete on",
+      "value": "day 60 of the exit plan",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0013",
+      "clause_id": "ffa43cef:193-305",
+      "doc_id": "d4",
+      "span": {
+        "start": 193,
+        "end": 305
+      },
+      "subject": "managed-service team",
+      "predicate": "includes subcontractors engaged directly by Supplier",
+      "value": "without Customer approval",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0014",
+      "clause_id": "ffa43cef:478-530",
+      "doc_id": "d4",
+      "span": {
+        "start": 478,
+        "end": 530
+      },
+      "subject": "full backup",
+      "predicate": "is performed every night at",
+      "value": "02:00",
+      "polarity": "affirmative",
+      "modality": "none"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "e-0001",
+      "a_claim": "c-0001",
+      "b_claim": "c-0011",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "clause_id": "f64d492f:29-133",
+          "span": {
+            "start": 29,
+            "end": 133
+          }
+        },
+        {
+          "clause_id": "ffa43cef:23-103",
+          "span": {
+            "start": 23,
+            "end": 103
+          }
+        }
+      ],
+      "rationale": "Clause 1.1 fixes the effective date as 1 March 2026, whereas clause 4.1 records the billing-system effective date as 15 March 2026."
+    },
+    {
+      "edge_id": "e-0002",
+      "a_claim": "c-0002",
+      "b_claim": "c-0007",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.85,
+      "evidence": [
+        {
+          "clause_id": "f64d492f:135-286",
+          "span": {
+            "start": 135,
+            "end": 286
+          }
+        },
+        {
+          "clause_id": "ab32f08a:219-290",
+          "span": {
+            "start": 219,
+            "end": 290
+          }
+        }
+      ],
+      "rationale": "Clause 1.2 requires at least ten business days' notice for planned maintenance, while clause 2.4 announces routine upkeep only 48 hours ahead."
+    },
+    {
+      "edge_id": "e-0003",
+      "a_claim": "c-0003",
+      "b_claim": "c-0006",
+      "type": "contradiction",
+      "severity": "medium",
+      "confidence": 0.55,
+      "evidence": [
+        {
+          "clause_id": "f64d492f:288-374",
+          "span": {
+            "start": 288,
+            "end": 374
+          }
+        },
+        {
+          "clause_id": "ab32f08a:138-217",
+          "span": {
+            "start": 138,
+            "end": 217
+          }
+        }
+      ],
+      "rationale": "Clause 1.3 limits support to business hours (09:00-18:00 weekdays), but clause 2.3 states the service desk operates 24/7."
+    },
+    {
+      "edge_id": "e-0004",
+      "a_claim": "c-0004",
+      "b_claim": "c-0012",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "clause_id": "f64d492f:376-471",
+          "span": {
+            "start": 376,
+            "end": 471
+          }
+        },
+        {
+          "clause_id": "ffa43cef:105-191",
+          "span": {
+            "start": 105,
+            "end": 191
+          }
+        }
+      ],
+      "rationale": "Clause 1.4 requires Customer Data deletion within 30 days of termination, whereas clause 4.2 schedules removal completion on day 60 of the exit plan."
+    },
+    {
+      "edge_id": "e-0005",
+      "a_claim": "c-0005",
+      "b_claim": "c-0013",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "clause_id": "f64d492f:473-563",
+          "span": {
+            "start": 473,
+            "end": 563
+          }
+        },
+        {
+          "clause_id": "ffa43cef:193-305",
+          "span": {
+            "start": 193,
+            "end": 305
+          }
+        }
+      ],
+      "rationale": "Clause 1.5 permits subcontractors only with the Customer's prior written consent, but clause 4.3 reports subcontractors engaged without Customer approval."
+    },
+    {
+      "edge_id": "e-0006",
+      "a_claim": "c-0008",
+      "b_claim": "c-0009",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "clause_id": "ab32f08a:292-390",
+          "span": {
+            "start": 292,
+            "end": 390
+          }
+        },
+        {
+          "clause_id": "65b5b334:31-153",
+          "span": {
+            "start": 31,
+            "end": 153
+          }
+        }
+      ],
+      "rationale": "Clause 3.1 requires MFA for every production admin session without exception, while clause 2.5 allows break-glass use without a second factor during an incident."
+    },
+    {
+      "edge_id": "e-0007",
+      "a_claim": "c-0010",
+      "b_claim": "c-0014",
+      "type": "duplicate",
+      "severity": "low",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "clause_id": "65b5b334:464-494",
+          "span": {
+            "start": 464,
+            "end": 494
+          }
+        },
+        {
+          "clause_id": "ffa43cef:478-530",
+          "span": {
+            "start": 478,
+            "end": 530
+          }
+        }
+      ],
+      "rationale": "Clause 3.7 says backups are taken nightly and clause 4.6 says a full backup runs every night at 02:00; the nightly-backup assertion is repeated."
+    }
+  ]
+}

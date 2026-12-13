@@ -22,7 +22,12 @@ memory. Source: https://subq.ai/contextmax/rules
 - [ ] `git ls-remote <remote>` verifies the remote before any push (do not
       discover a bad remote through a hanging push).
 - [ ] If the credential helper stalls, bypass it for the push.
-- [ ] Push `main`; record the public repo URL for the form.
+- [x] Push `main`; record the public repo URL for the form.
+      Value: https://github.com/hovahyii/cross-examine
+- [x] Clone test at `046b08f`: fresh clone of the public repo rebuilds the
+      corpus byte-identically (`git status --porcelain` empty) and
+      `validate_key.py` prints `VALID`; `git ls-files --eol` shows `i/lf w/lf`
+      with `attr/text=auto eol=lf`.
 
 ## Pre-submission
 

@@ -1,0 +1,58 @@
+{
+  "case_id": "dev-001",
+  "condition": "full_context",
+  "corpus_sha": "9020224e7d4ca172645ffa479d25db4bdeebd21fe365db6abfc4001716d2e317",
+  "counters": {
+    "http_attempts": 1,
+    "model_calls": 1
+  },
+  "coverage": [
+    {
+      "claims_returned": 7,
+      "clauses_parsed": 8,
+      "complete": true,
+      "doc_id": "d1"
+    },
+    {
+      "claims_returned": 8,
+      "clauses_parsed": 8,
+      "complete": true,
+      "doc_id": "d2"
+    },
+    {
+      "claims_returned": 7,
+      "clauses_parsed": 7,
+      "complete": true,
+      "doc_id": "d3"
+    },
+    {
+      "claims_returned": 8,
+      "clauses_parsed": 8,
+      "complete": true,
+      "doc_id": "d4"
+    }
+  ],
+  "finished_at": "2026-12-13T09:04:03+00:00",
+  "graph_file": "detect/out/dev-001.full_context.graph.json",
+  "http_status": 200,
+  "latency_ms": 285682,
+  "model": {
+    "name": "subq-savant-1.4",
+    "provider": "subq"
+  },
+  "prompt_sha": "a3b695aa390d6636ca227ff0036964f15dc231f14e572d392f06e631484d7a78",
+  "prompt_template_sha": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
+  "response_sha": "9355a1e271b1061eff39fc18f06f181b29158160a0e2d50881ff36fb23ffe97d",
+  "run_id": "run-20261213T085917+0000-dev-001-full_context",
+  "schema_version": "1.0.0",
+  "split": "dev",
+  "started_at": "2026-12-13T08:59:17+00:00",
+  "tokens": {
+    "in": 1662,
+    "out": 16357
+  },
+  "validation": {
+    "errors": [],
+    "valid": true
+  }
+}

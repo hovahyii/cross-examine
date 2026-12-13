@@ -1,12 +1,12 @@
 {
   "case_id": "dev-001",
-  "chars": 5556,
+  "chars": 5342,
   "clause_count": 31,
   "corpus_sha": "9020224e7d4ca172645ffa479d25db4bdeebd21fe365db6abfc4001716d2e317",
   "doc_count": 4,
-  "est_tokens_in": 1389,
+  "est_tokens_in": 1336,
   "input_file": "prompt/out/dev-001.input.txt",
-  "prompt_sha": "f1641ed1c2ed7cd9cd4b491fd6477924306c9224329b82cfe3913e62894d624d",
-  "prompt_template_sha": "c62fd7f89f38c4a2e1b8fa224a28632f3792bc73ead468b15d4e0714454f66f3",
+  "prompt_sha": "a3b695aa390d6636ca227ff0036964f15dc231f14e572d392f06e631484d7a78",
+  "prompt_template_sha": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
   "split": "dev"
 }

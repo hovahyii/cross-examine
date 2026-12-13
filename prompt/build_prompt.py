@@ -21,10 +21,10 @@ DEV = ROOT / "corpus" / "dev"
 TEMPLATE = Path(__file__).resolve().parent / "template.txt"
 
 SCHEMA = """{
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "case_id": "<case id>",
   "claims": [{
-    "claim_id": "c-0001", "clause_id": "<copied>", "doc_id": "<copied>",
+    "claim_id": "c-0001", "clause_id": "<copied>",
     "span": {"start": 0, "end": 1},
     "subject": "...", "predicate": "...", "value": "...",
     "polarity": "affirmative|negative|conditional",
@@ -34,10 +34,6 @@ SCHEMA = """{
     "edge_id": "e-0001", "a_claim": "c-0001", "b_claim": "c-0002",
     "type": "contradiction|precedence|duplicate",
     "severity": "high|medium|low", "confidence": 0.0,
-    "evidence": [
-      {"clause_id": "<a_claim's clause>", "span": {"start": 0, "end": 1}},
-      {"clause_id": "<b_claim's clause>", "span": {"start": 0, "end": 1}}
-    ],
     "rationale": "..."
   }]
 }"""

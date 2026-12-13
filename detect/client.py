@@ -55,6 +55,10 @@ def main():
     ap.add_argument("--split", default="dev", choices=["dev", "test"])
     ap.add_argument("--condition", default="full_context",
                     choices=["full_context", "retrieval_top5", "retrieval_top20", "agentic"])
+    ap.add_argument("--timeout", type=int, default=600,
+                    help="HTTP timeout in seconds (one attempt, no retries)")
+    ap.add_argument("--api-url", default=API_URL,
+                    help="override the endpoint (failure-path tests only)")
     args = ap.parse_args()
 
     prompt_path = ROOT / "prompt" / "out" / f"{args.case}.input.txt"
@@ -75,7 +79,7 @@ def main():
         return 1
 
     body = json.dumps({"model": MODEL, "input": prompt}).encode("utf-8")
-    req = urllib.request.Request(API_URL, data=body, method="POST", headers={
+    req = urllib.request.Request(args.api_url, data=body, method="POST", headers={
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
     })
@@ -86,21 +90,48 @@ def main():
     http_attempts = 0
     http_status = 0
     raw_bytes = b""
+    run_id = f"run-{started_at.replace(':', '').replace('-', '')}-{args.case}-{args.condition}"
+    failed = None
     try:
         http_attempts += 1
-        with urllib.request.urlopen(req, timeout=300) as resp:
+        with urllib.request.urlopen(req, timeout=args.timeout) as resp:
             http_status = resp.status
             raw_bytes = resp.read()
         model_calls += 1
     except urllib.error.HTTPError as exc:
         http_status = exc.code
         raw_bytes = exc.read()
-        print(f"HTTP_ERROR {exc.code}: {raw_bytes[:400].decode('utf-8', 'replace')}", file=sys.stderr)
-        return 1
-    except Exception as exc:  # network failure: no retry, no ledger
-        print(f"HTTP_FAILURE: {exc}", file=sys.stderr)
-        return 1
+        failed = f"HTTP_ERROR {exc.code}: {raw_bytes[:400].decode('utf-8', 'replace')}"
+    except Exception as exc:  # network failure or timeout: no retry
+        failed = f"HTTP_FAILURE: {exc}"
     latency_ms = int((time.monotonic() - t0) * 1000)
+
+    if failed:
+        record = {
+            "run_id": run_id,
+            "status": "failed",
+            "error": failed,
+            "timeout_s": args.timeout,
+            "case_id": args.case,
+            "split": args.split,
+            "condition": args.condition,
+            "model": {"provider": "subq", "name": MODEL},
+            "counters": {"model_calls": model_calls, "http_attempts": http_attempts},
+            "http_status": http_status or None,
+            "prompt_template_sha": manifest["prompt_template_sha"],
+            "corpus_sha": manifest["corpus_sha"],
+            "prompt_sha": manifest["prompt_sha"],
+            "started_at": started_at,
+            "finished_at": now_iso(),
+            "latency_ms": latency_ms,
+        }
+        failed_dir = ROOT / "ledger" / "failed"
+        failed_dir.mkdir(parents=True, exist_ok=True)
+        failed_path = failed_dir / f"{run_id}.json"
+        failed_path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n",
+                               encoding="utf-8", newline="\n")
+        print(f"{failed}\nFAILED_RUN_RECORD {failed_path.relative_to(ROOT)}", file=sys.stderr)
+        return 1
 
     response = json.loads(raw_bytes)
     text = extract_text(response)
@@ -108,7 +139,6 @@ def main():
         print("ABORT_EMPTY: no output_text in the response", file=sys.stderr)
         return 1
 
-    run_id = f"run-{started_at.replace(':', '').replace('-', '')}-{args.case}-{args.condition}"
     raw_dir = ROOT / "ledger" / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     (raw_dir / f"{run_id}.response.json").write_bytes(raw_bytes)
@@ -138,9 +168,11 @@ def main():
             errors.extend(line for line in lines if line.strip())
 
     claims = graph.get("claims", []) if isinstance(graph, dict) else []
+    clause_doc = {c["clause_id"]: c["doc_id"] for c in clauses}
     coverage = []
     for doc_id in sorted({c["doc_id"] for c in clauses}):
-        returned = sum(1 for claim in claims if claim.get("doc_id") == doc_id)
+        returned = sum(1 for claim in claims
+                       if clause_doc.get(claim.get("clause_id")) == doc_id)
         coverage.append({
             "doc_id": doc_id,
             "clauses_parsed": sum(1 for c in clauses if c["doc_id"] == doc_id),
@@ -171,6 +203,7 @@ def main():
         "finished_at": now_iso(),
         "latency_ms": latency_ms,
         "http_status": http_status,
+        "timeout_s": args.timeout,
         "validation": {"valid": validation_valid, "errors": errors},
         "coverage": coverage,
         "graph_file": str(graph_path.relative_to(ROOT)).replace("\\", "/"),

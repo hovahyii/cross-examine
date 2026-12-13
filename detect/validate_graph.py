@@ -5,14 +5,18 @@ JSON Schema (graph.schema.json) checks shape. This script checks what a schema
 cannot express:
 
   - every claim.clause_id resolves in the parsed clause index
-  - claim.doc_id matches the clause's document and the span sits inside it
+  - claim spans sit inside their clause (and claim.doc_id, when a 1.0.0 graph
+    still carries it, matches the clause's document)
   - claim IDs and edge IDs are unique
   - edges reference existing claims, are not self-edges, and are canonically
     ordered (a_claim < b_claim, zero-padded IDs make lexicographic order stable)
-  - evidence[0] matches claim A's clause and span; evidence[1] matches B's
+  - evidence entries, when present (1.0.0 graphs), match the claims they cite
   - no duplicate edges (same unordered claim pair + type)
   - no duplicate claims (same clause, span, subject, predicate)
   - per-document coverage: no parsed document is silently dropped
+
+Both schema versions are accepted: 1.1.0 drops claim.doc_id and edge.evidence,
+1.0.0 graphs stay valid for archived runs.
 
 Exit codes: 0 valid, 1 invalid, 2 usage or IO error.
 """
@@ -28,6 +32,7 @@ from pathlib import Path
 
 CLAIM_ID_RE = r"c-\d{4,6}"
 EDGE_ID_RE = r"e-\d{4,6}"
+SUPPORTED_VERSIONS = ("1.0.0", "1.1.0")
 
 
 def _is_int(value: object) -> bool:
@@ -76,11 +81,16 @@ def load_clauses(path: Path) -> tuple[dict[str, dict], list[str]]:
     return clauses, errors
 
 
-def validate(graph: dict, clauses: dict[str, dict]) -> tuple[list[str], list[tuple]]:
+def validate(
+    graph: dict, clauses: dict[str, dict], check_coverage: bool = True
+) -> tuple[list[str], list[tuple]]:
     errors: list[str] = []
 
-    if graph.get("schema_version") != "1.0.0":
-        errors.append("schema_version must be '1.0.0'")
+    version = graph.get("schema_version")
+    if version not in SUPPORTED_VERSIONS:
+        errors.append(
+            f"schema_version must be one of {SUPPORTED_VERSIONS}, found {version!r}"
+        )
     case_id = graph.get("case_id")
     if not isinstance(case_id, str) or not case_id:
         errors.append("case_id missing or not a string")
@@ -119,9 +129,10 @@ def validate(graph: dict, clauses: dict[str, dict]) -> tuple[list[str], list[tup
         if clause is None:
             errors.append(f"{where} ({claim_id}): clause_id {clause_id!r} not in clause index")
         else:
-            if claim.get("doc_id") != clause["doc_id"]:
+            claim_doc = claim.get("doc_id")
+            if claim_doc is not None and claim_doc != clause["doc_id"]:
                 errors.append(
-                    f"{where} ({claim_id}): doc_id {claim.get('doc_id')!r} "
+                    f"{where} ({claim_id}): doc_id {claim_doc!r} "
                     f"!= clause document {clause['doc_id']!r}"
                 )
             if not (_is_int(start) and _is_int(end) and 0 <= start < end):
@@ -174,30 +185,31 @@ def validate(graph: dict, clauses: dict[str, dict]) -> tuple[list[str], list[tup
             errors.append(f"{where} ({edge_id}): non-canonical order {a_id} > {b_id}")
 
         evidence = edge.get("evidence")
-        if not isinstance(evidence, list) or len(evidence) != 2:
-            errors.append(f"{where} ({edge_id}): evidence must have exactly 2 entries")
-        else:
-            for position, (entry, claim) in enumerate(zip(evidence, (claim_a, claim_b))):
-                if claim is None:
-                    continue
-                if not isinstance(entry, dict):
-                    errors.append(f"{where} ({edge_id}): evidence[{position}] is not an object")
-                    continue
-                if entry.get("clause_id") != claim.get("clause_id"):
-                    errors.append(
-                        f"{where} ({edge_id}): evidence[{position}].clause_id "
-                        f"{entry.get('clause_id')!r} != claim clause {claim.get('clause_id')!r}"
-                    )
-                entry_span = entry.get("span") or {}
-                claim_span = claim.get("span") or {}
-                if (
-                    entry_span.get("start") != claim_span.get("start")
-                    or entry_span.get("end") != claim_span.get("end")
-                ):
-                    errors.append(
-                        f"{where} ({edge_id}): evidence[{position}].span "
-                        f"{entry_span!r} != claim span {claim_span!r}"
-                    )
+        if evidence is not None:
+            if not isinstance(evidence, list) or len(evidence) != 2:
+                errors.append(f"{where} ({edge_id}): evidence must have exactly 2 entries")
+            else:
+                for position, (entry, claim) in enumerate(zip(evidence, (claim_a, claim_b))):
+                    if claim is None:
+                        continue
+                    if not isinstance(entry, dict):
+                        errors.append(f"{where} ({edge_id}): evidence[{position}] is not an object")
+                        continue
+                    if entry.get("clause_id") != claim.get("clause_id"):
+                        errors.append(
+                            f"{where} ({edge_id}): evidence[{position}].clause_id "
+                            f"{entry.get('clause_id')!r} != claim clause {claim.get('clause_id')!r}"
+                        )
+                    entry_span = entry.get("span") or {}
+                    claim_span = claim.get("span") or {}
+                    if (
+                        entry_span.get("start") != claim_span.get("start")
+                        or entry_span.get("end") != claim_span.get("end")
+                    ):
+                        errors.append(
+                            f"{where} ({edge_id}): evidence[{position}].span "
+                            f"{entry_span!r} != claim span {claim_span!r}"
+                        )
 
         if isinstance(a_id, str) and isinstance(b_id, str) and a_id != b_id:
             edge_keys[(min(a_id, b_id), max(a_id, b_id), edge.get("type"))] += 1
@@ -208,14 +220,16 @@ def validate(graph: dict, clauses: dict[str, dict]) -> tuple[list[str], list[tup
 
     document_clauses = Counter(clause["doc_id"] for clause in clauses.values())
     document_claims = Counter(
-        claim.get("doc_id") for claim in claims if isinstance(claim.get("doc_id"), str)
+        clauses[claim["clause_id"]]["doc_id"]
+        for claim in claims
+        if isinstance(claim.get("clause_id"), str) and claim["clause_id"] in clauses
     )
     coverage = []
     for doc_id in sorted(document_clauses):
         claims_returned = document_claims.get(doc_id, 0)
         complete = claims_returned > 0
         coverage.append((doc_id, document_clauses[doc_id], claims_returned, complete))
-        if not complete:
+        if not complete and check_coverage:
             errors.append(
                 f"coverage: document {doc_id!r} has {document_clauses[doc_id]} "
                 f"clauses and 0 claims"
@@ -229,6 +243,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--graph", required=True, type=Path)
     parser.add_argument("--clauses", required=True, type=Path)
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument(
+        "--no-coverage",
+        action="store_true",
+        help="Skip the per-document coverage gate (for archived graphs checked against an expanded index).",
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -249,12 +268,13 @@ def main(argv: list[str] | None = None) -> int:
         print("error: graph must be a JSON object", file=sys.stderr)
         return 1
 
-    errors, coverage = validate(graph, clauses)
+    errors, coverage = validate(graph, clauses, check_coverage=not args.no_coverage)
     errors = clause_errors + errors
 
     if not args.quiet:
         print(
             f"graph: {graph.get('case_id', '<missing>')}  "
+            f"version={graph.get('schema_version', '<missing>')}  "
             f"claims={len(graph.get('claims') or [])}  edges={len(graph.get('edges') or [])}"
         )
         for doc_id, clauses_parsed, claims_returned, complete in coverage:

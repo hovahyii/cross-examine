@@ -8,13 +8,18 @@ ledger, so the counters cannot be assembled after the fact.
 
 | File | Written by | Purpose |
 | --- | --- | --- |
-| `graph.schema.json` | model response | claims + contradiction edges for one case |
+| `graph.schema.json` | model response | claims + contradiction edges for one case (schema 1.1.0) |
 | `run.schema.json` | harness | one ledger entry per run |
 | `validate_graph.py` | us | semantic checks JSON Schema cannot express |
 
 Offsets in both schemas are **Unicode code-point indices** into the normalized
 UTF-8/LF document text, not bytes. The same rule applies to `clause_id`
 (`doc_sha8:start-end`), so a clause ID is reproducible across machines.
+
+Graph schema 1.1.0 drops `claim.doc_id` (derived from `clause_id` through the
+clause index) and `edge.evidence` (the two claims' spans are the evidence).
+`claim.span` stays mandatory: citation accuracy is scored on it. The validator
+also accepts archived 1.0.0 graphs, which still carry both fields.
 
 The model never emits hashes or counts it cannot compute: `text_sha256` is
 resolved from the clause index by the harness, and coverage is computed by the
@@ -54,6 +59,21 @@ python3 detect/check_schemas.py
 - `check_schemas.py` has not been run. The first attempt hit the approval gate
   and timed out with no consent, so the schema files are syntax-linted only.
   One approved run closes this.
+
+## Archived graphs against an expanded index
+
+The archived 31-clause smoke graph must still resolve every claim after the
+index grows to 150 clauses. It must not be required to cover documents that
+didn't exist when it ran. `--no-coverage` skips only the per-document coverage
+gate; every referential, span, uniqueness and evidence check still runs.
+Coverage rows are still printed so the gap is visible, not silently omitted.
+The default is strict coverage for every new run.
+
+```bash
+python3 detect/validate_graph.py \
+  --graph detect/out/dev-001.full_context.graph.json \
+  --clauses corpus/dev/clauses.jsonl --no-coverage
+```
 
 ## Ledger card
 

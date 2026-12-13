@@ -92,7 +92,8 @@
         }
       }
     },
-    "graph_file": { "type": "string", "minLength": 1 }
+    "graph_file": { "type": "string", "minLength": 1 },
+    "timeout_s": { "type": "integer", "minimum": 1 }
   },
   "$defs": {
     "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }

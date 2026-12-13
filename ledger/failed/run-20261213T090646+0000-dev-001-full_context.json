@@ -1,0 +1,24 @@
+{
+  "case_id": "dev-001",
+  "condition": "full_context",
+  "corpus_sha": "9020224e7d4ca172645ffa479d25db4bdeebd21fe365db6abfc4001716d2e317",
+  "counters": {
+    "http_attempts": 1,
+    "model_calls": 0
+  },
+  "error": "HTTP_FAILURE: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+  "finished_at": "2026-12-13T09:06:48+00:00",
+  "http_status": null,
+  "latency_ms": 2081,
+  "model": {
+    "name": "subq-savant-1.4",
+    "provider": "subq"
+  },
+  "prompt_sha": "a3b695aa390d6636ca227ff0036964f15dc231f14e572d392f06e631484d7a78",
+  "prompt_template_sha": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
+  "run_id": "run-20261213T090646+0000-dev-001-full_context",
+  "split": "dev",
+  "started_at": "2026-12-13T09:06:46+00:00",
+  "status": "failed",
+  "timeout_s": 5
+}
