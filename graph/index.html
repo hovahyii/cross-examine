@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cross-Examine · Graph viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">CX</span>
+        <span class="brand-text">
+          <span class="brand-name">Cross-Examine</span>
+          <span class="brand-sub">Contract tension map</span>
+        </span>
+      </div>
+      <div class="controls">
+        <div class="chip" id="case-chip"></div>
+        <div class="seg" id="graph-picker" role="group" aria-label="Graph"></div>
+        <button class="btn" id="capture-toggle" type="button" aria-pressed="false">Capture mode</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="canvas-wrap" id="canvas-wrap" aria-label="Graph canvas">
+        <div class="canvas" id="canvas">
+          <svg class="edges" id="edges" aria-hidden="true"></svg>
+          <div class="lanes" id="lanes"></div>
+          <div class="edge-labels" id="edge-labels"></div>
+        </div>
+        <div class="legend" id="legend" aria-label="Legend"></div>
+        <div class="hint">Hover a relation for its rationale · click to pin it · press <kbd>c</kbd> for capture mode</div>
+      </section>
+
+      <aside class="inspector" id="inspector" aria-label="Inspector"></aside>
+    </main>
+  </div>
+
+  <button class="capture-exit" id="capture-exit" type="button">Exit capture</button>
+  <div class="tooltip" id="tooltip" hidden></div>
+
+  <script src="data/graphs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
