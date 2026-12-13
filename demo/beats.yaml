@@ -18,7 +18,7 @@ beats:
 
   - id: trap
     visual: edge_focus
-    on_screen: "{demo.trap_overlap} shared keywords. Top-{demo.top_k} retrieval never returns both across {demo.embed_models} embedding models."
+    on_screen: "{demo.trap_overlap} shared keywords. Top-{demo.top_k} retrieval never returns both."
 
   - id: ablation
     visual: table

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>$title</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="replay">
+    <div class="replay-stage"><img id="frame" src="$first_src" alt=""></div>
+    <div class="replay-bar">
+      <button id="prev" type="button">&larr; prev</button>
+      <button id="next" type="button">next &rarr;</button>
+      <span class="pos" id="pos">$position</span>
+      <span class="title" id="title">$first_title</span>
+      <span class="title">$project</span>
+    </div>
+  </div>
+<script>
+const beats = $beats_json;
+let index = 0;
+const frame = document.getElementById('frame');
+const pos = document.getElementById('pos');
+const title = document.getElementById('title');
+function show(next) {
+  index = Math.max(0, Math.min(beats.length - 1, next));
+  frame.src = beats[index].src;
+  title.textContent = beats[index].title;
+  pos.textContent = (index + 1) + ' / ' + beats.length;
+}
+document.getElementById('prev').addEventListener('click', () => show(index - 1));
+document.getElementById('next').addEventListener('click', () => show(index + 1));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowRight' || event.key === ' ') show(index + 1);
+  if (event.key === 'ArrowLeft') show(index - 1);
+});
+</script>
+</body>
+</html>

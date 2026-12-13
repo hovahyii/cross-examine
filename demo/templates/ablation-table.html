@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>$title</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stage">
+    <section class="table-card">
+      <header class="table-head">
+        <div>
+          <h2>$title</h2>
+          <p>$subtitle</p>
+        </div>
+        <span class="pill">$model</span>
+      </header>
+      <table>
+        <thead>
+          <tr>
+            <th>condition</th>
+            <th>contradictions</th>
+            <th>overall recall</th>
+            <th>precision</th>
+            <th>hard-neg spec.</th>
+            <th>model calls</th>
+          </tr>
+        </thead>
+        <tbody>
+          $rows
+        </tbody>
+      </table>
+      <footer class="table-foot">
+        <span>$source</span>
+        <span>$date</span>
+      </footer>
+    </section>
+  </div>
+</body>
+</html>

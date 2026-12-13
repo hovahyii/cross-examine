@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>$title</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stage">
+    <section class="ledger-card">
+      <header class="ledger-top">
+        <div>
+          <h1 class="ledger-title">Ledger</h1>
+          <p class="ledger-sub">$run_id</p>
+        </div>
+        <span class="pill">$validation</span>
+      </header>
+      <div class="ledger-hero">
+        <span class="big">$tokens_in</span>
+        <span class="unit">tokens in</span>
+        <span class="out">$tokens_out tokens out</span>
+      </div>
+      <div class="ledger-grid">
+        $cells
+      </div>
+      <footer class="ledger-foot">
+        <span>$graph_file</span>
+        <span>$model</span>
+      </footer>
+    </section>
+  </div>
+</body>
+</html>
