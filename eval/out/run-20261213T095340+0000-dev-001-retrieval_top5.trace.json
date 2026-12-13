@@ -1,0 +1,96 @@
+{
+  "calls": [
+    {
+      "finished_at": "2026-12-13T09:54:07+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "graph",
+      "latency_ms": 27444,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "0e7396ff44b0c1598fbee6da306624984f5762376601f547d529558054ccfe03",
+      "response_sha": "f05dd149880b5512016c6d88c75e1c5d2fef46df2f2026413511d0e8345d567c",
+      "started_at": "2026-12-13T09:53:40+00:00",
+      "tokens_in": 797,
+      "tokens_out": 3769
+    }
+  ],
+  "case_id": "dev-001",
+  "condition": "retrieval_top5",
+  "counters": {
+    "http_attempts": 1,
+    "latency_ms": 27444,
+    "model_calls": 1,
+    "tokens_in": 797,
+    "tokens_out": 3769
+  },
+  "graph_file": "detect/out/dev-001.retrieval_top5.graph.json",
+  "ledger": "ledger/run-20261213T095340+0000-dev-001-retrieval_top5.json",
+  "prompt_clause_ids": [
+    "f64d492f:376-471",
+    "ab32f08a:73-136",
+    "ab32f08a:392-457",
+    "ab32f08a:459-519",
+    "65b5b334:292-352"
+  ],
+  "prompt_sha": "0e7396ff44b0c1598fbee6da306624984f5762376601f547d529558054ccfe03",
+  "prompt_template_sha": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
+  "selected_clauses": [
+    {
+      "best_pair": [
+        "ab32f08a:392-457",
+        "65b5b334:292-352"
+      ],
+      "bm25_sum": 55.864241,
+      "clause_id": "65b5b334:292-352",
+      "pair_score": 1.202045,
+      "rank": 1
+    },
+    {
+      "best_pair": [
+        "ab32f08a:392-457",
+        "65b5b334:292-352"
+      ],
+      "bm25_sum": 51.677264,
+      "clause_id": "ab32f08a:392-457",
+      "pair_score": 1.202045,
+      "rank": 2
+    },
+    {
+      "best_pair": [
+        "ab32f08a:73-136",
+        "ab32f08a:459-519"
+      ],
+      "bm25_sum": 61.324148,
+      "clause_id": "ab32f08a:73-136",
+      "pair_score": 1.02802,
+      "rank": 3
+    },
+    {
+      "best_pair": [
+        "ab32f08a:73-136",
+        "ab32f08a:459-519"
+      ],
+      "bm25_sum": 54.262659,
+      "clause_id": "ab32f08a:459-519",
+      "pair_score": 1.02802,
+      "rank": 4
+    },
+    {
+      "best_pair": [
+        "f64d492f:376-471",
+        "f64d492f:565-640"
+      ],
+      "bm25_sum": 77.778977,
+      "clause_id": "f64d492f:376-471",
+      "pair_score": 0.987275,
+      "rank": 5
+    }
+  ],
+  "split": "dev",
+  "top_k": 5,
+  "validation": {
+    "errors": [],
+    "valid": true
+  }
+}

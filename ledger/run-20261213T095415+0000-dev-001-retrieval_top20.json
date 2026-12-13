@@ -1,0 +1,59 @@
+{
+  "case_id": "dev-001",
+  "condition": "retrieval_top20",
+  "corpus_sha": "9020224e7d4ca172645ffa479d25db4bdeebd21fe365db6abfc4001716d2e317",
+  "counters": {
+    "http_attempts": 1,
+    "model_calls": 1
+  },
+  "coverage": [
+    {
+      "claims_returned": 9,
+      "clauses_parsed": 8,
+      "complete": true,
+      "doc_id": "d1"
+    },
+    {
+      "claims_returned": 5,
+      "clauses_parsed": 8,
+      "complete": true,
+      "doc_id": "d2"
+    },
+    {
+      "claims_returned": 4,
+      "clauses_parsed": 7,
+      "complete": true,
+      "doc_id": "d3"
+    },
+    {
+      "claims_returned": 3,
+      "clauses_parsed": 8,
+      "complete": true,
+      "doc_id": "d4"
+    }
+  ],
+  "finished_at": "2026-12-13T09:55:48+00:00",
+  "graph_file": "detect/out/dev-001.retrieval_top20.graph.json",
+  "http_status": 200,
+  "latency_ms": 92178,
+  "model": {
+    "name": "subq-savant-1.4",
+    "provider": "subq"
+  },
+  "prompt_sha": "b2d39fb25ec44668123d315b9827bc98e111aac4860eabf507d4719dce82dbea",
+  "prompt_template_sha": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
+  "response_sha": "aa35c03867ecbdb010dae7ff2cf2012bb8b6a35e94816dfc7ece8a67b5b500b2",
+  "run_id": "run-20261213T095415+0000-dev-001-retrieval_top20",
+  "schema_version": "1.0.0",
+  "split": "dev",
+  "started_at": "2026-12-13T09:54:15+00:00",
+  "timeout_s": 600,
+  "tokens": {
+    "in": 1363,
+    "out": 13679
+  },
+  "validation": {
+    "errors": [],
+    "valid": true
+  }
+}

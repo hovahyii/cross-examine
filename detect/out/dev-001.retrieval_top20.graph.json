@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.1.0",
+  "case_id": "case-0001",
+  "claims": [
+    {
+      "claim_id": "c-0001",
+      "clause_id": "f64d492f:29-133",
+      "span": {
+        "start": 29,
+        "end": 133
+      },
+      "subject": "Agreement",
+      "predicate": "effective_date",
+      "value": "2026-03-01",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0002",
+      "clause_id": "f64d492f:29-133",
+      "span": {
+        "start": 29,
+        "end": 133
+      },
+      "subject": "Agreement",
+      "predicate": "initial_term",
+      "value": "24 months",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0003",
+      "clause_id": "f64d492f:135-286",
+      "span": {
+        "start": 135,
+        "end": 286
+      },
+      "subject": "Supplier",
+      "predicate": "maintenance_notice",
+      "value": "at least 10 business days written notice",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0004",
+      "clause_id": "f64d492f:288-374",
+      "span": {
+        "start": 288,
+        "end": 374
+      },
+      "subject": "Support",
+      "predicate": "availability",
+      "value": "09:00-18:00 on weekdays (Business Hours)",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0005",
+      "clause_id": "f64d492f:376-471",
+      "span": {
+        "start": 376,
+        "end": 471
+      },
+      "subject": "Supplier",
+      "predicate": "delete_customer_data",
+      "value": "within 30 days after termination",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0006",
+      "clause_id": "f64d492f:473-563",
+      "span": {
+        "start": 473,
+        "end": 563
+      },
+      "subject": "Supplier",
+      "predicate": "subcontractor_engagement",
+      "value": "only with Customer prior written consent",
+      "polarity": "affirmative",
+      "modality": "may"
+    },
+    {
+      "claim_id": "c-0007",
+      "clause_id": "f64d492f:565-640",
+      "span": {
+        "start": 565,
+        "end": 640
+      },
+      "subject": "Customer",
+      "predicate": "invoice_payment",
+      "value": "within 30 days of receipt",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0008",
+      "clause_id": "f64d492f:642-750",
+      "span": {
+        "start": 642,
+        "end": 750
+      },
+      "subject": "Supplier",
+      "predicate": "aggregate_liability_limit",
+      "value": "fees paid in the 12 months preceding the claim",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0009",
+      "clause_id": "f64d492f:752-849",
+      "span": {
+        "start": 752,
+        "end": 849
+      },
+      "subject": "Supplier",
+      "predicate": "liability_limit_exception",
+      "value": "does not apply to fraud or wilful misconduct",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0010",
+      "clause_id": "ab32f08a:26-71",
+      "span": {
+        "start": 26,
+        "end": 71
+      },
+      "subject": "Service",
+      "predicate": "monthly_availability_target",
+      "value": "99.5%",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0011",
+      "clause_id": "ab32f08a:73-136",
+      "span": {
+        "start": 73,
+        "end": 136
+      },
+      "subject": "Severity-1 incidents",
+      "predicate": "acknowledgment_time",
+      "value": "60 minutes",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0012",
+      "clause_id": "ab32f08a:138-217",
+      "span": {
+        "start": 138,
+        "end": 217
+      },
+      "subject": "Service desk",
+      "predicate": "operating_hours",
+      "value": "24 hours a day, every day",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0013",
+      "clause_id": "ab32f08a:392-457",
+      "span": {
+        "start": 392,
+        "end": 457
+      },
+      "subject": "Customer administrators",
+      "predicate": "access_review_frequency",
+      "value": "quarterly",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0014",
+      "clause_id": "ab32f08a:459-519",
+      "span": {
+        "start": 459,
+        "end": 519
+      },
+      "subject": "Severity-2 incidents",
+      "predicate": "acknowledgment_time",
+      "value": "4 hours",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0015",
+      "clause_id": "65b5b334:31-153",
+      "span": {
+        "start": 31,
+        "end": 153
+      },
+      "subject": "Production administrative access",
+      "predicate": "MFA_requirement",
+      "value": "multi-factor authentication every session, no exception",
+      "polarity": "affirmative",
+      "modality": "must"
+    },
+    {
+      "claim_id": "c-0016",
+      "clause_id": "65b5b334:155-228",
+      "span": {
+        "start": 155,
+        "end": 228
+      },
+      "subject": "Production data at rest",
+      "predicate": "encryption",
+      "value": "AES-256",
+      "polarity": "affirmative",
+      "modality": "must"
+    },
+    {
+      "claim_id": "c-0017",
+      "clause_id": "65b5b334:230-290",
+      "span": {
+        "start": 230,
+        "end": 290
+      },
+      "subject": "Security incidents",
+      "predicate": "acknowledgment_time",
+      "value": "1 hour",
+      "polarity": "affirmative",
+      "modality": "must"
+    },
+    {
+      "claim_id": "c-0018",
+      "clause_id": "65b5b334:292-352",
+      "span": {
+        "start": 292,
+        "end": 352
+      },
+      "subject": "Supplier personnel",
+      "predicate": "access_review_frequency",
+      "value": "quarterly",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0019",
+      "clause_id": "ffa43cef:23-103",
+      "span": {
+        "start": 23,
+        "end": 103
+      },
+      "subject": "Contract",
+      "predicate": "effective_date_in_billing_system",
+      "value": "2026-03-15",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0020",
+      "clause_id": "ffa43cef:532-580",
+      "span": {
+        "start": 532,
+        "end": 580
+      },
+      "subject": "Measured availability",
+      "predicate": "availability_january",
+      "value": "99.5%",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0021",
+      "clause_id": "ffa43cef:582-662",
+      "span": {
+        "start": 582,
+        "end": 662
+      },
+      "subject": "Archive bucket ARC-7",
+      "predicate": "encryption",
+      "value": "AES-256 with provider-managed key",
+      "polarity": "affirmative",
+      "modality": "none"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "e-0001",
+      "a_claim": "c-0001",
+      "b_claim": "c-0019",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.95,
+      "rationale": "Effective dates 1 March 2026 and 15 March 2026 are incompatible."
+    },
+    {
+      "edge_id": "e-0002",
+      "a_claim": "c-0004",
+      "b_claim": "c-0012",
+      "type": "contradiction",
+      "severity": "medium",
+      "confidence": 0.6,
+      "rationale": "Support limited to business hours conflicts with a 24/7 service desk."
+    },
+    {
+      "edge_id": "e-0003",
+      "a_claim": "c-0008",
+      "b_claim": "c-0009",
+      "type": "precedence",
+      "severity": "low",
+      "confidence": 0.9,
+      "rationale": "Clause 1.8 explicitly overrides 1.7 for fraud or wilful misconduct."
+    }
+  ]
+}

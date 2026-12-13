@@ -1,0 +1,261 @@
+{
+  "calls": [
+    {
+      "finished_at": "2026-12-13T09:55:48+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "graph",
+      "latency_ms": 92178,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "b2d39fb25ec44668123d315b9827bc98e111aac4860eabf507d4719dce82dbea",
+      "response_sha": "aa35c03867ecbdb010dae7ff2cf2012bb8b6a35e94816dfc7ece8a67b5b500b2",
+      "started_at": "2026-12-13T09:54:15+00:00",
+      "tokens_in": 1363,
+      "tokens_out": 13679
+    }
+  ],
+  "case_id": "dev-001",
+  "condition": "retrieval_top20",
+  "counters": {
+    "http_attempts": 1,
+    "latency_ms": 92178,
+    "model_calls": 1,
+    "tokens_in": 1363,
+    "tokens_out": 13679
+  },
+  "graph_file": "detect/out/dev-001.retrieval_top20.graph.json",
+  "ledger": "ledger/run-20261213T095415+0000-dev-001-retrieval_top20.json",
+  "prompt_clause_ids": [
+    "f64d492f:29-133",
+    "f64d492f:135-286",
+    "f64d492f:288-374",
+    "f64d492f:376-471",
+    "f64d492f:473-563",
+    "f64d492f:565-640",
+    "f64d492f:642-750",
+    "f64d492f:752-849",
+    "ab32f08a:26-71",
+    "ab32f08a:73-136",
+    "ab32f08a:138-217",
+    "ab32f08a:392-457",
+    "ab32f08a:459-519",
+    "65b5b334:31-153",
+    "65b5b334:155-228",
+    "65b5b334:230-290",
+    "65b5b334:292-352",
+    "ffa43cef:23-103",
+    "ffa43cef:532-580",
+    "ffa43cef:582-662"
+  ],
+  "prompt_sha": "b2d39fb25ec44668123d315b9827bc98e111aac4860eabf507d4719dce82dbea",
+  "prompt_template_sha": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
+  "selected_clauses": [
+    {
+      "best_pair": [
+        "ab32f08a:392-457",
+        "65b5b334:292-352"
+      ],
+      "bm25_sum": 55.864241,
+      "clause_id": "65b5b334:292-352",
+      "pair_score": 1.202045,
+      "rank": 1
+    },
+    {
+      "best_pair": [
+        "ab32f08a:392-457",
+        "65b5b334:292-352"
+      ],
+      "bm25_sum": 51.677264,
+      "clause_id": "ab32f08a:392-457",
+      "pair_score": 1.202045,
+      "rank": 2
+    },
+    {
+      "best_pair": [
+        "ab32f08a:73-136",
+        "ab32f08a:459-519"
+      ],
+      "bm25_sum": 61.324148,
+      "clause_id": "ab32f08a:73-136",
+      "pair_score": 1.02802,
+      "rank": 3
+    },
+    {
+      "best_pair": [
+        "ab32f08a:73-136",
+        "ab32f08a:459-519"
+      ],
+      "bm25_sum": 54.262659,
+      "clause_id": "ab32f08a:459-519",
+      "pair_score": 1.02802,
+      "rank": 4
+    },
+    {
+      "best_pair": [
+        "f64d492f:376-471",
+        "f64d492f:565-640"
+      ],
+      "bm25_sum": 77.778977,
+      "clause_id": "f64d492f:376-471",
+      "pair_score": 0.987275,
+      "rank": 5
+    },
+    {
+      "best_pair": [
+        "f64d492f:376-471",
+        "f64d492f:565-640"
+      ],
+      "bm25_sum": 57.64453,
+      "clause_id": "f64d492f:565-640",
+      "pair_score": 0.987275,
+      "rank": 6
+    },
+    {
+      "best_pair": [
+        "f64d492f:642-750",
+        "f64d492f:752-849"
+      ],
+      "bm25_sum": 55.830361,
+      "clause_id": "f64d492f:642-750",
+      "pair_score": 0.874228,
+      "rank": 7
+    },
+    {
+      "best_pair": [
+        "f64d492f:642-750",
+        "f64d492f:752-849"
+      ],
+      "bm25_sum": 37.077228,
+      "clause_id": "f64d492f:752-849",
+      "pair_score": 0.874228,
+      "rank": 8
+    },
+    {
+      "best_pair": [
+        "f64d492f:135-286",
+        "f64d492f:473-563"
+      ],
+      "bm25_sum": 91.127438,
+      "clause_id": "f64d492f:135-286",
+      "pair_score": 0.838083,
+      "rank": 9
+    },
+    {
+      "best_pair": [
+        "f64d492f:135-286",
+        "f64d492f:473-563"
+      ],
+      "bm25_sum": 63.737608,
+      "clause_id": "f64d492f:473-563",
+      "pair_score": 0.838083,
+      "rank": 10
+    },
+    {
+      "best_pair": [
+        "ab32f08a:26-71",
+        "ffa43cef:532-580"
+      ],
+      "bm25_sum": 53.446223,
+      "clause_id": "ffa43cef:532-580",
+      "pair_score": 0.778981,
+      "rank": 11
+    },
+    {
+      "best_pair": [
+        "ab32f08a:26-71",
+        "ffa43cef:532-580"
+      ],
+      "bm25_sum": 43.779829,
+      "clause_id": "ab32f08a:26-71",
+      "pair_score": 0.778981,
+      "rank": 12
+    },
+    {
+      "best_pair": [
+        "65b5b334:155-228",
+        "ffa43cef:582-662"
+      ],
+      "bm25_sum": 52.273039,
+      "clause_id": "65b5b334:155-228",
+      "pair_score": 0.762496,
+      "rank": 13
+    },
+    {
+      "best_pair": [
+        "65b5b334:155-228",
+        "ffa43cef:582-662"
+      ],
+      "bm25_sum": 46.06602,
+      "clause_id": "ffa43cef:582-662",
+      "pair_score": 0.762496,
+      "rank": 14
+    },
+    {
+      "best_pair": [
+        "ab32f08a:73-136",
+        "65b5b334:230-290"
+      ],
+      "bm25_sum": 44.404776,
+      "clause_id": "65b5b334:230-290",
+      "pair_score": 0.686403,
+      "rank": 15
+    },
+    {
+      "best_pair": [
+        "f64d492f:135-286",
+        "f64d492f:288-374"
+      ],
+      "bm25_sum": 54.07867,
+      "clause_id": "f64d492f:288-374",
+      "pair_score": 0.658212,
+      "rank": 16
+    },
+    {
+      "best_pair": [
+        "f64d492f:29-133",
+        "ffa43cef:23-103"
+      ],
+      "bm25_sum": 44.978288,
+      "clause_id": "ffa43cef:23-103",
+      "pair_score": 0.64382,
+      "rank": 17
+    },
+    {
+      "best_pair": [
+        "f64d492f:29-133",
+        "ffa43cef:23-103"
+      ],
+      "bm25_sum": 43.541366,
+      "clause_id": "f64d492f:29-133",
+      "pair_score": 0.64382,
+      "rank": 18
+    },
+    {
+      "best_pair": [
+        "65b5b334:31-153",
+        "65b5b334:155-228"
+      ],
+      "bm25_sum": 56.886469,
+      "clause_id": "65b5b334:31-153",
+      "pair_score": 0.640188,
+      "rank": 19
+    },
+    {
+      "best_pair": [
+        "ab32f08a:138-217",
+        "ab32f08a:219-290"
+      ],
+      "bm25_sum": 63.26477,
+      "clause_id": "ab32f08a:138-217",
+      "pair_score": 0.62873,
+      "rank": 20
+    }
+  ],
+  "split": "dev",
+  "top_k": 20,
+  "validation": {
+    "errors": [],
+    "valid": true
+  }
+}

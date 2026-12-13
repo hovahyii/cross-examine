@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.1.0",
+  "case_id": "d1-d2-d3",
+  "claims": [
+    {
+      "claim_id": "c-0001",
+      "clause_id": "f64d492f:376-471",
+      "span": {
+        "start": 376,
+        "end": 471
+      },
+      "subject": "Supplier",
+      "predicate": "delete all Customer Data following termination",
+      "value": "within thirty (30) days",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0002",
+      "clause_id": "ab32f08a:73-136",
+      "span": {
+        "start": 73,
+        "end": 136
+      },
+      "subject": "Severity-1 incidents",
+      "predicate": "acknowledged",
+      "value": "within sixty minutes",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0003",
+      "clause_id": "ab32f08a:392-457",
+      "span": {
+        "start": 392,
+        "end": 457
+      },
+      "subject": "Customer administrators",
+      "predicate": "access reviewed",
+      "value": "quarterly",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0004",
+      "clause_id": "ab32f08a:459-519",
+      "span": {
+        "start": 459,
+        "end": 519
+      },
+      "subject": "Severity-2 incidents",
+      "predicate": "acknowledged",
+      "value": "within four hours",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0005",
+      "clause_id": "65b5b334:292-352",
+      "span": {
+        "start": 292,
+        "end": 352
+      },
+      "subject": "Supplier personnel",
+      "predicate": "access reviewed",
+      "value": "quarterly",
+      "polarity": "affirmative",
+      "modality": "none"
+    }
+  ],
+  "edges": []
+}

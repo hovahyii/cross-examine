@@ -1,0 +1,220 @@
+{
+  "calls": [
+    {
+      "finished_at": "2026-12-13T09:57:01+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "control-1",
+      "latency_ms": 60034,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "bcd728b9fe0b6f886d3ef1fc69ae91a1a6680cc4fd45c08aa7320e936c6b4c26",
+      "response_sha": "d9a15df55ac43d2b2531dd2cf33c6c472c78741d2520ce873c1d32aa2c9f7e7d",
+      "started_at": "2026-12-13T09:56:01+00:00",
+      "tokens_in": 230,
+      "tokens_out": 3033
+    },
+    {
+      "finished_at": "2026-12-13T09:57:18+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "control-2",
+      "latency_ms": 17157,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "956be1becc2b3f0b412c1307062016b10eb73a7444fc553e5cfe6ee4fec3a88f",
+      "response_sha": "84a7a4b7fc4a5e4da5b1316b79fd441eb86edf0eebc02cf24f212217dbbf7758",
+      "started_at": "2026-12-13T09:57:01+00:00",
+      "tokens_in": 727,
+      "tokens_out": 2010
+    },
+    {
+      "finished_at": "2026-12-13T09:58:26+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "control-3",
+      "latency_ms": 68127,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "05b731be6259d31ad822aff584feb07b958fe1f095fb3de7e2a014df5b903b70",
+      "response_sha": "bf3705cb49fd65ad4b614cf1b36cbb0e91a02efc5da0d74ad039556b9972b19f",
+      "started_at": "2026-12-13T09:57:18+00:00",
+      "tokens_in": 1077,
+      "tokens_out": 3650
+    },
+    {
+      "finished_at": "2026-12-13T09:59:54+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "graph",
+      "latency_ms": 87780,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "c2e93cca5c91c9d25a50606cdf69d55ceba8876b7e62b71bc713858ad06dce9b",
+      "response_sha": "c37cabfe76c9e36f3bb891595222d7b8c92042671357e3d3e1304362d7e777b2",
+      "started_at": "2026-12-13T09:58:26+00:00",
+      "tokens_in": 998,
+      "tokens_out": 4215
+    }
+  ],
+  "case_id": "dev-001",
+  "condition": "agentic",
+  "counters": {
+    "http_attempts": 4,
+    "latency_ms": 233098,
+    "model_calls": 4,
+    "tokens_in": 3032,
+    "tokens_out": 12908
+  },
+  "graph_file": "detect/out/dev-001.agentic.graph.json",
+  "ledger": "ledger/run-20261213T095601+0000-dev-001-agentic.json",
+  "max_calls": 12,
+  "max_queries": 10,
+  "prompt_clause_ids": [
+    "f64d492f:29-133",
+    "f64d492f:135-286",
+    "f64d492f:288-374",
+    "f64d492f:376-471",
+    "f64d492f:473-563",
+    "f64d492f:642-750",
+    "f64d492f:752-849",
+    "ab32f08a:392-457",
+    "65b5b334:155-228",
+    "ffa43cef:23-103",
+    "ffa43cef:105-191"
+  ],
+  "prompt_sha": "c2e93cca5c91c9d25a50606cdf69d55ceba8876b7e62b71bc713858ad06dce9b",
+  "prompt_template_sha": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
+  "queries": [
+    {
+      "hits": [
+        "ffa43cef:23-103",
+        "f64d492f:29-133",
+        "f64d492f:135-286",
+        "f64d492f:288-374",
+        "f64d492f:376-471"
+      ],
+      "query": "effective date",
+      "round": 1
+    },
+    {
+      "hits": [
+        "f64d492f:29-133",
+        "f64d492f:135-286",
+        "f64d492f:288-374",
+        "f64d492f:376-471",
+        "f64d492f:473-563"
+      ],
+      "query": "governing law",
+      "round": 1
+    },
+    {
+      "hits": [
+        "f64d492f:29-133",
+        "f64d492f:135-286",
+        "f64d492f:288-374",
+        "f64d492f:376-471",
+        "f64d492f:473-563"
+      ],
+      "query": "payment terms",
+      "round": 1
+    },
+    {
+      "hits": [
+        "f64d492f:29-133",
+        "f64d492f:135-286",
+        "f64d492f:288-374",
+        "f64d492f:376-471",
+        "f64d492f:473-563"
+      ],
+      "query": "renewal",
+      "round": 2
+    },
+    {
+      "hits": [
+        "f64d492f:376-471",
+        "ffa43cef:105-191",
+        "f64d492f:29-133",
+        "f64d492f:135-286",
+        "f64d492f:288-374"
+      ],
+      "query": "termination",
+      "round": 2
+    },
+    {
+      "hits": [
+        "f64d492f:752-849",
+        "f64d492f:642-750",
+        "f64d492f:29-133",
+        "f64d492f:135-286",
+        "f64d492f:288-374"
+      ],
+      "query": "limitation of liability",
+      "round": 2
+    },
+    {
+      "hits": [
+        "f64d492f:642-750",
+        "f64d492f:29-133",
+        "f64d492f:135-286",
+        "f64d492f:288-374",
+        "f64d492f:376-471"
+      ],
+      "query": "fees",
+      "round": 2
+    },
+    {
+      "hits": [
+        "f64d492f:376-471",
+        "ffa43cef:105-191",
+        "65b5b334:155-228",
+        "ab32f08a:392-457",
+        "f64d492f:473-563"
+      ],
+      "query": "delete Customer Data after termination",
+      "round": 3
+    },
+    {
+      "hits": [
+        "f64d492f:642-750",
+        "f64d492f:752-849",
+        "f64d492f:29-133",
+        "f64d492f:135-286",
+        "f64d492f:288-374"
+      ],
+      "query": "aggregate liability limited to fees",
+      "round": 3
+    },
+    {
+      "hits": [
+        "f64d492f:29-133",
+        "f64d492f:135-286",
+        "f64d492f:288-374",
+        "f64d492f:376-471",
+        "f64d492f:473-563"
+      ],
+      "query": "initial term and renewal",
+      "round": 3
+    }
+  ],
+  "queries_used": 10,
+  "query_k": 5,
+  "retrieved_clause_ids": [
+    "ffa43cef:23-103",
+    "f64d492f:29-133",
+    "f64d492f:135-286",
+    "f64d492f:288-374",
+    "f64d492f:376-471",
+    "f64d492f:473-563",
+    "ffa43cef:105-191",
+    "f64d492f:752-849",
+    "f64d492f:642-750",
+    "65b5b334:155-228",
+    "ab32f08a:392-457"
+  ],
+  "split": "dev",
+  "validation": {
+    "errors": [],
+    "valid": true
+  }
+}

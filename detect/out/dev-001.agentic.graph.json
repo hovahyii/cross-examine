@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.1.0",
+  "case_id": "case-001",
+  "claims": [
+    {
+      "claim_id": "c-0001",
+      "clause_id": "f64d492f:29-133",
+      "span": {
+        "start": 29,
+        "end": 133
+      },
+      "subject": "Agreement",
+      "predicate": "takes effect",
+      "value": "1 March 2026",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0002",
+      "clause_id": "f64d492f:29-133",
+      "span": {
+        "start": 29,
+        "end": 133
+      },
+      "subject": "Agreement",
+      "predicate": "initial term",
+      "value": "twenty-four months",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0003",
+      "clause_id": "f64d492f:135-286",
+      "span": {
+        "start": 135,
+        "end": 286
+      },
+      "subject": "Supplier",
+      "predicate": "written notice before planned maintenance",
+      "value": "at least 10 business days",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0004",
+      "clause_id": "f64d492f:288-374",
+      "span": {
+        "start": 288,
+        "end": 374
+      },
+      "subject": "Support",
+      "predicate": "available during",
+      "value": "Business Hours, 09:00-18:00 weekdays",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0005",
+      "clause_id": "f64d492f:376-471",
+      "span": {
+        "start": 376,
+        "end": 471
+      },
+      "subject": "Supplier",
+      "predicate": "delete all Customer Data after termination",
+      "value": "within thirty (30) days",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0006",
+      "clause_id": "f64d492f:473-563",
+      "span": {
+        "start": 473,
+        "end": 563
+      },
+      "subject": "Supplier",
+      "predicate": "engage subcontractors",
+      "value": "only with Customer's prior written consent",
+      "polarity": "affirmative",
+      "modality": "may"
+    },
+    {
+      "claim_id": "c-0007",
+      "clause_id": "f64d492f:642-750",
+      "span": {
+        "start": 642,
+        "end": 750
+      },
+      "subject": "Supplier aggregate liability",
+      "predicate": "limited to",
+      "value": "fees paid in the twelve months preceding the claim",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0008",
+      "clause_id": "f64d492f:752-849",
+      "span": {
+        "start": 752,
+        "end": 849
+      },
+      "subject": "liability limit",
+      "predicate": "does not apply to",
+      "value": "fraud or wilful misconduct",
+      "polarity": "negative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0009",
+      "clause_id": "ab32f08a:392-457",
+      "span": {
+        "start": 392,
+        "end": 457
+      },
+      "subject": "Customer administrators' access",
+      "predicate": "reviewed",
+      "value": "quarterly",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0010",
+      "clause_id": "65b5b334:155-228",
+      "span": {
+        "start": 155,
+        "end": 228
+      },
+      "subject": "data at rest in production stores",
+      "predicate": "encrypted with",
+      "value": "AES-256",
+      "polarity": "affirmative",
+      "modality": "must"
+    },
+    {
+      "claim_id": "c-0011",
+      "clause_id": "ffa43cef:23-103",
+      "span": {
+        "start": 23,
+        "end": 103
+      },
+      "subject": "contract effective date in billing system",
+      "predicate": "is",
+      "value": "15 March 2026",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0012",
+      "clause_id": "ffa43cef:105-191",
+      "span": {
+        "start": 105,
+        "end": 191
+      },
+      "subject": "post-termination data removal",
+      "predicate": "scheduled to complete",
+      "value": "day 60 of the exit plan",
+      "polarity": "affirmative",
+      "modality": "none"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "e-0001",
+      "a_claim": "c-0001",
+      "b_claim": "c-0011",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.95,
+      "rationale": "1.1 sets effectiveness at 1 March 2026; 4.1 records 15 March 2026 in billing."
+    },
+    {
+      "edge_id": "e-0002",
+      "a_claim": "c-0005",
+      "b_claim": "c-0012",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.9,
+      "rationale": "1.4 requires deletion within 30 days; 4.2 schedules removal on day 60."
+    },
+    {
+      "edge_id": "e-0003",
+      "a_claim": "c-0007",
+      "b_claim": "c-0008",
+      "type": "precedence",
+      "severity": "medium",
+      "confidence": 0.85,
+      "rationale": "1.8 overrides 1.7's liability cap for fraud or wilful misconduct."
+    }
+  ]
+}

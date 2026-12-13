@@ -11,6 +11,7 @@ Usage:
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -49,6 +50,159 @@ def parse_graph(text):
     return json.loads(cleaned)
 
 
+def savant_request(prompt, api_key, api_url=API_URL, timeout=600):
+    """One Savant HTTP attempt, counted here. Never retried.
+
+    Returns raw_bytes, http_status, model_calls, http_attempts, failed,
+    latency_ms, started_at and finished_at. ``model_calls`` only counts a
+    received response; ``http_attempts`` counts every attempt. A caller that
+    retries must add both counters and disclose the retry in the ledger.
+    """
+    body = json.dumps({"model": MODEL, "input": prompt}).encode("utf-8")
+    req = urllib.request.Request(api_url, data=body, method="POST", headers={
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    })
+
+    started_at = now_iso()
+    t0 = time.monotonic()
+    model_calls = 0
+    http_attempts = 0
+    http_status = 0
+    raw_bytes = b""
+    failed = None
+    try:
+        http_attempts += 1
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            http_status = resp.status
+            raw_bytes = resp.read()
+        model_calls += 1
+    except urllib.error.HTTPError as exc:
+        http_status = exc.code
+        raw_bytes = exc.read()
+        failed = f"HTTP_ERROR {exc.code}: {raw_bytes[:400].decode('utf-8', 'replace')}"
+    except Exception as exc:  # network failure or timeout: no retry
+        failed = f"HTTP_FAILURE: {exc}"
+    return {
+        "raw_bytes": raw_bytes,
+        "http_status": http_status,
+        "model_calls": model_calls,
+        "http_attempts": http_attempts,
+        "failed": failed,
+        "latency_ms": int((time.monotonic() - t0) * 1000),
+        "started_at": started_at,
+        "finished_at": now_iso(),
+    }
+
+
+def run_id_for(case, condition, started_at):
+    return f"run-{started_at.replace(':', '').replace('-', '')}-{case}-{condition}"
+
+
+def write_json_record(path, record):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n",
+                    encoding="utf-8", newline="\n")
+    return path
+
+
+def write_raw_response(run_id, raw_bytes, call_index=None):
+    raw_dir = ROOT / "ledger" / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    name = (f"{run_id}.response.json" if call_index is None
+            else f"{run_id}.call{call_index}.response.json")
+    path = raw_dir / name
+    path.write_bytes(raw_bytes)
+    return path
+
+
+def validate_graph_file(graph_path, clauses_path, check_coverage=True):
+    """Run detect/validate_graph.py on one graph.
+
+    Returns (valid, error lines). ``check_coverage=False`` is for ablation
+    runs whose context is a retrieved subset: referential, span, uniqueness
+    and ordering checks still run, per-document coverage against the full
+    corpus does not.
+    """
+    cmd = [sys.executable, str(ROOT / "detect" / "validate_graph.py"),
+           "--graph", str(graph_path), "--clauses", str(clauses_path)]
+    if not check_coverage:
+        cmd.append("--no-coverage")
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    valid = proc.returncode == 0
+    lines = (proc.stdout + proc.stderr).splitlines()
+    errors = [] if valid else [line for line in lines if line.strip()]
+    return valid, errors
+
+
+def coverage_rows(claims, clauses):
+    clause_doc = {c["clause_id"]: c["doc_id"] for c in clauses}
+    rows = []
+    for doc_id in sorted({c["doc_id"] for c in clauses}):
+        returned = sum(1 for claim in claims
+                       if clause_doc.get(claim.get("clause_id")) == doc_id)
+        rows.append({
+            "doc_id": doc_id,
+            "clauses_parsed": sum(1 for c in clauses if c["doc_id"] == doc_id),
+            "claims_returned": returned,
+            "complete": returned > 0,
+        })
+    return rows
+
+
+def ledger_record(*, run_id, case, split, condition, model_name, counters, tokens,
+                  prompt_template_sha, corpus_sha, prompt_sha, response_sha,
+                  started_at, finished_at, latency_ms, http_status, timeout_s,
+                  validation_valid, errors, coverage, graph_file):
+    """One run.schema.json entry. Counters come from the egress module."""
+    return {
+        "schema_version": "1.0.0",
+        "run_id": run_id,
+        "case_id": case,
+        "split": split,
+        "condition": condition,
+        "model": {"provider": "subq", "name": model_name},
+        "counters": counters,
+        "tokens": tokens,
+        "prompt_template_sha": prompt_template_sha,
+        "corpus_sha": corpus_sha,
+        "prompt_sha": prompt_sha,
+        "response_sha": response_sha,
+        "started_at": started_at,
+        "finished_at": finished_at,
+        "latency_ms": latency_ms,
+        "http_status": http_status,
+        "timeout_s": timeout_s,
+        "validation": {"valid": validation_valid, "errors": errors},
+        "coverage": coverage,
+        "graph_file": graph_file,
+    }
+
+
+def failed_record(*, run_id, error, timeout_s, case, split, condition, model_name,
+                  counters, http_status, prompt_template_sha, corpus_sha, prompt_sha,
+                  started_at, finished_at, latency_ms):
+    """The ledger/failed/<run_id>.json entry (not a run.schema.json record)."""
+    return {
+        "run_id": run_id,
+        "status": "failed",
+        "error": error,
+        "timeout_s": timeout_s,
+        "case_id": case,
+        "split": split,
+        "condition": condition,
+        "model": {"provider": "subq", "name": model_name},
+        "counters": counters,
+        "http_status": http_status or None,
+        "prompt_template_sha": prompt_template_sha,
+        "corpus_sha": corpus_sha,
+        "prompt_sha": prompt_sha,
+        "started_at": started_at,
+        "finished_at": finished_at,
+        "latency_ms": latency_ms,
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", default="dev-001")
@@ -73,75 +227,46 @@ def main():
         print("ABORT_PROMPT_SHA: prompt does not match its manifest", file=sys.stderr)
         return 1
 
-    api_key = __import__("os").environ.get("SUBQ_API_KEY")
+    api_key = os.environ.get("SUBQ_API_KEY")
     if not api_key:
         print("ABORT_KEY: SUBQ_API_KEY is not set in the environment", file=sys.stderr)
         return 1
 
-    body = json.dumps({"model": MODEL, "input": prompt}).encode("utf-8")
-    req = urllib.request.Request(args.api_url, data=body, method="POST", headers={
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json",
-    })
+    result = savant_request(prompt, api_key, args.api_url, args.timeout)
+    run_id = run_id_for(args.case, args.condition, result["started_at"])
 
-    started_at = now_iso()
-    t0 = time.monotonic()
-    model_calls = 0
-    http_attempts = 0
-    http_status = 0
-    raw_bytes = b""
-    run_id = f"run-{started_at.replace(':', '').replace('-', '')}-{args.case}-{args.condition}"
-    failed = None
-    try:
-        http_attempts += 1
-        with urllib.request.urlopen(req, timeout=args.timeout) as resp:
-            http_status = resp.status
-            raw_bytes = resp.read()
-        model_calls += 1
-    except urllib.error.HTTPError as exc:
-        http_status = exc.code
-        raw_bytes = exc.read()
-        failed = f"HTTP_ERROR {exc.code}: {raw_bytes[:400].decode('utf-8', 'replace')}"
-    except Exception as exc:  # network failure or timeout: no retry
-        failed = f"HTTP_FAILURE: {exc}"
-    latency_ms = int((time.monotonic() - t0) * 1000)
-
-    if failed:
-        record = {
-            "run_id": run_id,
-            "status": "failed",
-            "error": failed,
-            "timeout_s": args.timeout,
-            "case_id": args.case,
-            "split": args.split,
-            "condition": args.condition,
-            "model": {"provider": "subq", "name": MODEL},
-            "counters": {"model_calls": model_calls, "http_attempts": http_attempts},
-            "http_status": http_status or None,
-            "prompt_template_sha": manifest["prompt_template_sha"],
-            "corpus_sha": manifest["corpus_sha"],
-            "prompt_sha": manifest["prompt_sha"],
-            "started_at": started_at,
-            "finished_at": now_iso(),
-            "latency_ms": latency_ms,
-        }
-        failed_dir = ROOT / "ledger" / "failed"
-        failed_dir.mkdir(parents=True, exist_ok=True)
-        failed_path = failed_dir / f"{run_id}.json"
-        failed_path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n",
-                               encoding="utf-8", newline="\n")
-        print(f"{failed}\nFAILED_RUN_RECORD {failed_path.relative_to(ROOT)}", file=sys.stderr)
+    if result["failed"]:
+        record = failed_record(
+            run_id=run_id,
+            error=result["failed"],
+            timeout_s=args.timeout,
+            case=args.case,
+            split=args.split,
+            condition=args.condition,
+            model_name=MODEL,
+            counters={"model_calls": result["model_calls"],
+                      "http_attempts": result["http_attempts"]},
+            http_status=result["http_status"],
+            prompt_template_sha=manifest["prompt_template_sha"],
+            corpus_sha=manifest["corpus_sha"],
+            prompt_sha=manifest["prompt_sha"],
+            started_at=result["started_at"],
+            finished_at=result["finished_at"],
+            latency_ms=result["latency_ms"],
+        )
+        failed_path = write_json_record(ROOT / "ledger" / "failed" / f"{run_id}.json", record)
+        print(f"{result['failed']}\nFAILED_RUN_RECORD {failed_path.relative_to(ROOT)}",
+              file=sys.stderr)
         return 1
 
+    raw_bytes = result["raw_bytes"]
     response = json.loads(raw_bytes)
     text = extract_text(response)
     if not text:
         print("ABORT_EMPTY: no output_text in the response", file=sys.stderr)
         return 1
 
-    raw_dir = ROOT / "ledger" / "raw"
-    raw_dir.mkdir(parents=True, exist_ok=True)
-    (raw_dir / f"{run_id}.response.json").write_bytes(raw_bytes)
+    write_raw_response(run_id, raw_bytes)
 
     graph_path = ROOT / "detect" / "out" / f"{args.case}.{args.condition}.graph.json"
     graph_path.parent.mkdir(parents=True, exist_ok=True)
@@ -158,27 +283,11 @@ def main():
 
     validation_valid = False
     if graph is not None:
-        proc = subprocess.run(
-            [sys.executable, str(ROOT / "detect" / "validate_graph.py"),
-             "--graph", str(graph_path), "--clauses", str(clauses_path)],
-            capture_output=True, text=True)
-        validation_valid = proc.returncode == 0
-        lines = (proc.stdout + proc.stderr).splitlines()
-        if not validation_valid:
-            errors.extend(line for line in lines if line.strip())
+        validation_valid, validation_errors = validate_graph_file(graph_path, clauses_path)
+        errors.extend(validation_errors)
 
     claims = graph.get("claims", []) if isinstance(graph, dict) else []
-    clause_doc = {c["clause_id"]: c["doc_id"] for c in clauses}
-    coverage = []
-    for doc_id in sorted({c["doc_id"] for c in clauses}):
-        returned = sum(1 for claim in claims
-                       if clause_doc.get(claim.get("clause_id")) == doc_id)
-        coverage.append({
-            "doc_id": doc_id,
-            "clauses_parsed": sum(1 for c in clauses if c["doc_id"] == doc_id),
-            "claims_returned": returned,
-            "complete": returned > 0,
-        })
+    coverage = coverage_rows(claims, clauses)
 
     usage = response.get("usage") or {}
     tokens = {
@@ -186,35 +295,34 @@ def main():
         "out": usage.get("output_tokens", (len(text) + 3) // 4),
     }
 
-    ledger = {
-        "schema_version": "1.0.0",
-        "run_id": run_id,
-        "case_id": args.case,
-        "split": args.split,
-        "condition": args.condition,
-        "model": {"provider": "subq", "name": response.get("model", MODEL)},
-        "counters": {"model_calls": max(model_calls, 1), "http_attempts": http_attempts},
-        "tokens": tokens,
-        "prompt_template_sha": manifest["prompt_template_sha"],
-        "corpus_sha": manifest["corpus_sha"],
-        "prompt_sha": manifest["prompt_sha"],
-        "response_sha": sha256_bytes(raw_bytes),
-        "started_at": started_at,
-        "finished_at": now_iso(),
-        "latency_ms": latency_ms,
-        "http_status": http_status,
-        "timeout_s": args.timeout,
-        "validation": {"valid": validation_valid, "errors": errors},
-        "coverage": coverage,
-        "graph_file": str(graph_path.relative_to(ROOT)).replace("\\", "/"),
-    }
-    ledger_path = ROOT / "ledger" / f"{run_id}.json"
-    ledger_path.write_text(json.dumps(ledger, indent=2, sort_keys=True) + "\n",
-                           encoding="utf-8", newline="\n")
+    ledger = ledger_record(
+        run_id=run_id,
+        case=args.case,
+        split=args.split,
+        condition=args.condition,
+        model_name=response.get("model", MODEL),
+        counters={"model_calls": max(result["model_calls"], 1),
+                  "http_attempts": result["http_attempts"]},
+        tokens=tokens,
+        prompt_template_sha=manifest["prompt_template_sha"],
+        corpus_sha=manifest["corpus_sha"],
+        prompt_sha=manifest["prompt_sha"],
+        response_sha=sha256_bytes(raw_bytes),
+        started_at=result["started_at"],
+        finished_at=result["finished_at"],
+        latency_ms=result["latency_ms"],
+        http_status=result["http_status"],
+        timeout_s=args.timeout,
+        validation_valid=validation_valid,
+        errors=errors,
+        coverage=coverage,
+        graph_file=str(graph_path.relative_to(ROOT)).replace("\\", "/"),
+    )
+    ledger_path = write_json_record(ROOT / "ledger" / f"{run_id}.json", ledger)
 
     print(json.dumps({
         "run_id": run_id,
-        "http_status": http_status,
+        "http_status": result["http_status"],
         "model_calls": ledger["counters"]["model_calls"],
         "tokens": tokens,
         "validation_valid": validation_valid,

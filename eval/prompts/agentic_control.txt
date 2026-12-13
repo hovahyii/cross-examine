@@ -1,0 +1,22 @@
+You are auditing a document set for claims that conflict with each other.
+
+You may search the clause corpus before answering. Searches are hard-capped
+at $cap for this case; you have $remaining left (used: $used).
+A search returns the $query_k clauses that best match your query text.
+
+RESPOND WITH JSON ONLY, one of:
+  {"action": "search", "queries": ["<query>"]}
+  {"action": "answer"}
+
+A query is a short phrase or a clause sentence to match against the corpus.
+After each search round you see the results and may refine. When you are
+ready to produce the final graph, reply {"action": "answer"}.
+
+CORPUS
+$doc_count documents ($doc_ids), $clause_count clauses.
+Every clause is a numbered paragraph of one document.
+
+SEARCHES USED: $used/$cap
+
+CONVERSATION SO FAR
+$transcript
