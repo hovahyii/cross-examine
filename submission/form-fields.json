@@ -1,0 +1,10 @@
+{
+  "project_name": "Cross-Examine",
+  "repo_url": "https://github.com/hovahyii/cross-examine",
+  "pitch": "One request over 2134 tokens of 5 documents: no chunking, no retrieval. Savant reads the whole corpus and returns a graph of claims that contradict each other, each cited to two spans. Best-effort top-k retrieval finds 3 of 7; full context finds 6. Every edge is reviewable. https://github.com/hovahyii/cross-examine",
+  "country": "Malaysia",
+  "eligibility_checkbox": true,
+  "entrant_name": "Hovah Yii",
+  "entrant_email": "<PLACEHOLDER: entrant email, not stored in this repo>",
+  "x_post_url": "<PLACEHOLDER: paste the published post URL here>"
+}

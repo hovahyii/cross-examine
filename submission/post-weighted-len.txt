@@ -1,0 +1,8 @@
+file: submission/post.md
+weighted length (file as written, trailing whitespace included): 272
+weighted length (trailing whitespace stripped, as pasted):        271
+limit: 280
+margin: 9
+urls: 1 (each counted as 23)
+  - https://github.com/hovahyii/cross-examine (raw 41, counted 23)
+result: PASS
