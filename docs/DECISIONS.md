@@ -33,6 +33,32 @@ rewritten silently.
 - Every number shown on screen or in the post is rendered from the frozen
   table/manifest, never typed by hand.
 
+## Run conditions (from docs.subq.ai, checked 2026-12-13)
+
+- Model: `subq-savant-1.4`; Responses endpoint `https://api.subq.ai/v1/responses`.
+- Context window: **4M tokens** (models page).
+- Reasoning: `reasoning.effort` = `low` | `high` (default) | `max`; cannot be
+  disabled (`none` returns 400). Reasoning bills as output.
+- Output cap: `max_output_tokens` caps generated tokens *including reasoning*,
+  minimum 16; the docs recommend above 16,000 or omitting it. A capped
+  response returns `status: "incomplete"` with `incomplete_details.reason`.
+- `usage.output_tokens_details.reasoning_tokens` is exposed, so graph and
+  reasoning tokens are separable from the API rather than estimated.
+- Sources: https://docs.subq.ai/using-the-api/models/ and
+  https://docs.subq.ai/endpoints/responses-api/ (checked 2026-12-13).
+
+## Reasoning-effort screen (dev-001, before any scale decision)
+
+- Settings: `low` and `high` only; `max` only if both blow the budget.
+- `max_output_tokens: null` (endpoint default), recorded verbatim in each ledger.
+- Binary screen, not a recall comparison (six positives make one edge worth
+  16.7 points): schema-valid graph; T1 found; hard-negative edges no worse than
+  at the higher effort.
+- Report `reasoning_tokens` (from the API) and latency per setting; record as a
+  screen, never as a recall result.
+- Lowest effort that passes fixes the per-clause output constant, then the
+  scale target.
+
 ## Repo and submission
 
 - Public repo: **https://github.com/hovahyii/cross-examine** (pushed `a257afb`;

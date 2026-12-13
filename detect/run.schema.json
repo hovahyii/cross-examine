@@ -58,7 +58,8 @@
       "required": ["in", "out"],
       "properties": {
         "in": { "type": "integer", "minimum": 0 },
-        "out": { "type": "integer", "minimum": 0 }
+        "out": { "type": "integer", "minimum": 0 },
+        "reasoning": { "type": "integer", "minimum": 0 }
       }
     },
     "prompt_template_sha": { "$ref": "#/$defs/sha256" },
@@ -93,7 +94,11 @@
       }
     },
     "graph_file": { "type": "string", "minLength": 1 },
-    "timeout_s": { "type": "integer", "minimum": 1 }
+    "timeout_s": { "type": "integer", "minimum": 1 },
+    "reasoning_effort": { "enum": ["low", "high", "max"] },
+    "max_output_tokens": { "type": ["integer", "null"], "minimum": 16 },
+    "response_status": { "type": ["string", "null"] },
+    "incomplete_details": { "type": ["object", "null"] }
   },
   "$defs": {
     "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }

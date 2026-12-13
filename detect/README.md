@@ -75,6 +75,13 @@ python3 detect/validate_graph.py \
   --clauses corpus/dev/clauses.jsonl --no-coverage
 ```
 
+## Legacy artifacts
+
+`detect/out/dev-001.full_context.1.0.0.graph.json` predates the run-id naming
+and keeps its path as a recorded exception. The `--no-coverage` regression
+command is pinned to it. Every new graph is `detect/out/{run_id}.graph.json`,
+so ledger and graph are a bijection.
+
 ## Ledger card
 
 The card renders `case: {split}/{case_id}` from `run.schema.json` fields, so the

@@ -50,7 +50,8 @@ def parse_graph(text):
     return json.loads(cleaned)
 
 
-def savant_request(prompt, api_key, api_url=API_URL, timeout=600):
+def savant_request(prompt, api_key, api_url=API_URL, timeout=600,
+                   reasoning_effort="high", max_output_tokens=None):
     """One Savant HTTP attempt, counted here. Never retried.
 
     Returns raw_bytes, http_status, model_calls, http_attempts, failed,
@@ -58,7 +59,11 @@ def savant_request(prompt, api_key, api_url=API_URL, timeout=600):
     received response; ``http_attempts`` counts every attempt. A caller that
     retries must add both counters and disclose the retry in the ledger.
     """
-    body = json.dumps({"model": MODEL, "input": prompt}).encode("utf-8")
+    payload = {"model": MODEL, "input": prompt,
+               "reasoning": {"effort": reasoning_effort}}
+    if max_output_tokens is not None:
+        payload["max_output_tokens"] = max_output_tokens
+    body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(api_url, data=body, method="POST", headers={
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
@@ -71,6 +76,7 @@ def savant_request(prompt, api_key, api_url=API_URL, timeout=600):
     http_status = 0
     raw_bytes = b""
     failed = None
+    error_kind = None
     try:
         http_attempts += 1
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -81,14 +87,17 @@ def savant_request(prompt, api_key, api_url=API_URL, timeout=600):
         http_status = exc.code
         raw_bytes = exc.read()
         failed = f"HTTP_ERROR {exc.code}: {raw_bytes[:400].decode('utf-8', 'replace')}"
+        error_kind = "http_error"
     except Exception as exc:  # network failure or timeout: no retry
         failed = f"HTTP_FAILURE: {exc}"
+        error_kind = "timeout" if "timed out" in str(exc).lower() else "network_error"
     return {
         "raw_bytes": raw_bytes,
         "http_status": http_status,
         "model_calls": model_calls,
         "http_attempts": http_attempts,
         "failed": failed,
+        "error_kind": error_kind,
         "latency_ms": int((time.monotonic() - t0) * 1000),
         "started_at": started_at,
         "finished_at": now_iso(),
@@ -153,6 +162,8 @@ def coverage_rows(claims, clauses):
 def ledger_record(*, run_id, case, split, condition, model_name, counters, tokens,
                   prompt_template_sha, corpus_sha, prompt_sha, response_sha,
                   started_at, finished_at, latency_ms, http_status, timeout_s,
+                  reasoning_effort="high", max_output_tokens=None,
+                  response_status=None, incomplete_details=None,
                   validation_valid, errors, coverage, graph_file):
     """One run.schema.json entry. Counters come from the egress module."""
     return {
@@ -173,19 +184,25 @@ def ledger_record(*, run_id, case, split, condition, model_name, counters, token
         "latency_ms": latency_ms,
         "http_status": http_status,
         "timeout_s": timeout_s,
+        "reasoning_effort": reasoning_effort,
+        "max_output_tokens": max_output_tokens,
+        "response_status": response_status,
+        "incomplete_details": incomplete_details,
         "validation": {"valid": validation_valid, "errors": errors},
         "coverage": coverage,
         "graph_file": graph_file,
     }
 
 
-def failed_record(*, run_id, error, timeout_s, case, split, condition, model_name,
+def failed_record(*, run_id, error, error_kind="network_error", timeout_s, case, split, condition, model_name,
                   counters, http_status, prompt_template_sha, corpus_sha, prompt_sha,
                   started_at, finished_at, latency_ms):
     """The ledger/failed/<run_id>.json entry (not a run.schema.json record)."""
     return {
+        "schema_version": "1.0.0",
         "run_id": run_id,
         "status": "failed",
+        "error_kind": error_kind,
         "error": error,
         "timeout_s": timeout_s,
         "case_id": case,
@@ -213,6 +230,9 @@ def main():
                     help="HTTP timeout in seconds (one attempt, no retries)")
     ap.add_argument("--api-url", default=API_URL,
                     help="override the endpoint (failure-path tests only)")
+    ap.add_argument("--reasoning-effort", default="high", choices=["low", "high", "max"])
+    ap.add_argument("--max-output-tokens", type=int, default=None,
+                    help="explicit output cap; omitted = endpoint default")
     args = ap.parse_args()
 
     prompt_path = ROOT / "prompt" / "out" / f"{args.case}.input.txt"
@@ -232,13 +252,15 @@ def main():
         print("ABORT_KEY: SUBQ_API_KEY is not set in the environment", file=sys.stderr)
         return 1
 
-    result = savant_request(prompt, api_key, args.api_url, args.timeout)
+    result = savant_request(prompt, api_key, args.api_url, args.timeout,
+                            args.reasoning_effort, args.max_output_tokens)
     run_id = run_id_for(args.case, args.condition, result["started_at"])
 
     if result["failed"]:
         record = failed_record(
             run_id=run_id,
             error=result["failed"],
+            error_kind=result["error_kind"],
             timeout_s=args.timeout,
             case=args.case,
             split=args.split,
@@ -261,6 +283,8 @@ def main():
 
     raw_bytes = result["raw_bytes"]
     response = json.loads(raw_bytes)
+    response_status = response.get("status")
+    incomplete_details = response.get("incomplete_details")
     text = extract_text(response)
     if not text:
         print("ABORT_EMPTY: no output_text in the response", file=sys.stderr)
@@ -268,17 +292,21 @@ def main():
 
     write_raw_response(run_id, raw_bytes)
 
-    graph_path = ROOT / "detect" / "out" / f"{args.case}.{args.condition}.graph.json"
+    graph_path = ROOT / "detect" / "out" / f"{run_id}.graph.json"
     graph_path.parent.mkdir(parents=True, exist_ok=True)
 
     errors = []
+    if response_status and response_status != "completed":
+        errors.append(f"output_truncated: status={response_status} "
+                      f"incomplete_details={json.dumps(incomplete_details)}")
     graph = None
     try:
         graph = parse_graph(text)
         graph_path.write_text(json.dumps(graph, indent=2, sort_keys=False) + "\n",
                               encoding="utf-8", newline="\n")
     except json.JSONDecodeError as exc:
-        errors.append(f"JSON_PARSE: {exc}")
+        if not any(e.startswith("output_truncated:") for e in errors):
+            errors.append(f"JSON_PARSE: {exc}")
         graph_path.write_text(text, encoding="utf-8", newline="\n")
 
     validation_valid = False
@@ -290,10 +318,13 @@ def main():
     coverage = coverage_rows(claims, clauses)
 
     usage = response.get("usage") or {}
+    out_details = usage.get("output_tokens_details") or {}
     tokens = {
         "in": usage.get("input_tokens", manifest["est_tokens_in"]),
         "out": usage.get("output_tokens", (len(text) + 3) // 4),
     }
+    if "reasoning_tokens" in out_details:
+        tokens["reasoning"] = out_details["reasoning_tokens"]
 
     ledger = ledger_record(
         run_id=run_id,
@@ -313,6 +344,10 @@ def main():
         latency_ms=result["latency_ms"],
         http_status=result["http_status"],
         timeout_s=args.timeout,
+        reasoning_effort=args.reasoning_effort,
+        max_output_tokens=args.max_output_tokens,
+        response_status=response_status,
+        incomplete_details=incomplete_details,
         validation_valid=validation_valid,
         errors=errors,
         coverage=coverage,
