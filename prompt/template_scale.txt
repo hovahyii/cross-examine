@@ -1,0 +1,34 @@
+You are auditing a document set for claims that conflict with each other.
+
+Below are {clause_count} numbered clauses from {doc_count} documents.
+Each entry is: CLAUSE_ID | DOC_ID | SPAN_START-SPAN_END
+followed by the clause text.
+
+TASK
+1. For every document, extract atomic claims for clauses involved in
+   cross-document contradictions, precedence overrides, or conflicting
+   operational commitments (at least one claim per document; do not extract
+   claims for non-conflicting statutory boilerplate).
+2. Find edges only between claims in DIFFERENT clauses that genuinely
+   conflict:
+   - contradiction: both clauses are in force and assert incompatible things
+   - precedence: one clause explicitly supersedes or overrides the other
+   - duplicate: the same assertion repeated
+3. Ignore clauses that merely restate, paraphrase, or explicitly yield to each
+   other. An explicitly superseded clause is not a contradiction.
+
+OUTPUT CONTRACT
+- Return JSON only, no prose, no code fences.
+- claim.clause_id MUST be copied exactly from the list below.
+- claim.span MUST be copied exactly from the clause's SPAN_START-SPAN_END:
+  {{"start": SPAN_START, "end": SPAN_END}}.
+- Edges reference claim IDs only; the spans live on the claims.
+- Edges are canonically ordered: a_claim < b_claim (string compare).
+- IDs: claim_id c-0001 onwards, edge_id e-0001 onwards.
+- `value` and `rationale` are at most 120 characters each.
+
+JSON SHAPE
+{schema}
+
+CLAUSES
+{clauses}

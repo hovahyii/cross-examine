@@ -1,0 +1,5 @@
+condition,case_id,run_id,model_calls,http_attempts,tokens_in,tokens_out,latency_ms,validation_valid,claims,predicted_edges,pair_recall,pair_recall_type_matched,adjudicated_precision,citation_accuracy,hard_negative_specificity
+full_context,scale-001,run-20261213T165922+0000-scale-001-full_context,1,1,263320,11663,151699,true,18,9,1.0,1.0,0.888889,1.0,0.75
+retrieval_top5,scale-001,run-20261213T170034+0000-scale-001-retrieval_top5,1,1,15773,6932,60887,true,4,2,0.0,0.0,0.0,1.0,1.0
+retrieval_top20,scale-001,run-20261213T170056+0000-scale-001-retrieval_top20,1,1,48434,18594,318001,true,10,4,0.0,0.0,0.0,1.0,1.0
+agentic,scale-001,run-20261213T170105+0000-scale-001-agentic,5,5,71623,9940,82845,true,4,2,0.25,0.25,1.0,1.0,1.0

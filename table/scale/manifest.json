@@ -1,0 +1,64 @@
+{
+  "case_ids": [
+    "scale-001"
+  ],
+  "code_commit": "302f27b622a97472a67f5bd0c6f1548b4e8a0dcf",
+  "code_files": {
+    "detect/client.py": "553945557853efee5a2e46ac25daa7341ad3a68ba5c3beb54feffc6b5a6bf159",
+    "eval/freeze.py": "010626c1998e3e1f4f6093ede34d7c1acb2f4b83531e024aa861560b7699a797",
+    "eval/prompts/agentic_control.txt": "b583820ae27291bbc394916cdf7e2dfde75fbc5b8930cc99a2414f7e72342b91",
+    "eval/retrieval.py": "8340aa181042387d4cb583750ffc3f40c7a4a1931717cc6b52aae338ac98ada8",
+    "eval/run_condition.py": "086e24c5311ffdb3521f6980ca68416c053c37a35991da49f782194646d84922",
+    "eval/score.py": "ff4aa270a53251a63d2c2d85dff7da813bd05ed055a6b2213376c80208c65259",
+    "prompt/build_prompt.py": "f1884bb23f0ef76bed04c25f38cabf75ec5c82ef5b6dd205374d05dc1629bcf9",
+    "prompt/template.txt": "5bfb04ed7d5272436611ae16129bf8708f1619ade4aaaa14685f4db720f40595",
+    "scripts/run_with_env.py": "08ba1e42377d1faf92f18badde1d98d62fc8e704cd086bfc7f2acbefec3777a7"
+  },
+  "commitment": {
+    "commitment_file": "corpus/scale/commitment.txt",
+    "commitment_file_sha256": "8654f82f58e354c02b1fbf71c0e09e4cf66d984650a8b9a37059384cb4adef1e",
+    "committed_key_sha256": "a5913616c8c24bafba40a100088fe2811faf72cf50885cd50c4f0a129f8dcbb7",
+    "index_matches": true,
+    "key_file": "corpus/scale/dev_key.json",
+    "key_matches": true,
+    "key_sha256": "a5913616c8c24bafba40a100088fe2811faf72cf50885cd50c4f0a129f8dcbb7"
+  },
+  "conditions": [
+    "full_context",
+    "retrieval_top5",
+    "retrieval_top20",
+    "agentic"
+  ],
+  "date": "2026-12-13",
+  "failures": [],
+  "files": {
+    "by_stratum.csv": "203c302d8ddda3f89c24a6ba613920256e63e7d21c3197fc336f46b1306be9d3",
+    "by_stratum.json": "7f98163177a2e860ef4a258e6b5312f829057f2b90ec5a5ba5bb693f9d07361e",
+    "scores/agentic.json": "233aece4a7dd2b3c5db5ffc6a5f40fd1a7500ea16a5ea7028e0395cbaa6d1c3a",
+    "scores/full_context.json": "ec4787167bca61cb41a0f2e14385801f5f853fb9959b2cceaea36657eb199e91",
+    "scores/retrieval_top20.json": "9f0d925125a9c1725bf9dd13f279eafa0e44080960b8479160ccf2e344a97806",
+    "scores/retrieval_top5.json": "ce8e71b625f24087d373a202237fad29f98a7961b4835486b650be2318e82bfd",
+    "summary.csv": "8ecd5efb16e7efd5e9fd47fc0e83c1dbd4e5621934d056621d5c3f03819b6bfd",
+    "summary.json": "4a95a06642c300103c4d32a641bbacaf5c635aeea2f3033a119f3a9494196a1d"
+  },
+  "latest_run_finished_at": "2026-12-13T17:06:14+00:00",
+  "ledger_files": {
+    "ledger/run-20261213T165922+0000-scale-001-full_context.json": "df1543252ad4c42c1259354ebf01ed53cc2be55100fa8676437dc7429fb95301",
+    "ledger/run-20261213T170034+0000-scale-001-retrieval_top5.json": "b62a2b00c71eeb3169d1b72e0d61df8e204a27d23c6c11c81ef13e0e34ee0fea",
+    "ledger/run-20261213T170056+0000-scale-001-retrieval_top20.json": "be11c4005eef24f414cdee571eafede08c1fa90480822c671e41b497b00703b9",
+    "ledger/run-20261213T170105+0000-scale-001-agentic.json": "6b7ea69af4217774e80d64e850df0e370f4103acb02e3d82b6b131873a0d8270"
+  },
+  "model": {
+    "name": "subq-savant-1.4",
+    "provider": "subq"
+  },
+  "runs": {
+    "agentic": "run-20261213T170105+0000-scale-001-agentic",
+    "full_context": "run-20261213T165922+0000-scale-001-full_context",
+    "retrieval_top20": "run-20261213T170056+0000-scale-001-retrieval_top20",
+    "retrieval_top5": "run-20261213T170034+0000-scale-001-retrieval_top5"
+  },
+  "schema_version": "1.0.0",
+  "split": "scale",
+  "warnings": []
+}

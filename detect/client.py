@@ -223,7 +223,7 @@ def failed_record(*, run_id, error, error_kind="network_error", timeout_s, case,
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", default="dev-001")
-    ap.add_argument("--split", default="dev", choices=["dev", "test"])
+    ap.add_argument("--split", default="dev", choices=["dev", "test", "scale"])
     ap.add_argument("--condition", default="full_context",
                     choices=["full_context", "retrieval_top5", "retrieval_top20", "agentic"])
     ap.add_argument("--timeout", type=int, default=600,

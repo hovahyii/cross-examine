@@ -29,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
 TABLE = ROOT / "table"
+SCALE_TABLE = TABLE / "scale"
 
 REGION = re.compile(
     r"<!-- BEGIN GENERATED: ([a-z_]+) -->\n(.*?)<!-- END GENERATED: \1 -->",
@@ -39,10 +40,10 @@ DIGIT_SOURCE = re.compile(r"<!--\s*digits:\s*([^>\s]+)\s*-->")
 FENCE = re.compile(r"^\s*```")
 
 
-def load_table():
-    summary = json.loads((TABLE / "summary.json").read_text(encoding="utf-8"))
-    strata = json.loads((TABLE / "by_stratum.json").read_text(encoding="utf-8"))
-    manifest = json.loads((TABLE / "manifest.json").read_text(encoding="utf-8"))
+def load_table(table_dir=TABLE):
+    summary = json.loads((table_dir / "summary.json").read_text(encoding="utf-8"))
+    strata = json.loads((table_dir / "by_stratum.json").read_text(encoding="utf-8"))
+    manifest = json.loads((table_dir / "manifest.json").read_text(encoding="utf-8"))
     return summary, strata, manifest
 
 
@@ -55,16 +56,16 @@ def number(value):
     return f"{value:,}"
 
 
-def render_facts(manifest):
+def render_facts(manifest, table_rel="table"):
     case = ", ".join(manifest["case_ids"])
     model = manifest["model"]["name"]
     commit = (manifest.get("code_commit") or "unknown")[:12]
-    return (f"**Frozen table** (`table/manifest.json`): split `{manifest['split']}` · "
+    return (f"**Frozen table** (`{table_rel}/manifest.json`): split `{manifest['split']}` · "
             f"case `{case}` · model `{model}` · conditions {len(manifest['conditions'])} · "
             f"code commit `{commit}` · frozen {manifest['date']}.")
 
 
-def render_results(summary, strata, manifest):
+def render_results(summary, strata, manifest, table_rel="table"):
     conditions = manifest["conditions"]
     lines = [
         "| condition | pair recall | adjudicated precision | citation accuracy "
@@ -87,8 +88,8 @@ def render_results(summary, strata, manifest):
     lines.append(
         f"Key: {keyed} keyed pairs ({pairs['contradiction']} contradiction, "
         f"{pairs['precedence_only']} precedence-only, {pairs['hard_negative']} hard negative); "
-        "values rounded to three decimals, exact values in `table/summary.json` and "
-        "`table/by_stratum.json`.")
+        f"values rounded to three decimals, exact values in `{table_rel}/summary.json` and "
+        f"`{table_rel}/by_stratum.json`.")
     return "\n".join(lines)
 
 
@@ -134,13 +135,25 @@ def render_warnings(summary, manifest):
 
 
 def render_all():
-    summary, strata, manifest = load_table()
-    return {
-        "facts": render_facts(manifest),
-        "results": render_results(summary, strata, manifest),
+    summary, strata, manifest = load_table(TABLE)
+    rendered = {
+        "facts": render_facts(manifest, "table"),
+        "results": render_results(summary, strata, manifest, "table"),
         "strata": render_strata(strata, manifest),
         "warnings": render_warnings(summary, manifest),
     }
+    if (SCALE_TABLE / "manifest.json").is_file():
+        s_summary, s_strata, s_manifest = load_table(SCALE_TABLE)
+        s_warnings = render_warnings(s_summary, s_manifest)
+        if not s_warnings:
+            s_warnings = "- All conditions passed schema validation."
+        rendered.update({
+            "scale_facts": render_facts(s_manifest, "table/scale"),
+            "scale_results": render_results(s_summary, s_strata, s_manifest, "table/scale"),
+            "scale_strata": render_strata(s_strata, s_manifest),
+            "scale_warnings": s_warnings,
+        })
+    return rendered
 
 
 def replace_regions(text, rendered):

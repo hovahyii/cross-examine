@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.1.0",
+  "case_id": "unknown",
+  "claims": [
+    {
+      "claim_id": "c-0001",
+      "clause_id": "54f7b5eb:4562-33556",
+      "span": {
+        "start": 4562,
+        "end": 33556
+      },
+      "subject": "Control of a company",
+      "predicate": "includes",
+      "value": "ownership or voting power of 25 percent or more",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0002",
+      "clause_id": "26454520:3503-20640",
+      "span": {
+        "start": 3503,
+        "end": 20640
+      },
+      "subject": "Control of a company",
+      "predicate": "presumes no control at",
+      "value": "25 percent or less of voting securities",
+      "polarity": "negative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0003",
+      "clause_id": "26454520:3503-20640",
+      "span": {
+        "start": 3503,
+        "end": 20640
+      },
+      "subject": "Financial institution",
+      "predicate": "means",
+      "value": "institution engaging in financial activities",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0004",
+      "clause_id": "db651b18:2241-22389",
+      "span": {
+        "start": 2241,
+        "end": 22389
+      },
+      "subject": "Financial institution",
+      "predicate": "excludes",
+      "value": "entities not significantly engaged in financial activities",
+      "polarity": "negative",
+      "modality": "none"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "e-0001",
+      "a_claim": "c-0001",
+      "b_claim": "c-0002",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.78,
+      "rationale": "At exactly 25%, d3 treats voting power as control; d4 presumes no control."
+    },
+    {
+      "edge_id": "e-0002",
+      "a_claim": "c-0003",
+      "b_claim": "c-0004",
+      "type": "contradiction",
+      "severity": "medium",
+      "confidence": 0.72,
+      "rationale": "d4 does not require significant engagement; d7 excludes non-significantly engaged entities."
+    }
+  ]
+}

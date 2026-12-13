@@ -1,0 +1,80 @@
+{
+  "case_ids": [
+    "scale-001"
+  ],
+  "conditions": {
+    "agentic": {
+      "adjudicated_precision": 1.0,
+      "case_id": "scale-001",
+      "citation_accuracy": 1.0,
+      "claims": 4,
+      "condition": "agentic",
+      "hard_negative_specificity": 1.0,
+      "http_attempts": 5,
+      "latency_ms": 82845,
+      "model_calls": 5,
+      "pair_recall": 0.25,
+      "pair_recall_type_matched": 0.25,
+      "predicted_edges": 2,
+      "run_id": "run-20261213T170105+0000-scale-001-agentic",
+      "tokens_in": 71623,
+      "tokens_out": 9940,
+      "validation_valid": true
+    },
+    "full_context": {
+      "adjudicated_precision": 0.888889,
+      "case_id": "scale-001",
+      "citation_accuracy": 1.0,
+      "claims": 18,
+      "condition": "full_context",
+      "hard_negative_specificity": 0.75,
+      "http_attempts": 1,
+      "latency_ms": 151699,
+      "model_calls": 1,
+      "pair_recall": 1.0,
+      "pair_recall_type_matched": 1.0,
+      "predicted_edges": 9,
+      "run_id": "run-20261213T165922+0000-scale-001-full_context",
+      "tokens_in": 263320,
+      "tokens_out": 11663,
+      "validation_valid": true
+    },
+    "retrieval_top20": {
+      "adjudicated_precision": 0.0,
+      "case_id": "scale-001",
+      "citation_accuracy": 1.0,
+      "claims": 10,
+      "condition": "retrieval_top20",
+      "hard_negative_specificity": 1.0,
+      "http_attempts": 1,
+      "latency_ms": 318001,
+      "model_calls": 1,
+      "pair_recall": 0.0,
+      "pair_recall_type_matched": 0.0,
+      "predicted_edges": 4,
+      "run_id": "run-20261213T170056+0000-scale-001-retrieval_top20",
+      "tokens_in": 48434,
+      "tokens_out": 18594,
+      "validation_valid": true
+    },
+    "retrieval_top5": {
+      "adjudicated_precision": 0.0,
+      "case_id": "scale-001",
+      "citation_accuracy": 1.0,
+      "claims": 4,
+      "condition": "retrieval_top5",
+      "hard_negative_specificity": 1.0,
+      "http_attempts": 1,
+      "latency_ms": 60887,
+      "model_calls": 1,
+      "pair_recall": 0.0,
+      "pair_recall_type_matched": 0.0,
+      "predicted_edges": 2,
+      "run_id": "run-20261213T170034+0000-scale-001-retrieval_top5",
+      "tokens_in": 15773,
+      "tokens_out": 6932,
+      "validation_valid": true
+    }
+  },
+  "split": "scale"
+}

@@ -1,0 +1,163 @@
+{
+  "case_id": "scale-001",
+  "condition": "agentic",
+  "counters": {
+    "http_attempts": 5,
+    "model_calls": 5
+  },
+  "graph": "detect/out/run-20261213T170105+0000-scale-001-agentic.graph.json",
+  "graph_sha256": "f2b3c86fe056a2565003ae25196ca67389bfbb822545df1ffc5899b47edf8577",
+  "http_status": 200,
+  "latency_ms": 82845,
+  "ledger": "ledger/run-20261213T170105+0000-scale-001-agentic.json",
+  "ledger_sha256": "6b7ea69af4217774e80d64e850df0e370f4103acb02e3d82b6b131873a0d8270",
+  "model": {
+    "name": "subq-savant-1.4",
+    "provider": "subq"
+  },
+  "run_id": "run-20261213T170105+0000-scale-001-agentic",
+  "score": {
+    "accepted_edges": [
+      "e-0001",
+      "e-0002"
+    ],
+    "by_class": {
+      "contradiction": {
+        "misses": [
+          "C4",
+          "C5",
+          "C6",
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "pair_recall": 0.0,
+        "pairs": 6,
+        "recalled": 0
+      },
+      "hard_negative": {
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 4,
+        "specificity": 1.0
+      },
+      "precedence_only": {
+        "misses": [],
+        "pair_recall": 1.0,
+        "pairs": 2,
+        "recalled": 2
+      }
+    },
+    "by_stratum": {
+      "different_entity": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "equal_value": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "numeric_mismatch": {
+        "class": "contradiction",
+        "misses": [
+          "C4"
+        ],
+        "pair_recall": 0.0,
+        "pairs": 1,
+        "recalled": 0
+      },
+      "obligation": {
+        "class": "contradiction",
+        "misses": [
+          "C6"
+        ],
+        "pair_recall": 0.0,
+        "pairs": 1,
+        "recalled": 0
+      },
+      "precedence": {
+        "class": "precedence_only",
+        "misses": [],
+        "pair_recall": 1.0,
+        "pairs": 2,
+        "recalled": 2
+      },
+      "superseded": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "target_vs_measurement": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "temporal": {
+        "class": "contradiction",
+        "misses": [
+          "C5"
+        ],
+        "pair_recall": 0.0,
+        "pairs": 1,
+        "recalled": 0
+      },
+      "trap_disjoint_vocab": {
+        "class": "contradiction",
+        "misses": [
+          "T1",
+          "T2",
+          "T3"
+        ],
+        "pair_recall": 0.0,
+        "pairs": 3,
+        "recalled": 0
+      }
+    },
+    "counts": {
+      "claims": 4,
+      "hard_negative_pairs": 4,
+      "keyed_pairs": 12,
+      "positive_pairs": 8,
+      "predicted_edges": 2
+    },
+    "false_positive_pairs": [],
+    "graph": "detect/out/run-20261213T170105+0000-scale-001-agentic.graph.json",
+    "key": "corpus/scale/dev_key.json",
+    "misses": [
+      "C4",
+      "C5",
+      "C6",
+      "T1",
+      "T2",
+      "T3"
+    ],
+    "overall": {
+      "adjudicated_precision": 1.0,
+      "citation_accuracy": 1.0,
+      "hard_negative_specificity": 1.0,
+      "pair_recall": 0.25,
+      "pair_recall_type_matched": 0.25
+    },
+    "rejected_edges": [],
+    "split": "scale"
+  },
+  "split": "scale",
+  "tokens": {
+    "in": 71623,
+    "out": 9940
+  },
+  "validation": {
+    "errors": [],
+    "valid": true
+  }
+}

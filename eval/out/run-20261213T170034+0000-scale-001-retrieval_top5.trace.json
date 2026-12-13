@@ -1,0 +1,96 @@
+{
+  "calls": [
+    {
+      "finished_at": "2026-12-13T17:01:35+00:00",
+      "http_attempts": 1,
+      "http_status": 200,
+      "label": "graph",
+      "latency_ms": 60887,
+      "model": "subq-savant-1.4",
+      "model_calls": 1,
+      "prompt_sha": "4c8db4185bb1370bdcb04d964890942c8ae3ce443aef04ff56eaecf5478cb955",
+      "response_sha": "974ea9411728477ed0904e76bb7947bdc37dbdd24b32f4a40ad58e44ffec624f",
+      "started_at": "2026-12-13T17:00:34+00:00",
+      "tokens_in": 15773,
+      "tokens_out": 6932
+    }
+  ],
+  "case_id": "scale-001",
+  "condition": "retrieval_top5",
+  "counters": {
+    "http_attempts": 1,
+    "latency_ms": 60887,
+    "model_calls": 1,
+    "tokens_in": 15773,
+    "tokens_out": 6932
+  },
+  "graph_file": "detect/out/run-20261213T170034+0000-scale-001-retrieval_top5.graph.json",
+  "ledger": "ledger/run-20261213T170034+0000-scale-001-retrieval_top5.json",
+  "prompt_clause_ids": [
+    "54f7b5eb:4562-33556",
+    "54f7b5eb:90310-93569",
+    "26454520:3503-20640",
+    "26454520:62558-65853",
+    "db651b18:2241-22389"
+  ],
+  "prompt_sha": "4c8db4185bb1370bdcb04d964890942c8ae3ce443aef04ff56eaecf5478cb955",
+  "prompt_template_sha": "eef83313ade2487de02888543fb55d988436f6cff3a1e5689195856d20e8c140",
+  "selected_clauses": [
+    {
+      "best_pair": [
+        "54f7b5eb:4562-33556",
+        "26454520:3503-20640"
+      ],
+      "bm25_sum": 47023.418069,
+      "clause_id": "54f7b5eb:4562-33556",
+      "pair_score": 1.141616,
+      "rank": 1
+    },
+    {
+      "best_pair": [
+        "54f7b5eb:4562-33556",
+        "26454520:3503-20640"
+      ],
+      "bm25_sum": 43614.108438,
+      "clause_id": "26454520:3503-20640",
+      "pair_score": 1.141616,
+      "rank": 2
+    },
+    {
+      "best_pair": [
+        "54f7b5eb:4562-33556",
+        "db651b18:2241-22389"
+      ],
+      "bm25_sum": 44651.026878,
+      "clause_id": "db651b18:2241-22389",
+      "pair_score": 1.088207,
+      "rank": 3
+    },
+    {
+      "best_pair": [
+        "54f7b5eb:90310-93569",
+        "26454520:62558-65853"
+      ],
+      "bm25_sum": 21761.228848,
+      "clause_id": "26454520:62558-65853",
+      "pair_score": 1.037539,
+      "rank": 4
+    },
+    {
+      "best_pair": [
+        "54f7b5eb:90310-93569",
+        "26454520:62558-65853"
+      ],
+      "bm25_sum": 21431.72315,
+      "clause_id": "54f7b5eb:90310-93569",
+      "pair_score": 1.037539,
+      "rank": 5
+    }
+  ],
+  "split": "scale",
+  "top_k": 5,
+  "validation": {
+    "errors": [],
+    "valid": true
+  }
+}

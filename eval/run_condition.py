@@ -76,9 +76,10 @@ def new_counters():
             "latency_ms": 0, "calls": []}
 
 
-def call_model(prompt, api_key, api_url, timeout, counters, label):
+def call_model(prompt, api_key, api_url, timeout, counters, label, reasoning_effort="high"):
     """One call through the single egress point; counters are updated here."""
-    result = client.savant_request(prompt, api_key, api_url, timeout)
+    result = client.savant_request(prompt, api_key, api_url, timeout,
+                                   reasoning_effort=reasoning_effort)
     counters["http_attempts"] += result["http_attempts"]
     counters["model_calls"] += result["model_calls"]
     counters["latency_ms"] += result["latency_ms"]
@@ -176,6 +177,7 @@ def write_failed(run_id, args, counters, result, prompt_template_sha, corpus_sha
     record = client.failed_record(
         run_id=run_id,
         error=result["failed"],
+        error_kind=result.get("error_kind"),
         timeout_s=args.timeout,
         case=args.case,
         split=args.split,
@@ -219,6 +221,7 @@ def finalize(args, run_id, counters, graph, valid, errors, clauses, graph_path,
         latency_ms=counters["latency_ms"],
         http_status=last_result["http_status"],
         timeout_s=args.timeout,
+        reasoning_effort=getattr(args, "reasoning_effort", "high"),
         validation_valid=valid,
         errors=errors,
         coverage=coverage,
@@ -273,7 +276,7 @@ def run_static(args, clauses, docs, api_key, clauses_path):
     k = 5 if args.condition == "retrieval_top5" else 20
     selected, selection = retrieval.select_top_k(clauses, docs, k)
     subset = [clauses[i] for i in sorted(selected)]
-    template = (ROOT / "prompt" / "template.txt").read_text(encoding="utf-8")
+    template = Path(args.template).read_text(encoding="utf-8")
     prompt = build_prompt.render_prompt(subset, docs, template)
     prompt_sha = client.sha256_bytes(prompt.encode("utf-8"))
     prompt_template_sha = client.sha256_bytes(template.encode("utf-8"))
@@ -281,14 +284,14 @@ def run_static(args, clauses, docs, api_key, clauses_path):
 
     counters = new_counters()
     result, _response, text = call_model(prompt, api_key, args.api_url, args.timeout,
-                                        counters, "graph")
+                                        counters, "graph", args.reasoning_effort)
     run_id = client.run_id_for(args.case, args.condition, result["started_at"])
     if result["failed"]:
         return write_failed(run_id, args, counters, result, prompt_template_sha,
                             corpus_sha, prompt_sha)
 
     client.write_raw_response(run_id, result["raw_bytes"])
-    graph_path = ROOT / "detect" / "out" / f"{args.case}.{args.condition}.graph.json"
+    graph_path = ROOT / "detect" / "out" / f"{run_id}.graph.json"
     if text is None:
         text = ""
     graph, valid, errors = write_graph_and_validate(text, graph_path, clauses_path)
@@ -344,7 +347,7 @@ def run_agentic(args, clauses, docs, api_key, clauses_path):
     by_id = {c["clause_id"]: c for c in clauses}
     control_template = (ROOT / "eval" / "prompts" / "agentic_control.txt").read_text(
         encoding="utf-8")
-    final_template = (ROOT / "prompt" / "template.txt").read_text(encoding="utf-8")
+    final_template = Path(args.template).read_text(encoding="utf-8")
     prompt_template_sha = client.sha256_bytes(final_template.encode("utf-8"))
     corpus_sha = client.sha256_bytes(clauses_path.read_bytes())
 
@@ -367,7 +370,7 @@ def run_agentic(args, clauses, docs, api_key, clauses_path):
         )
         turn += 1
         result, _response, text = call_model(control, api_key, args.api_url, args.timeout,
-                                            counters, f"control-{turn}")
+                                            counters, f"control-{turn}", args.reasoning_effort)
         last_result = result
         if run_id is None:
             run_id = client.run_id_for(args.case, "agentic", result["started_at"])
@@ -416,7 +419,7 @@ def run_agentic(args, clauses, docs, api_key, clauses_path):
     final_prompt = build_prompt.render_prompt(final_subset, docs, final_template)
     final_prompt_sha = client.sha256_bytes(final_prompt.encode("utf-8"))
     result, _response, text = call_model(final_prompt, api_key, args.api_url, args.timeout,
-                                        counters, "graph")
+                                        counters, "graph", args.reasoning_effort)
     last_result = result
     raw_by_call.append(result["raw_bytes"])
     if result["failed"]:
@@ -430,7 +433,7 @@ def run_agentic(args, clauses, docs, api_key, clauses_path):
         if raw:
             client.write_raw_response(run_id, raw, index)
 
-    graph_path = ROOT / "detect" / "out" / f"{args.case}.agentic.graph.json"
+    graph_path = ROOT / "detect" / "out" / f"{run_id}.graph.json"
     graph, valid, errors = write_graph_and_validate(text or "", graph_path, clauses_path)
 
     trace = {
@@ -458,15 +461,17 @@ def main(argv=None):
     ap.add_argument("--condition", required=True,
                     choices=["retrieval_top5", "retrieval_top20", "agentic"])
     ap.add_argument("--case", default="dev-001")
-    ap.add_argument("--split", default="dev", choices=["dev", "test"])
+    ap.add_argument("--split", default="dev", choices=["dev", "test", "scale"])
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--api-url", default=client.API_URL)
+    ap.add_argument("--template", default=str(ROOT / "prompt" / "template.txt"))
+    ap.add_argument("--reasoning-effort", default="high", choices=["low", "high", "max"])
     ap.add_argument("--score", action="store_true",
                     help="score the graph against corpus/<split>/dev_key.json")
     args = ap.parse_args(argv)
 
-    if args.split == "test":
-        problem = test_commitment_problem()
+    if args.split in ("test", "scale"):
+        problem = test_commitment_problem(ROOT / "corpus" / args.split)
         if problem:
             print(f"ABORT_TEST_GATED: {problem}", file=sys.stderr)
             return 2

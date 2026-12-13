@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.1.0",
+  "case_id": "32-clause-document-set",
+  "claims": [
+    {
+      "claim_id": "c-0001",
+      "clause_id": "21a5356f:224713-224850",
+      "span": {
+        "start": 224713,
+        "end": 224850
+      },
+      "subject": "Apex Cloud platform maintenance",
+      "predicate": "is scheduled",
+      "value": "Sundays 02:00-04:00 UTC for routine maintenance",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0002",
+      "clause_id": "26454520:138585-138807",
+      "span": {
+        "start": 138585,
+        "end": 138807
+      },
+      "subject": "Data Protection Exhibit in Document 4",
+      "predicate": "governs privacy compliance audits",
+      "value": "takes precedence over general commercial audit timelines in Document 6",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0003",
+      "clause_id": "a03c17b6:86839-86991",
+      "span": {
+        "start": 86839,
+        "end": 86991
+      },
+      "subject": "General commercial contract audits",
+      "predicate": "are scheduled",
+      "value": "once per fiscal year with sixty days advance notice",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0004",
+      "clause_id": "d32c9583:199511-199740",
+      "span": {
+        "start": 199511,
+        "end": 199740
+      },
+      "subject": "Emergency security patching schedules in the Master Compliance Addendum",
+      "predicate": "supersede",
+      "value": "the standard maintenance window in Document 1",
+      "polarity": "affirmative",
+      "modality": "shall"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "e-0001",
+      "a_claim": "c-0001",
+      "b_claim": "c-0004",
+      "type": "precedence",
+      "severity": "high",
+      "confidence": 0.95,
+      "rationale": "Document 8 master precedence clause explicitly supersedes Document 1 standard maintenance window for emergency security patching."
+    },
+    {
+      "edge_id": "e-0002",
+      "a_claim": "c-0002",
+      "b_claim": "c-0003",
+      "type": "precedence",
+      "severity": "high",
+      "confidence": 0.9,
+      "rationale": "Document 4 data protection precedence overrides Document 6 general commercial audit timelines for privacy compliance audits."
+    }
+  ]
+}

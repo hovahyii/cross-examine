@@ -16,8 +16,18 @@ OUT = Path(__file__).resolve().parent / "data" / "graphs.js"
 SOURCES = [
     (
         "full-context",
-        "Full context",
+        "Dev (1.7K)",
         ROOT / "detect/out/dev-001.full_context.graph.json",
+    ),
+    (
+        "scale-full-context",
+        "Scale (263K)",
+        ROOT / "detect/out/run-20261213T165922+0000-scale-001-full_context.graph.json",
+    ),
+    (
+        "test-full-context",
+        "Test (2.1K)",
+        ROOT / "detect/out/test-001.full_context.graph.json",
     ),
     (
         "fixture",

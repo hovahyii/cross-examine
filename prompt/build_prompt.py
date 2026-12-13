@@ -97,11 +97,12 @@ def render_prompt(clauses, docs, template):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", default="dev-001")
-    ap.add_argument("--split", default="dev", choices=["dev", "test"])
+    ap.add_argument("--split", default="dev", choices=["dev", "test", "scale"])
+    ap.add_argument("--template", default=str(TEMPLATE))
     args = ap.parse_args()
 
     clauses, docs = load_split(args.split)
-    template = TEMPLATE.read_text(encoding="utf-8")
+    template = Path(args.template).read_text(encoding="utf-8")
     try:
         prompt = render_prompt(clauses, docs, template)
     except ValueError as exc:

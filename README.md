@@ -12,6 +12,7 @@ assembly changed (clause-level retrieval at top five and top twenty, plus an
 agentic multi-hop variant), scored against a pre-registered key.
 
 Public repo: https://github.com/hovahyii/cross-examine
+Live interactive graph: https://hovahyii.github.io/cross-examine/
 
 ## How it uses SubQ Savant
 
@@ -69,6 +70,44 @@ per condition:
 - `retrieval_top5`: returned no edges, so adjudicated precision and citation accuracy are undefined (`n/a`), not zero.
 - Multi-call condition(s): `agentic` 5; every other condition made one call.
 <!-- END GENERATED: warnings -->
+
+### Scale benchmark (real US Federal eCFR corpus)
+
+Eight public-domain US Federal regulatory documents from `ecfr.gov` (HIPAA,
+CMMC, Reg P, Reg S-P, FAR, FTC Safeguards) with pre-registered enterprise
+compliance addenda embedded deep inside the statutory text (`corpus/scale/`).
+
+<!-- BEGIN GENERATED: scale_facts -->
+**Frozen table** (`table/scale/manifest.json`): split `scale` · case `scale-001` · model `subq-savant-1.4` · conditions 4 · code commit `302f27b622a9` · frozen 2026-12-13.
+<!-- END GENERATED: scale_facts -->
+
+<!-- BEGIN GENERATED: scale_results -->
+| condition | pair recall | adjudicated precision | citation accuracy | hard-neg specificity | model calls | tokens in / out | latency |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `full_context` | 1.000 | 0.889 | 1.000 | 0.750 | 1 | 263,320 / 11,663 | 151,699 ms |
+| `retrieval_top5` | 0.000 | 0.000 | 1.000 | 1.000 | 1 | 15,773 / 6,932 | 60,887 ms |
+| `retrieval_top20` | 0.000 | 0.000 | 1.000 | 1.000 | 1 | 48,434 / 18,594 | 318,001 ms |
+| `agentic` | 0.250 | 1.000 | 1.000 | 1.000 | 5 | 71,623 / 9,940 | 82,845 ms |
+
+Key: 12 keyed pairs (6 contradiction, 2 precedence-only, 4 hard negative); values rounded to three decimals, exact values in `table/scale/summary.json` and `table/scale/by_stratum.json`.
+<!-- END GENERATED: scale_results -->
+
+Scale trap strata (`trap_disjoint_vocab` shares zero content keywords across
+documents separated by tens to hundreds of thousands of tokens):
+
+<!-- BEGIN GENERATED: scale_strata -->
+| stratum | class | `full_context` | `retrieval_top5` | `retrieval_top20` | `agentic` |
+| --- | --- | --- | --- | --- | --- |
+| `trap_disjoint_vocab` | contradiction | 1.000 | 0.000 | 0.000 | 0.000 |
+| `numeric_mismatch` | contradiction | 1.000 | 0.000 | 0.000 | 0.000 |
+| `obligation` | contradiction | 1.000 | 0.000 | 0.000 | 0.000 |
+| `precedence` | precedence_only | 1.000 | 0.000 | 0.000 | 1.000 |
+| `temporal` | contradiction | 1.000 | 0.000 | 0.000 | 0.000 |
+<!-- END GENERATED: scale_strata -->
+
+<!-- BEGIN GENERATED: scale_warnings -->
+- Multi-call condition(s): `agentic` 5; every other condition made one call.
+<!-- END GENERATED: scale_warnings -->
 
 ## Quickstart
 
@@ -137,9 +176,10 @@ python3 corpus/validate_key.py --split test
 
 - Corpus text: authored by Hovah Yii and dedicated to the public domain
   (CC0-1.0, see `corpus/LICENSE`). <!-- digits: corpus/LICENSE -->
-- Per-document `redistribute` flags live in `corpus/dev/lock.json` and
-  `corpus/test/lock.json`; `scripts/check_third_party.py` verifies each flag
-  against the committed files and their content hashes.
+- Per-document `redistribute` flags live in `corpus/dev/lock.json`,
+  `corpus/test/lock.json`, and `corpus/scale/lock.json`;
+  `scripts/check_third_party.py` verifies each flag against the committed
+  files and their content hashes.
 - Code: MIT, see `LICENSE`. Dependency inventory and notices:
   `THIRD_PARTY.md`.
 - Decisions: `docs/DECISIONS.md`. Eval details: `eval/README.md`.

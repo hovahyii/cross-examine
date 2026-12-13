@@ -1,0 +1,87 @@
+{
+  "case_id": "scale-001",
+  "condition": "retrieval_top20",
+  "corpus_sha": "c060031b7c00fc4fe112253fac9f6efe94be63cf656541302f9e2c68476935f5",
+  "counters": {
+    "http_attempts": 1,
+    "model_calls": 1
+  },
+  "coverage": [
+    {
+      "claims_returned": 1,
+      "clauses_parsed": 46,
+      "complete": true,
+      "doc_id": "d1"
+    },
+    {
+      "claims_returned": 4,
+      "clauses_parsed": 27,
+      "complete": true,
+      "doc_id": "d2"
+    },
+    {
+      "claims_returned": 2,
+      "clauses_parsed": 19,
+      "complete": true,
+      "doc_id": "d3"
+    },
+    {
+      "claims_returned": 1,
+      "clauses_parsed": 35,
+      "complete": true,
+      "doc_id": "d4"
+    },
+    {
+      "claims_returned": 0,
+      "clauses_parsed": 80,
+      "complete": false,
+      "doc_id": "d5"
+    },
+    {
+      "claims_returned": 0,
+      "clauses_parsed": 58,
+      "complete": false,
+      "doc_id": "d6"
+    },
+    {
+      "claims_returned": 2,
+      "clauses_parsed": 9,
+      "complete": true,
+      "doc_id": "d7"
+    },
+    {
+      "claims_returned": 0,
+      "clauses_parsed": 81,
+      "complete": false,
+      "doc_id": "d8"
+    }
+  ],
+  "finished_at": "2026-12-13T17:06:14+00:00",
+  "graph_file": "detect/out/run-20261213T170056+0000-scale-001-retrieval_top20.graph.json",
+  "http_status": 200,
+  "incomplete_details": null,
+  "latency_ms": 318001,
+  "max_output_tokens": null,
+  "model": {
+    "name": "subq-savant-1.4",
+    "provider": "subq"
+  },
+  "prompt_sha": "2eedb7927f0714ae0e380da7bac79c8ed504ce2d8bdd1a033afae42beca66ba9",
+  "prompt_template_sha": "eef83313ade2487de02888543fb55d988436f6cff3a1e5689195856d20e8c140",
+  "reasoning_effort": "high",
+  "response_sha": "151d956e77af0c52dfb1e8bf7449ebe69710b0752019067c07d7c517ba063417",
+  "response_status": null,
+  "run_id": "run-20261213T170056+0000-scale-001-retrieval_top20",
+  "schema_version": "1.0.0",
+  "split": "scale",
+  "started_at": "2026-12-13T17:00:56+00:00",
+  "timeout_s": 600,
+  "tokens": {
+    "in": 48434,
+    "out": 18594
+  },
+  "validation": {
+    "errors": [],
+    "valid": true
+  }
+}

@@ -98,9 +98,9 @@ def csv_text(columns, rows):
     return "\n".join(lines) + "\n"
 
 
-def commitment_state():
-    """Provenance for the pre-registered test key (sha256-v1 protocol)."""
-    split_dir = ROOT / "corpus" / "test"
+def commitment_state(split="test"):
+    """Provenance for the pre-registered key (sha256-v1 protocol)."""
+    split_dir = ROOT / "corpus" / split
     commitment_path = split_dir / "commitment.txt"
     state = {
         "commitment_file": rel(commitment_path),
@@ -129,12 +129,12 @@ def commitment_state():
     return state
 
 
-def collect_runs():
-    """Successful test-split ledger entries grouped by condition, plus failures."""
+def collect_runs(split="test"):
+    """Successful split ledger entries grouped by condition, plus failures."""
     runs = {}
     for path in sorted((ROOT / "ledger").glob("*.json")):
         record = json.loads(path.read_text(encoding="utf-8"))
-        if record.get("split") != "test":
+        if record.get("split") != split:
             continue
         runs.setdefault(record.get("condition"), []).append((path, record))
 
@@ -143,7 +143,7 @@ def collect_runs():
     if failed_dir.is_dir():
         for path in sorted(failed_dir.glob("*.json")):
             record = json.loads(path.read_text(encoding="utf-8"))
-            if record.get("split") != "test":
+            if record.get("split") != split:
                 continue
             failures.append({
                 "file": rel(path),
@@ -192,18 +192,18 @@ def score_run(path, record):
     return graph_path, result
 
 
-def build_table_data(code_commit=None):
+def build_table_data(code_commit=None, split="test"):
     """Compute every table file's text from ledger/ alone; return {relpath: text}."""
-    runs, failures = collect_runs()
+    runs, failures = collect_runs(split)
     problems, case_ids = check_runs(runs)
-    commitment = commitment_state()
+    commitment = commitment_state(split)
     if not commitment["key_matches"]:
         problems.append(
-            "test key does not match commitment.txt "
+            f"{split} key does not match commitment.txt "
             f"(committed={commitment['committed_key_sha256']} "
             f"recomputed={commitment['key_sha256']})")
     if not commitment["index_matches"]:
-        problems.append("corpus/test/clauses.jsonl does not match commitment.txt parse_sha256")
+        problems.append(f"corpus/{split}/clauses.jsonl does not match commitment.txt parse_sha256")
     if problems:
         raise SystemExit("FREEZE_REFUSED:\n- " + "\n- ".join(problems))
 
@@ -286,7 +286,7 @@ def build_table_data(code_commit=None):
             stratum_rows.append({"condition": condition, "stratum": stratum, **stats})
 
     outputs["summary.json"] = dump_json({
-        "split": "test",
+        "split": split,
         "case_ids": case_ids,
         "conditions": {row["condition"]: row for row in summary_rows},
     })
@@ -308,7 +308,7 @@ def build_table_data(code_commit=None):
 
     manifest = {
         "schema_version": "1.0.0",
-        "split": "test",
+        "split": split,
         "case_ids": case_ids,
         "conditions": CONDITIONS,
         "model": model,
@@ -328,8 +328,8 @@ def build_table_data(code_commit=None):
     return outputs, manifest
 
 
-def write_table(out_dir, code_commit=None):
-    outputs, manifest = build_table_data(code_commit)
+def write_table(out_dir, code_commit=None, split="test"):
+    outputs, manifest = build_table_data(code_commit, split=split)
     for name, text in outputs.items():
         path = Path(out_dir) / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -339,11 +339,11 @@ def write_table(out_dir, code_commit=None):
     return manifest
 
 
-def check_table():
-    table_dir = ROOT / "table"
+def check_table(table_dir=None, split="test"):
+    table_dir = Path(table_dir) if table_dir else ROOT / "table"
     manifest_path = table_dir / "manifest.json"
     if not manifest_path.is_file():
-        print("TABLE_CHECK FAILED: table/manifest.json is missing")
+        print(f"TABLE_CHECK FAILED: {table_dir}/manifest.json is missing")
         return 1
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     expected = manifest.get("files") or {}
@@ -359,14 +359,19 @@ def check_table():
         if actual != expected_sha:
             print(f"ON_DISK_MISMATCH {name}: manifest={expected_sha} actual={actual}")
             ok = False
-    on_disk = {rel_from(table_dir, path) for path in table_dir.rglob("*") if path.is_file()}
+    on_disk = {
+        rel_from(table_dir, path)
+        for path in table_dir.rglob("*")
+        if path.is_file()
+        and (split != "test" or not rel_from(table_dir, path).startswith("scale/"))
+    }
     extra = sorted(on_disk - set(expected) - {"manifest.json"})
     if extra:
         print(f"UNEXPECTED_FILES {extra}")
         ok = False
 
     with tempfile.TemporaryDirectory(prefix="table-check-") as tmp:
-        regenerated = write_table(tmp)
+        regenerated = write_table(tmp, split=split)
         for name in sorted(set(expected) | set(regenerated["files"])):
             want = expected.get(name)
             got = regenerated["files"].get(name)
@@ -384,17 +389,21 @@ def rel_from(base, path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="Freeze the test-split ablation table from ledger/ + eval/.")
+        description="Freeze an ablation table from ledger/ + eval/.")
     ap.add_argument("--check", action="store_true",
-                    help="verify table/ against ledger/ by regeneration")
+                    help="verify table against ledger/ by regeneration")
+    ap.add_argument("--split", default="test", choices=["test", "scale"])
+    ap.add_argument("--out-dir", default="table",
+                    help="output directory relative to repo root (default: table)")
     ap.add_argument("--code-commit",
                     help="commit hash to record in the manifest (default: git rev-parse HEAD)")
     args = ap.parse_args(argv)
+    out_dir = ROOT / args.out_dir
     if args.check:
-        return check_table()
-    manifest = write_table(ROOT / "table", args.code_commit)
+        return check_table(out_dir, split=args.split)
+    manifest = write_table(out_dir, args.code_commit, split=args.split)
     print(json.dumps({
-        "table": "table/",
+        "table": args.out_dir.rstrip("/") + "/",
         "conditions": manifest["conditions"],
         "case_ids": manifest["case_ids"],
         "date": manifest["date"],

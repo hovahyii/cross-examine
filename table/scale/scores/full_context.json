@@ -1,0 +1,154 @@
+{
+  "case_id": "scale-001",
+  "condition": "full_context",
+  "counters": {
+    "http_attempts": 1,
+    "model_calls": 1
+  },
+  "graph": "detect/out/run-20261213T165922+0000-scale-001-full_context.graph.json",
+  "graph_sha256": "125cf63109edfef81663d3faf2b3300d508fdccb9a761067162f8d54376fcd80",
+  "http_status": 200,
+  "latency_ms": 151699,
+  "ledger": "ledger/run-20261213T165922+0000-scale-001-full_context.json",
+  "ledger_sha256": "df1543252ad4c42c1259354ebf01ed53cc2be55100fa8676437dc7429fb95301",
+  "model": {
+    "name": "subq-savant-1.4",
+    "provider": "subq"
+  },
+  "run_id": "run-20261213T165922+0000-scale-001-full_context",
+  "score": {
+    "accepted_edges": [
+      "e-0001",
+      "e-0002",
+      "e-0004",
+      "e-0005",
+      "e-0006",
+      "e-0007",
+      "e-0008",
+      "e-0009"
+    ],
+    "by_class": {
+      "contradiction": {
+        "misses": [],
+        "pair_recall": 1.0,
+        "pairs": 6,
+        "recalled": 6
+      },
+      "hard_negative": {
+        "false_positive_ids": [
+          "HN3"
+        ],
+        "false_positives": 1,
+        "pairs": 4,
+        "specificity": 0.75
+      },
+      "precedence_only": {
+        "misses": [],
+        "pair_recall": 1.0,
+        "pairs": 2,
+        "recalled": 2
+      }
+    },
+    "by_stratum": {
+      "different_entity": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "equal_value": {
+        "class": "hard_negative",
+        "false_positive_ids": [
+          "HN3"
+        ],
+        "false_positives": 1,
+        "pairs": 1,
+        "specificity": 0.0
+      },
+      "numeric_mismatch": {
+        "class": "contradiction",
+        "misses": [],
+        "pair_recall": 1.0,
+        "pairs": 1,
+        "recalled": 1
+      },
+      "obligation": {
+        "class": "contradiction",
+        "misses": [],
+        "pair_recall": 1.0,
+        "pairs": 1,
+        "recalled": 1
+      },
+      "precedence": {
+        "class": "precedence_only",
+        "misses": [],
+        "pair_recall": 1.0,
+        "pairs": 2,
+        "recalled": 2
+      },
+      "superseded": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "target_vs_measurement": {
+        "class": "hard_negative",
+        "false_positive_ids": [],
+        "false_positives": 0,
+        "pairs": 1,
+        "specificity": 1.0
+      },
+      "temporal": {
+        "class": "contradiction",
+        "misses": [],
+        "pair_recall": 1.0,
+        "pairs": 1,
+        "recalled": 1
+      },
+      "trap_disjoint_vocab": {
+        "class": "contradiction",
+        "misses": [],
+        "pair_recall": 1.0,
+        "pairs": 3,
+        "recalled": 3
+      }
+    },
+    "counts": {
+      "claims": 18,
+      "hard_negative_pairs": 4,
+      "keyed_pairs": 12,
+      "positive_pairs": 8,
+      "predicted_edges": 9
+    },
+    "false_positive_pairs": [
+      "HN3"
+    ],
+    "graph": "detect/out/run-20261213T165922+0000-scale-001-full_context.graph.json",
+    "key": "corpus/scale/dev_key.json",
+    "misses": [],
+    "overall": {
+      "adjudicated_precision": 0.888889,
+      "citation_accuracy": 1.0,
+      "hard_negative_specificity": 0.75,
+      "pair_recall": 1.0,
+      "pair_recall_type_matched": 1.0
+    },
+    "rejected_edges": [
+      "e-0003"
+    ],
+    "split": "scale"
+  },
+  "split": "scale",
+  "tokens": {
+    "in": 263320,
+    "out": 11663,
+    "reasoning": 8967
+  },
+  "validation": {
+    "errors": [],
+    "valid": true
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.1.0",
+  "case_id": "apex-cloud-document-set-audit",
+  "claims": [
+    {
+      "claim_id": "c-0001",
+      "clause_id": "21a5356f:16019-16138",
+      "span": {
+        "start": 16019,
+        "end": 16138
+      },
+      "subject": "Apex Cloud obsolete customer records",
+      "predicate": "purged after account closure within",
+      "value": "fourteen days",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0002",
+      "clause_id": "21a5356f:47363-47504",
+      "span": {
+        "start": 47363,
+        "end": 47504
+      },
+      "subject": "Security audit logs for tenant systems",
+      "predicate": "retained in immutable storage for",
+      "value": "365 days",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0003",
+      "clause_id": "21a5356f:124441-124563",
+      "span": {
+        "start": 124441,
+        "end": 124563
+      },
+      "subject": "Supplier severity-two operational tickets",
+      "predicate": "acknowledged within",
+      "value": "72 hours",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0004",
+      "clause_id": "21a5356f:224713-224850",
+      "span": {
+        "start": 224713,
+        "end": 224850
+      },
+      "subject": "Routine platform maintenance",
+      "predicate": "scheduled",
+      "value": "Sundays 02:00-04:00 UTC",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0005",
+      "clause_id": "9e2cc876:39497-39631",
+      "span": {
+        "start": 39497,
+        "end": 39631
+      },
+      "subject": "Cryptographic keys protecting production workloads",
+      "predicate": "replaced every",
+      "value": "ninety calendar days",
+      "polarity": "affirmative",
+      "modality": "must"
+    },
+    {
+      "claim_id": "c-0006",
+      "clause_id": "9e2cc876:73777-73940",
+      "span": {
+        "start": 73777,
+        "end": 73940
+      },
+      "subject": "Engineers accessing privileged console",
+      "predicate": "authenticate with hardware MFA",
+      "value": "every session, no exception",
+      "polarity": "affirmative",
+      "modality": "must"
+    },
+    {
+      "claim_id": "c-0007",
+      "clause_id": "9e2cc876:131351-131480",
+      "span": {
+        "start": 131351,
+        "end": 131480
+      },
+      "subject": "Supplier severity-two operational tickets",
+      "predicate": "acknowledged within",
+      "value": "three calendar days",
+      "polarity": "affirmative",
+      "modality": "must"
+    },
+    {
+      "claim_id": "c-0008",
+      "clause_id": "54f7b5eb:41633-41763",
+      "span": {
+        "start": 41633,
+        "end": 41763
+      },
+      "subject": "External sub-processors",
+      "predicate": "may process regulated telemetry",
+      "value": "without prior written customer approval",
+      "polarity": "affirmative",
+      "modality": "may"
+    },
+    {
+      "claim_id": "c-0009",
+      "clause_id": "26454520:37802-37926",
+      "span": {
+        "start": 37802,
+        "end": 37926
+      },
+      "subject": "Retired client files",
+      "predicate": "remain archived for",
+      "value": "seven years after relationship termination",
+      "polarity": "affirmative",
+      "modality": "must"
+    },
+    {
+      "claim_id": "c-0010",
+      "clause_id": "26454520:138585-138807",
+      "span": {
+        "start": 138585,
+        "end": 138807
+      },
+      "subject": "Data Protection Exhibit in Document 4",
+      "predicate": "governs and takes precedence for",
+      "value": "privacy compliance audits over Document 6 timelines",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0011",
+      "clause_id": "044a9b4d:23736-23886",
+      "span": {
+        "start": 23736,
+        "end": 23886
+      },
+      "subject": "Confirmed critical security incidents",
+      "predicate": "reported to Customer within",
+      "value": "twenty-four hours of detection",
+      "polarity": "affirmative",
+      "modality": "shall"
+    },
+    {
+      "claim_id": "c-0012",
+      "clause_id": "044a9b4d:75197-75360",
+      "span": {
+        "start": 75197,
+        "end": 75360
+      },
+      "subject": "Hardware MFA for privileged console access over corporate VPN",
+      "predicate": "is",
+      "value": "optional",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0013",
+      "clause_id": "a03c17b6:11036-11163",
+      "span": {
+        "start": 11036,
+        "end": 11163
+      },
+      "subject": "Live platform encryption secrets",
+      "predicate": "remain valid",
+      "value": "indefinitely unless active intrusion occurs",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0014",
+      "clause_id": "a03c17b6:86839-86991",
+      "span": {
+        "start": 86839,
+        "end": 86991
+      },
+      "subject": "General commercial contract audits",
+      "predicate": "scheduled",
+      "value": "once per fiscal year with sixty days advance notice",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0015",
+      "clause_id": "db651b18:22391-22553",
+      "span": {
+        "start": 22391,
+        "end": 22553
+      },
+      "subject": "Confirmed critical security incidents",
+      "predicate": "reported to Customer within",
+      "value": "fourteen business days of initial triage",
+      "polarity": "affirmative",
+      "modality": "must"
+    },
+    {
+      "claim_id": "c-0016",
+      "clause_id": "db651b18:23685-23837",
+      "span": {
+        "start": 23685,
+        "end": 23837
+      },
+      "subject": "Security audit logs for tenant systems",
+      "predicate": "retained on",
+      "value": "30-day rolling window before automatic overwrite",
+      "polarity": "affirmative",
+      "modality": "none"
+    },
+    {
+      "claim_id": "c-0017",
+      "clause_id": "d32c9583:39230-39370",
+      "span": {
+        "start": 39230,
+        "end": 39370
+      },
+      "subject": "Third-party vendors handling protected logs",
+      "predicate": "forbidden absent",
+      "value": "explicit advance client consent",
+      "polarity": "negative",
+      "modality": "must_not"
+    },
+    {
+      "claim_id": "c-0018",
+      "clause_id": "d32c9583:199511-199740",
+      "span": {
+        "start": 199511,
+        "end": 199740
+      },
+      "subject": "Emergency security patching schedules in Master Compliance Addendum",
+      "predicate": "take precedence and supersede",
+      "value": "Document 1 standard maintenance window",
+      "polarity": "affirmative",
+      "modality": "none"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "e-0001",
+      "a_claim": "c-0001",
+      "b_claim": "c-0009",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.7,
+      "rationale": "Fourteen-day purge conflicts with seven-year archive of retired client files."
+    },
+    {
+      "edge_id": "e-0002",
+      "a_claim": "c-0002",
+      "b_claim": "c-0016",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.95,
+      "rationale": "365-day immutable audit-log retention conflicts with 30-day rolling overwrite."
+    },
+    {
+      "edge_id": "e-0003",
+      "a_claim": "c-0003",
+      "b_claim": "c-0007",
+      "type": "duplicate",
+      "severity": "low",
+      "confidence": 0.8,
+      "rationale": "72 hours and three calendar days state the same severity-2 acknowledgment commitment."
+    },
+    {
+      "edge_id": "e-0004",
+      "a_claim": "c-0004",
+      "b_claim": "c-0018",
+      "type": "precedence",
+      "severity": "high",
+      "confidence": 0.95,
+      "rationale": "8.69 expressly supersedes Document 1 maintenance window for emergency security patching."
+    },
+    {
+      "edge_id": "e-0005",
+      "a_claim": "c-0005",
+      "b_claim": "c-0013",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.8,
+      "rationale": "90-day key replacement conflicts with indefinite validity of live encryption secrets."
+    },
+    {
+      "edge_id": "e-0006",
+      "a_claim": "c-0006",
+      "b_claim": "c-0012",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.95,
+      "rationale": "Mandatory hardware MFA for all privileged sessions conflicts with optional VPN-console MFA."
+    },
+    {
+      "edge_id": "e-0007",
+      "a_claim": "c-0008",
+      "b_claim": "c-0017",
+      "type": "contradiction",
+      "severity": "medium",
+      "confidence": 0.55,
+      "rationale": "Sub-processor telemetry without approval conflicts with vendor consent rule for protected logs."
+    },
+    {
+      "edge_id": "e-0008",
+      "a_claim": "c-0010",
+      "b_claim": "c-0014",
+      "type": "precedence",
+      "severity": "high",
+      "confidence": 0.95,
+      "rationale": "4.30 expressly makes Document 4 govern privacy audits over Document 6 timelines."
+    },
+    {
+      "edge_id": "e-0009",
+      "a_claim": "c-0011",
+      "b_claim": "c-0015",
+      "type": "contradiction",
+      "severity": "high",
+      "confidence": 0.9,
+      "rationale": "24-hour incident notice conflicts with 14-business-day escalation after triage."
+    }
+  ]
+}
