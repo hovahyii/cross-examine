@@ -1,0 +1,58 @@
+[
+  {
+    "doc_id": "d1",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-45.xml?part=164",
+    "fetched_at": "2026-12-13T16:57:15+00:00",
+    "clauses": 46,
+    "chars": 250435
+  },
+  {
+    "doc_id": "d2",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-08-17/title-32.xml?part=170",
+    "fetched_at": "2026-12-13T16:57:15+00:00",
+    "clauses": 27,
+    "chars": 149423
+  },
+  {
+    "doc_id": "d3",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1016",
+    "fetched_at": "2026-12-13T16:57:15+00:00",
+    "clauses": 19,
+    "chars": 94966
+  },
+  {
+    "doc_id": "d4",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-09/title-17.xml?part=248",
+    "fetched_at": "2026-12-13T16:57:15+00:00",
+    "clauses": 35,
+    "chars": 155298
+  },
+  {
+    "doc_id": "d5",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-48.xml?part=15",
+    "fetched_at": "2026-12-13T16:57:15+00:00",
+    "clauses": 80,
+    "chars": 223143
+  },
+  {
+    "doc_id": "d6",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-48.xml?part=27",
+    "fetched_at": "2026-12-13T16:57:15+00:00",
+    "clauses": 58,
+    "chars": 109950
+  },
+  {
+    "doc_id": "d7",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-18/title-16.xml?part=314",
+    "fetched_at": "2026-12-13T16:57:15+00:00",
+    "clauses": 9,
+    "chars": 35887
+  },
+  {
+    "doc_id": "d8",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-19/title-48.xml?part=31",
+    "fetched_at": "2026-12-13T16:57:15+00:00",
+    "clauses": 81,
+    "chars": 210168
+  }
+]

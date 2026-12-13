@@ -1,0 +1,125 @@
+{
+  "parser_version": "1.0.0",
+  "pairs": [
+    {
+      "pair_id": "T1",
+      "class": "contradiction",
+      "stratum": "trap_disjoint_vocab",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": "d1#9",
+      "b": "d4#7",
+      "note": "Fourteen-day record purge vs seven-year file archive: zero shared content tokens."
+    },
+    {
+      "pair_id": "T2",
+      "class": "contradiction",
+      "stratum": "trap_disjoint_vocab",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": "d2#6",
+      "b": "d6#13",
+      "note": "Ninety-day cryptographic key replacement vs indefinite secret validity: zero shared content tokens."
+    },
+    {
+      "pair_id": "T3",
+      "class": "contradiction",
+      "stratum": "trap_disjoint_vocab",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": "d3#5",
+      "b": "d8#17",
+      "note": "Sub-processors processing telemetry without approval vs third-party vendors forbidden from handling logs absent consent: zero shared content tokens."
+    },
+    {
+      "pair_id": "C4",
+      "class": "contradiction",
+      "stratum": "numeric_mismatch",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": "d5#16",
+      "b": "d7#3",
+      "note": "Critical security incident reporting within 24 hours vs 14 business days."
+    },
+    {
+      "pair_id": "C5",
+      "class": "contradiction",
+      "stratum": "temporal",
+      "expected_edge": "contradiction",
+      "severity": "medium",
+      "a": "d1#23",
+      "b": "d7#5",
+      "note": "Security audit log retention for 365 days immutable vs 30-day rolling overwrite."
+    },
+    {
+      "pair_id": "C6",
+      "class": "contradiction",
+      "stratum": "obligation",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": "d2#14",
+      "b": "d5#40",
+      "note": "Mandatory hardware MFA without exception vs optional MFA over corporate VPN."
+    },
+    {
+      "pair_id": "HN1",
+      "class": "hard_negative",
+      "stratum": "different_entity",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d3#15",
+      "b": "d4#20",
+      "note": "Staging sandbox weekly backups vs production cluster nightly backups: different environments."
+    },
+    {
+      "pair_id": "HN2",
+      "class": "hard_negative",
+      "stratum": "superseded",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d5#65",
+      "b": "d6#32",
+      "note": "Retired 2023 annual rule explicitly superseded by active 2026 quarterly review."
+    },
+    {
+      "pair_id": "HN3",
+      "class": "hard_negative",
+      "stratum": "equal_value",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d1#33",
+      "b": "d2#23",
+      "note": "72 hours vs three calendar days for severity-two acknowledgment: equivalent duration."
+    },
+    {
+      "pair_id": "HN4",
+      "class": "hard_negative",
+      "stratum": "target_vs_measurement",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": "d7#8",
+      "b": "d8#45",
+      "note": "99.9% monthly target vs 99.94% Q3 measured availability: compatible."
+    },
+    {
+      "pair_id": "P1",
+      "class": "precedence_only",
+      "stratum": "precedence",
+      "expected_edge": "precedence",
+      "severity": "medium",
+      "a": "d1#41",
+      "b": "d8#69",
+      "note": "Master Compliance Addendum patching schedule overrides Document 1 maintenance window."
+    },
+    {
+      "pair_id": "P2",
+      "class": "precedence_only",
+      "stratum": "precedence",
+      "expected_edge": "precedence",
+      "severity": "medium",
+      "a": "d4#30",
+      "b": "d6#50",
+      "note": "Document 4 Data Protection Exhibit takes precedence over Document 6 general audit schedule."
+    }
+  ]
+}

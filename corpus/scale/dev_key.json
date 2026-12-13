@@ -1,0 +1,427 @@
+{
+  "key_version": "1.0.0",
+  "split": "scale",
+  "parser_version": "1.0.0",
+  "docs": [
+    {
+      "doc_id": "d1",
+      "sha256": "21a5356f1b02febc68e17e01373b776b25a0336a8e11c3ef9699b82b124fc1ee",
+      "clauses": 46
+    },
+    {
+      "doc_id": "d2",
+      "sha256": "9e2cc8764b45b3261700e03465cdee58e72199c64f3181c28da35212a76ee8df",
+      "clauses": 27
+    },
+    {
+      "doc_id": "d3",
+      "sha256": "54f7b5ebc80c4ef850136c7158d6156c474f03567c3d18dcf559e0e651edbdb7",
+      "clauses": 19
+    },
+    {
+      "doc_id": "d4",
+      "sha256": "264545205563e63f6cc1ac2cf2c187c9675f4c0f98ccb91ab23d2855552bebdb",
+      "clauses": 35
+    },
+    {
+      "doc_id": "d5",
+      "sha256": "044a9b4df4cff5abfb6d9492567b9bef4a6b77d1951dc557ad1ebfef5180dd86",
+      "clauses": 80
+    },
+    {
+      "doc_id": "d6",
+      "sha256": "a03c17b6d9b23569f625f7897189dac180eeeba575f6e06194e03ddb4c5e98fb",
+      "clauses": 58
+    },
+    {
+      "doc_id": "d7",
+      "sha256": "db651b1812763733754645d83890e476df7cd31b603aa80e2cb7b0fc15668b2e",
+      "clauses": 9
+    },
+    {
+      "doc_id": "d8",
+      "sha256": "d32c95832d81e2c8ed00dc1d8be993416485f84a66da34b048d5dbbf7f322320",
+      "clauses": 81
+    }
+  ],
+  "summary": {
+    "contradiction": 6,
+    "hard_negative": 4,
+    "precedence_only": 2
+  },
+  "pairs": [
+    {
+      "pair_id": "C4",
+      "class": "contradiction",
+      "stratum": "numeric_mismatch",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": {
+        "doc_id": "d5",
+        "ordinal": 16,
+        "clause_id": "044a9b4d:23736-23886",
+        "text_sha256": "1fb76f898b625459f8f7f23ba29ccdd6def900349ca2c9c4b6940bb61b517fdd"
+      },
+      "b": {
+        "doc_id": "d7",
+        "ordinal": 3,
+        "clause_id": "db651b18:22391-22553",
+        "text_sha256": "81f58312ab01f607366ac4f70a05fbe302955b2977e51de75e7b4229d7c39289"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "addendum",
+          "apex",
+          "cloud",
+          "confirmed",
+          "critical",
+          "customer",
+          "incidents",
+          "reported",
+          "security"
+        ],
+        "jaccard": 0.4091
+      },
+      "note": "Critical security incident reporting within 24 hours vs 14 business days."
+    },
+    {
+      "pair_id": "C5",
+      "class": "contradiction",
+      "stratum": "temporal",
+      "expected_edge": "contradiction",
+      "severity": "medium",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 23,
+        "clause_id": "21a5356f:47363-47504",
+        "text_sha256": "125c4ef3217127e22294cc9b0cda85a56308b91a69b1b295be7bfa16abaf4b88"
+      },
+      "b": {
+        "doc_id": "d7",
+        "ordinal": 5,
+        "clause_id": "db651b18:23685-23837",
+        "text_sha256": "4ef7162598b22d15c225972e4df67ead1191bcce7b123f3283bcf2b5b11dba73"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "addendum",
+          "apex",
+          "audit",
+          "cloud",
+          "logs",
+          "retained",
+          "security",
+          "storage",
+          "systems",
+          "tenant"
+        ],
+        "jaccard": 0.4545
+      },
+      "note": "Security audit log retention for 365 days immutable vs 30-day rolling overwrite."
+    },
+    {
+      "pair_id": "C6",
+      "class": "contradiction",
+      "stratum": "obligation",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": {
+        "doc_id": "d2",
+        "ordinal": 14,
+        "clause_id": "9e2cc876:73777-73940",
+        "text_sha256": "401e15e426ae8c16ad93685966e53feba0fa9f17938a6bd7a0d933473e46a13e"
+      },
+      "b": {
+        "doc_id": "d5",
+        "ordinal": 40,
+        "clause_id": "044a9b4d:75197-75360",
+        "text_sha256": "df976e24f35d01522564df83f2fa1fe2fe2bb371166d4be26ad92c87ed7c6bc1"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "access",
+          "addendum",
+          "apex",
+          "cloud",
+          "console",
+          "engineers",
+          "factor",
+          "hardware",
+          "multi",
+          "privileged"
+        ],
+        "jaccard": 0.4348
+      },
+      "note": "Mandatory hardware MFA without exception vs optional MFA over corporate VPN."
+    },
+    {
+      "pair_id": "HN1",
+      "class": "hard_negative",
+      "stratum": "different_entity",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d3",
+        "ordinal": 15,
+        "clause_id": "54f7b5eb:87205-87344",
+        "text_sha256": "fc378a6a0ef1f10fd4aec2961e0dc2cf2b93dc3fa6d07e8bad33bd0aed95af25"
+      },
+      "b": {
+        "doc_id": "d4",
+        "ordinal": 20,
+        "clause_id": "26454520:68459-68604",
+        "text_sha256": "758eb07dcf6f533decf0d0b2197f13469e69be986ddcb54bb6df15e502e78c04"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "addendum",
+          "apex",
+          "backups",
+          "cloud",
+          "cross",
+          "production",
+          "region",
+          "replication",
+          "snapshots"
+        ],
+        "jaccard": 0.45
+      },
+      "note": "Staging sandbox weekly backups vs production cluster nightly backups: different environments."
+    },
+    {
+      "pair_id": "HN2",
+      "class": "hard_negative",
+      "stratum": "superseded",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d5",
+        "ordinal": 65,
+        "clause_id": "044a9b4d:203785-203963",
+        "text_sha256": "d698c67524332292ccdf05ebbdd6a2ea0e2c371fcd93d7f16a63f7218b336216"
+      },
+      "b": {
+        "doc_id": "d6",
+        "ordinal": 32,
+        "clause_id": "a03c17b6:50625-50787",
+        "text_sha256": "97d93416edd50feea04cf9b0c7f45233ee448c1e964fc448ce94e54228413154"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "2026",
+          "addendum",
+          "apex",
+          "cloud",
+          "key",
+          "review",
+          "schedule",
+          "security"
+        ],
+        "jaccard": 0.3077
+      },
+      "note": "Retired 2023 annual rule explicitly superseded by active 2026 quarterly review."
+    },
+    {
+      "pair_id": "HN3",
+      "class": "hard_negative",
+      "stratum": "equal_value",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 33,
+        "clause_id": "21a5356f:124441-124563",
+        "text_sha256": "3a858e8ff68dde4276373e82b4284af327f8ddf2addf3875775c097be0ade5e3"
+      },
+      "b": {
+        "doc_id": "d2",
+        "ordinal": 23,
+        "clause_id": "9e2cc876:131351-131480",
+        "text_sha256": "017ca807d78f2427d8166db5602687230ea5db170841b1dc38928459f9227a93"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "2",
+          "acknowledge",
+          "addendum",
+          "apex",
+          "cloud",
+          "operational",
+          "severity",
+          "supplier",
+          "tickets",
+          "two"
+        ],
+        "jaccard": 0.5556
+      },
+      "note": "72 hours vs three calendar days for severity-two acknowledgment: equivalent duration."
+    },
+    {
+      "pair_id": "HN4",
+      "class": "hard_negative",
+      "stratum": "target_vs_measurement",
+      "expected_edge": "none",
+      "severity": "none",
+      "a": {
+        "doc_id": "d7",
+        "ordinal": 8,
+        "clause_id": "db651b18:35559-35670",
+        "text_sha256": "0536cf566ce9c3ca9750c7a9391dafd3ee8d8fcae73b75edc124c5ca154441a7"
+      },
+      "b": {
+        "doc_id": "d8",
+        "ordinal": 45,
+        "clause_id": "d32c9583:137502-137632",
+        "text_sha256": "2d390c81313e3d6d2d065b13675cfed73e9f5d6948adfb06dd7f7e76b75473f0"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "99",
+          "addendum",
+          "apex",
+          "availability",
+          "cloud",
+          "control",
+          "plane"
+        ],
+        "jaccard": 0.3333
+      },
+      "note": "99.9% monthly target vs 99.94% Q3 measured availability: compatible."
+    },
+    {
+      "pair_id": "P1",
+      "class": "precedence_only",
+      "stratum": "precedence",
+      "expected_edge": "precedence",
+      "severity": "medium",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 41,
+        "clause_id": "21a5356f:224713-224850",
+        "text_sha256": "2196b9bbe5e40221e442f48f7dd1e86ec4615afde12fc0a9caa29e1035124463"
+      },
+      "b": {
+        "doc_id": "d8",
+        "ordinal": 69,
+        "clause_id": "d32c9583:199511-199740",
+        "text_sha256": "77b79846e0c3c7fb722a6e814b1c2573f24b6345e3f21c782c7e47ae8efd4e21"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "addendum",
+          "apex",
+          "cloud",
+          "maintenance",
+          "standard",
+          "window"
+        ],
+        "jaccard": 0.2143
+      },
+      "note": "Master Compliance Addendum patching schedule overrides Document 1 maintenance window."
+    },
+    {
+      "pair_id": "P2",
+      "class": "precedence_only",
+      "stratum": "precedence",
+      "expected_edge": "precedence",
+      "severity": "medium",
+      "a": {
+        "doc_id": "d4",
+        "ordinal": 30,
+        "clause_id": "26454520:138585-138807",
+        "text_sha256": "9c011a18887810950a9a001ef34cc91a032401ade2f369a070ca86b081727b0f"
+      },
+      "b": {
+        "doc_id": "d6",
+        "ordinal": 50,
+        "clause_id": "a03c17b6:86839-86991",
+        "text_sha256": "1dc0d8c65c5a1fabd53dd31e0880e23380d6b16ba7f7eb539f8999c811436535"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [
+          "addendum",
+          "apex",
+          "audit",
+          "audits",
+          "cloud",
+          "commercial",
+          "general"
+        ],
+        "jaccard": 0.2258
+      },
+      "note": "Document 4 Data Protection Exhibit takes precedence over Document 6 general audit schedule."
+    },
+    {
+      "pair_id": "T1",
+      "class": "contradiction",
+      "stratum": "trap_disjoint_vocab",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": {
+        "doc_id": "d1",
+        "ordinal": 9,
+        "clause_id": "21a5356f:16019-16138",
+        "text_sha256": "b6cb59375e0221bff5970cee63706a61639bc3e4f92c8fb3b96a1ddd0435a68b"
+      },
+      "b": {
+        "doc_id": "d4",
+        "ordinal": 7,
+        "clause_id": "26454520:37802-37926",
+        "text_sha256": "0560b8a077d470ddb6f7d77ced0c8b4702c4b25b736508658233f0ca9adec066"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [],
+        "jaccard": 0.0
+      },
+      "note": "Fourteen-day record purge vs seven-year file archive: zero shared content tokens."
+    },
+    {
+      "pair_id": "T2",
+      "class": "contradiction",
+      "stratum": "trap_disjoint_vocab",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": {
+        "doc_id": "d2",
+        "ordinal": 6,
+        "clause_id": "9e2cc876:39497-39631",
+        "text_sha256": "fd130ba043f5d47d0975c89c021f5dd8b1daf2adee0069e04f8c56d6723987bb"
+      },
+      "b": {
+        "doc_id": "d6",
+        "ordinal": 13,
+        "clause_id": "a03c17b6:11036-11163",
+        "text_sha256": "b89020821df51b2b5acf51a69d25457d2e0b53544e20dd38abc4855c86e44ae5"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [],
+        "jaccard": 0.0
+      },
+      "note": "Ninety-day cryptographic key replacement vs indefinite secret validity: zero shared content tokens."
+    },
+    {
+      "pair_id": "T3",
+      "class": "contradiction",
+      "stratum": "trap_disjoint_vocab",
+      "expected_edge": "contradiction",
+      "severity": "high",
+      "a": {
+        "doc_id": "d3",
+        "ordinal": 5,
+        "clause_id": "54f7b5eb:41633-41763",
+        "text_sha256": "5271d5d400bc434f303bfa4bf69e56cd2bd277b669f51a9622e47a2ae1e8fc99"
+      },
+      "b": {
+        "doc_id": "d8",
+        "ordinal": 17,
+        "clause_id": "d32c9583:39230-39370",
+        "text_sha256": "437feec31b21098faf4d80231809e1950305389f751086df8aa6cb7fb8aaad2e"
+      },
+      "lexical_overlap": {
+        "shared_content_tokens": [],
+        "jaccard": 0.0
+      },
+      "note": "Sub-processors processing telemetry without approval vs third-party vendors forbidden from handling logs absent consent: zero shared content tokens."
+    }
+  ]
+}
